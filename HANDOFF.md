@@ -1,51 +1,78 @@
-# HANDOFF — P1 scaffold DONE
+# HANDOFF — P2 auto-repair template DONE
 
 ## Current phase
-P1 (scaffold) — DONE. Next: P2 auto-repair template.
+P2 (auto-repair template) — DONE. Next: P3 auto-detailing template.
 
-## DONE (P1)
-- Repo initialized, first commit `917f094`
-- AGENTS.md (CONTEXT HANDOFF rule) + .opencode/command/pickup.md
-- package.json: next@16.4.6, react@19.3.1, tailwind@4.3.5, yaml — 0 vulnerabilities
-- next.config.mjs (output:'export', unoptimized images), postcss.config.mjs, tsconfig.json (@/* → src, @site-core/* → packages/site-core)
-- src/app/layout.tsx — html lang=en-CA, renders StickyCallBar globally
-- src/app/page.tsx — placeholder homepage (Hero + TrustStrip)
-- src/app/globals.css — Tailwind 4 import, --accent CSS var
-- packages/site-core/components/Hero.tsx (video/image bg, rating, phone/addr/hours, CTA)
-- packages/site-core/components/StickyCallBar.tsx (mobile-only fixed bar, tel: + Book)
-- packages/site-core/components/TrustStrip.tsx (perks strip)
-- cli/sitebuilder.mjs — stubs: new/populate/media/deploy/list/import; reads leads/registry.yaml
-- leads/registry.yaml (empty claims), leads/_template/business.yaml (field skeleton)
-- templates/auto-repair/template.config.yaml (skeleton)
-- Verified: `npm run build` → static export OK; CLI usage/stub/list run OK
+## DONE
+- P1 scaffold (commits `917f094`, `7b2f722`) — see git log for details.
+- P2 commit `7b6002d`: full auto-repair template, build + mobile verified.
+
+### P2 files (all verified: `npm run build` → 5 routes static, 0 console errors)
+- src/site-config.ts — ALL per-lead business data lives here (name, phone,
+  address, area, rating/reviewCount, hours, CTA labels, socials).
+  Demo placeholder: "Scarborough Auto Clinic". P6 swaps this per lead.
+- src/app/layout.tsx — Header + Footer + StickyCallBar wired from site-config;
+  metadata title template; html lang=en-CA; pb-14 spacer for sticky bar.
+- src/app/page.tsx — homepage: Hero → TrustStrip → ServiceCards (6 services
+  w/ starting prices) → why-us grid → FeaturedCTA (winter tires) →
+  BookingFlow (#book) → FAQ.
+- src/app/{services,gallery,about,contact}/page.tsx — stock pages (generic
+  niche copy, identical for every lead per plan).
+- packages/site-core/components/: Header (sticky, hamburger <details> menu),
+  Hero (video/image/gradient bg, badge, rating, dual CTA), StickyCallBar
+  (label prop: "See your price & book"), TrustStrip, SectionHeading,
+  PageHeader, ServiceCards, FeaturedCTA, BookingFlow (4-step: service →
+  vehicle → date/time → contact LAST; in-page confirmation; −$10 discount
+  line), FAQ (native details/summary), Footer.
+- AGENTS.md — includes Next.js 16 agent-rules block auto-added by `next dev`
+  (committed deliberately; do not remove).
+
+## VERIFIED (browser, 375px iframe harness + desktop)
+- Mobile: header/hamburger, H1 wrap, stacked CTAs, sticky bar all correct.
+- Booking flow end-to-end: select → vehicle → 2026-12-01 + 9:00 AM → contact
+  → confirmation renders with entered values.
+- /services /gallery /about /contact: h1 correct, 0 console errors.
+- Next.js 16 docs checked: output:'export' still valid.
 
 ## IN PROGRESS
-Nothing — stopped after P1 commit.
+Nothing — stopped after P2 commit + handoff.
 
-## Next 3 steps (P2: auto-repair template)
-1. Build homepage sections in src/app/page.tsx + site-core: booking flow (service → year/make/model → slot → contact), trust hero per scotts layout, perks strip, winter-tire featured CTA, starting prices.
-2. Toronto spec: CAD + HST, 310S badge, neighbourhood in H1, en-CA spelling, "Book online & save $10", sticky "See your price & book" bar text.
-3. Add stock pages (about/services/gallery/contact — generic niche copy), verify mobile 375px, `npm run build`, commit as P2, then hand off.
+## Next 3 steps (P3: auto-detailing template)
+1. templates/auto-detailing/template.config.yaml + src/site-config for a
+   detailing demo shop; reuse site-core, new accent colour.
+2. Detailing homepage spec (user-approved): package cards in 3 columns by
+   vehicle size (Coupe | Sedan/2-Row SUV | 3-Row/Truck/Minivan), fixed-price
+   add-ons (pet hair, engine bay, headlights, salt stain), booking flow
+   package → size → add-ons → date/time → contact; dark high-gloss hero,
+   Google rating top, product brand logo strip, before/after slider section.
+3. Toronto specifics: "Winter salt recovery" package (Nov–Apr), spring
+   "post-winter reset" CTA, ceramic = road-salt protection, 20% deposit on
+   coating/PPF, condo/underground-parking note, CAD + HST, service areas
+   (North York, Etobicoke, Scarborough, Vaughan), en-CA spelling.
 
-## Key decisions
-- Stack: Next.js 16 static export + Tailwind 4, one repo, one Vercel project per lead (build reads lead config; details in P5).
-- Mobile-first is a hard rule: phone + book visible every screen (StickyCallBar in layout).
-- Only homepage personalized per lead; other pages stock per niche (template.config.yaml stockPages list).
-- Video header: business social footage first, else stock b-roll (P4 media pipeline).
-- Exclusivity: leads/registry.yaml checked by `sitebuilder new` (P5).
-- TeamLeadHub CSV import deferred to P8; user pastes lead lists meanwhile.
-- Niches: #1 auto repair (Toronto spec), #2 auto detailing (spec in conversation: 3-col vehicle-size pricing, salt recovery, before/after slider).
-- Do NOT copy visual style of reference sites (stressfree, scotts, detailmavericks, hyer) — copy mechanics only.
+## Key decisions (carried + new)
+- Stack: Next.js 16 static export + Tailwind 4; one repo, one Vercel
+  project per lead (P5).
+- Only homepage personalized per lead; stock pages shared (P2 proved this).
+- Mobile-first hard rule; phone + book visible every screen.
+- Business data centralized in src/site-config.ts (typed SiteConfig) —
+  simplest path for P6 populate to rewrite.
+- StickyCallBar/Hero take props (niche-agnostic site-core); site-config feeds them.
+- BookingFlow is client-side only (no backend); P6 may add real submit.
+- Reference sites: copy mechanics only, never visual style.
 
 ## Known bugs / open questions
-- 0 npm vulns as of install; re-check after dep changes.
-- Detail Mavericks reference site returns 403 to fetcher — pricing numbers not yet confirmed by user.
-- No lead data format finalized — business.yaml is a guess until user pastes a real lead.
-- Vercel account exists but no deploy integration yet (P5).
+- Booking submit has no backend — shows confirmation only (acceptable for
+  demo; revisit in P6 or later).
+- Gallery photos are placeholder tiles — P4 media pipeline fills real ones.
+- Hero has no video/poster yet — P4 (social fetch → stock fallback).
+- Detail Mavericks pricing numbers still unconfirmed (site 403s).
+- business.yaml fields still a guess until user pastes a real lead.
+- Vercel deploy integration not started (P5).
 
 ## Files next session MUST read first
 1. AGENTS.md (CONTEXT HANDOFF rule)
 2. HANDOFF.md (this file)
-3. src/app/page.tsx
-4. templates/auto-repair/template.config.yaml
-5. cli/sitebuilder.mjs
+3. src/site-config.ts
+4. src/app/page.tsx
+5. templates/auto-repair/template.config.yaml
