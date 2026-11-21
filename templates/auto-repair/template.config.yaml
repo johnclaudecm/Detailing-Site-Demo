@@ -1,0 +1,14 @@
+# Niche template config. One file per niche under templates/<niche>/.
+# P2 fills this for auto-repair; P3 for auto-detailing.
+niche: auto-repair
+city: toronto
+accent: '#2563eb'
+currency: CAD
+taxNote: '+ HST'
+spelling: en-CA
+# Pages that stay stock (non-homepage) for every lead in this niche:
+stockPages:
+  - about
+  - services
+  - gallery
+  - contact

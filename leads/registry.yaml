@@ -1,0 +1,9 @@
+# Exclusivity registry — one client per niche per area.
+# Written by `sitebuilder new` (P5). Format:
+# claims:
+#   - niche: auto-repair
+#     city: toronto
+#     area: scarborough
+#     lead: car-care-inc
+#     deployed: false
+claims: []

@@ -1,0 +1,20 @@
+# Per-lead business data. Created by `sitebuilder new`, filled by `populate` (P6).
+# Field names match TeamLeadHub export columns where possible.
+name: ''
+phone: ''
+address: ''
+area: ''
+city: ''
+niche: ''
+rating: 0
+reviewCount: 0
+website: ''
+email: ''
+social:
+  facebook: ''
+  instagram: ''
+hours: ''
+license: ''
+# Media (P4): social video found? else stock
+heroVideo: ''
+heroPoster: ''
