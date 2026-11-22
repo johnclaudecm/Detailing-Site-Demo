@@ -8,7 +8,7 @@ import { AddOns } from './components/AddOns';
 import { BeforeAfter } from './components/BeforeAfter';
 import { SeasonalCTA } from './components/SeasonalCTA';
 import { DetailBookingFlow } from './components/DetailBookingFlow';
-import { site } from './site-config';
+import { site } from '@/site-config';
 
 const PERKS = [
   'Fixed prices — see them before you book',

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@site-core/components/PageHeader';
-import { site } from '../site-config';
+import { site } from '@/site-config';
 
 export const metadata: Metadata = {
   title: 'Contact',

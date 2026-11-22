@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@site-core/components/PageHeader';
 import { SectionHeading } from '@site-core/components/SectionHeading';
-import { site } from '../site-config';
+import { site } from '@/site-config';
 
 export const metadata: Metadata = {
   title: 'About',

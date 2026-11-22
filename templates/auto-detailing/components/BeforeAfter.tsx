@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { site } from '../site-config';
+import { site } from '@/site-config';
 
 /**
  * Before/after comparison slider. Same stock photo in both layers — the

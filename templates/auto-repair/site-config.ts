@@ -39,6 +39,14 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Media (P4): shape must match every niche's site-config (the build
+  // type-checks ALL templates against the ACTIVE config). auto-repair has no
+  // stock library yet — `sitebuilder media` fills these when it does.
+  media: {
+    heroPoster: '',
+    compare: '',
+    gallery: [] as string[],
+  },
 };
 
 export type SiteConfig = typeof site;

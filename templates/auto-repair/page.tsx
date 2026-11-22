@@ -5,7 +5,7 @@ import { FeaturedCTA } from './components/FeaturedCTA';
 import { BookingFlow } from './components/BookingFlow';
 import { FAQ } from '@site-core/components/FAQ';
 import { SectionHeading } from '@site-core/components/SectionHeading';
-import { site } from './site-config';
+import { site } from '@/site-config';
 
 const FAQ_ITEMS = [
   {

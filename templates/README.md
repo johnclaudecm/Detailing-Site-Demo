@@ -17,11 +17,17 @@ template only.
 ```
 templates/<niche>/
   template.config.yaml   niche, city, accent, currency, taxNote, spelling, stockPages
-  site-config.ts         ALL per-lead business data (P6 rewrites this per lead)
+  site-config.ts         demo business data + the SHAPE every lead copy matches
   page.tsx               homepage — the only personalized page
   pages/                 stock pages: services, gallery, about, contact (same for every lead in the niche)
   components/            niche-specific components (pricing, booking flow, seasonal bands…)
 ```
+
+Pages read business data from `@/site-config` (the shell), NOT from their
+folder's local `site-config.ts`. That indirection is what lets one build
+render either the demo or a lead: `sitebuilder deploy` re-points the shell
+(`src/site-config.ts` → `@lead/<lead-id>/site-config`), `sitebuilder demo`
+points it back at `@template/<niche>/site-config`.
 
 Truly shared code stays in `packages/site-core/components/` (Header, Footer,
 Hero, StickyCallBar, TrustStrip, SectionHeading, PageHeader, FAQ) — it must
@@ -29,11 +35,34 @@ never contain niche-specific copy; pass it in via props instead.
 
 ## Switching the active template (5 spots)
 
-1. `src/site-config.ts` → re-export from `@template/<niche>/site-config`
+`sitebuilder deploy` / `sitebuilder demo` keep all five in sync automatically.
+Manual fallback, if you ever edit by hand:
+
+1. `src/site-config.ts` → re-export from `@template/<niche>/site-config` (demo) or `@lead/<lead-id>/site-config` (deploy)
 2. `src/app/page.tsx` → re-export default from `@template/<niche>/page`
 3. `src/app/{services,gallery,about,contact}/page.tsx` → re-export from `@template/<niche>/pages/<page>`
 4. `src/app/globals.css` → set `--accent` to the niche's accent
 5. `templates/README.md` → update the status table above
+
+## Leads & deploy (P5)
+
+- `sitebuilder new <lead-id> --niche <niche> --city <city> [--area <area>]`
+  → creates `leads/<lead-id>/{business.yaml,site-config.ts}` (copied from the
+  template; P6 rewrites the values, keep the shape) and claims the niche+area
+  in `leads/registry.yaml`. **Exclusivity: one client per niche per area**
+  (area defaults to city) — a duplicate claim is a hard error.
+- `sitebuilder list` → table of claims: lead, niche, area, name, deployed, dir.
+- `sitebuilder deploy <lead-id> [--no-vercel] [--no-build]` → switches the 5
+  spots to the lead's niche, points `src/site-config.ts` at the lead's config,
+  runs `npm run build`, then creates/links **one Vercel project per lead**
+  (`vercel link --project <lead-id>` → `vercel deploy --prod`) and marks the
+  registry `deployed: true`. The Vercel CLI is a local devDependency;
+  `npx vercel login` is John's step — never authenticate for him.
+- `sitebuilder demo` → `src/site-config.ts` back to the template demo.
+- Rule: every niche's `site-config.ts` must expose the **same field set** —
+  the build type-checks all templates against the ACTIVE config, so a field
+  added to one niche's config must be added to all (auto-repair carries an
+  empty `media` block for this reason).
 
 ## Media (P4 stock fallback)
 
@@ -42,8 +71,10 @@ never contain niche-specific copy; pass it in via props instead.
 - Templates read media from `site.media` in `site-config.ts`
   (`heroPoster`, `compare`, `gallery[]` in gallery-slot order).
 - `node cli/sitebuilder media <lead-id> --niche <niche>` copies the library
-  to `public/media/<lead-id>/` and sets `heroPoster` in
-  `leads/<lead-id>/business.yaml`. Social fetch (`heroVideo`) not built yet.
+  to `public/media/<lead-id>/`, sets `heroPoster` in
+  `leads/<lead-id>/business.yaml`, and rewrites `/media/<niche>/` →
+  `/media/<lead-id>/` in the lead's `site-config.ts` (that's the file the
+  build reads). Social fetch (`heroVideo`) not built yet.
 - Before/after slider: one stock photo in both layers; the "before" side is
   a CSS salt-haze filter, so the halves always match until a lead supplies
   a real pair.
