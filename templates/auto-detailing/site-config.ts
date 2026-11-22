@@ -38,6 +38,21 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Media (P4): stock fallback from public/media/<niche>/ — P6 / `sitebuilder
+  // media` swaps in the lead's own photos. gallery[] order matches the
+  // PHOTOS slot list in pages/gallery.tsx.
+  media: {
+    heroPoster: '/media/auto-detailing/hero.jpg',
+    compare: '/media/auto-detailing/compare.jpg',
+    gallery: [
+      '/media/auto-detailing/gallery-ceramic.jpg',
+      '/media/auto-detailing/gallery-interior.jpg',
+      '/media/auto-detailing/gallery-headlight.jpg',
+      '/media/auto-detailing/gallery-pet.jpg',
+      '/media/auto-detailing/gallery-winter.jpg',
+      '/media/auto-detailing/gallery-paint.jpg',
+    ],
+  },
 };
 
 export type SiteConfig = typeof site;

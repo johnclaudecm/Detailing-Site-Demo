@@ -17,4 +17,4 @@ hours: ''
 license: ''
 # Media (P4): social video found? else stock
 heroVideo: ''
-heroPoster: ''
+heroPoster: '/media/_template/hero.jpg'

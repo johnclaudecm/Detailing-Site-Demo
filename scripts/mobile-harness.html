@@ -21,6 +21,11 @@
     </style>
   </head>
   <body>
-    <iframe src="/" title="Mobile 375px"></iframe>
+    <iframe src="/" title="Mobile 375px" id="f"></iframe>
+    <script>
+      // /mobile?page=/gallery — test any route at 375px
+      var page = new URLSearchParams(location.search).get('page');
+      if (page) document.getElementById('f').src = page;
+    </script>
   </body>
 </html>

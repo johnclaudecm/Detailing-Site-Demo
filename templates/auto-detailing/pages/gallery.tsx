@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@site-core/components/PageHeader';
 import { SectionHeading } from '@site-core/components/SectionHeading';
+import { site } from '../site-config';
 
 export const metadata: Metadata = {
   title: 'Gallery',
   description: 'Recent details and before/after results from North York Auto Spa.',
 };
 
-// Photo slots — P4 (media pipeline) swaps in real photos from the
-// business's socials/Google. Styled placeholders for the template demo.
+// Photo slots — order matches site.media.gallery (stock fallback, P4).
+// `sitebuilder media` / P6 replaces the files per lead.
 const PHOTOS = [
   { label: 'Ceramic coating — before & after', span: 'sm:col-span-2 sm:row-span-2' },
   { label: 'Full interior detail', span: '' },
@@ -33,19 +34,26 @@ export default function GalleryPage() {
             center
           />
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {PHOTOS.map((photo) => (
+            {PHOTOS.map((photo, i) => (
               <figure
                 key={photo.label}
-                className={`grid min-h-36 place-items-center rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 p-4 text-center sm:min-h-44 ${photo.span}`}
+                className={`relative min-h-36 overflow-hidden rounded-xl sm:min-h-44 ${photo.span}`}
               >
-                <figcaption className="text-xs font-semibold text-slate-600 sm:text-sm">
-                  📷 {photo.label}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={site.media.gallery[i]}
+                  alt={photo.label}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-2.5 pt-7 text-left text-xs font-semibold text-white sm:p-3 sm:pt-8 sm:text-sm">
+                  {photo.label}
                 </figcaption>
               </figure>
             ))}
           </div>
           <p className="mt-6 text-center text-sm text-slate-500">
-            Photos coming soon — follow along on our socials.
+            Follow along on our socials for the latest.
           </p>
         </div>
       </section>
