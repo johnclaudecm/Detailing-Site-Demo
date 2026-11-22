@@ -1,90 +1,105 @@
-# HANDOFF — P4 media pipeline (stock fallback) DONE
+# HANDOFF — P5 deploy (new/list/deploy/demo) DONE
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
 ✅ P2  auto-repair niche         ████████████████ 100%
 ✅ P3  auto-detailing niche      ████████████████ 100%
-✅ P4  Media pipeline (stock)    ████████████████ 100%   ← social fetch deferred
-⬜ P5  Deploy (new/list/deploy)  ░░░░░░░░░░░░░░░░    0%   ← NEXT
-⬜ P6  Populate (AI per-lead)    ░░░░░░░░░░░░░░░░    0%
+✅ P4  Media pipeline (stock)    ████████████████ 100%
+✅ P5  Deploy (new/list/deploy)  ████████████████ 100%   ← live Vercel smoke verified
+⬜ P6  Populate (AI per-lead)    ░░░░░░░░░░░░░░░░    0%   ← NEXT
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current phase
-P4 (media pipeline, stock fallback) — DONE. Next: P5 (per-lead deploy).
+P5 — DONE (commit `3c3f061`, 2026-11-22). Next: P6 (populate — AI fills
+business.yaml + the lead's site-config copy).
 
-## DONE
-- P4 commit `f98ebf6` (2026-11-22):
-  - `public/media/auto-detailing/` — stock library: hero, compare, 6 gallery
-    photos (Pexels, free licence) + `CREDITS.md` (per-file attribution).
-  - `templates/auto-detailing/site-config.ts` — new `site.media` block
-    (`heroPoster`, `compare`, `gallery[6]` in gallery-slot order).
-  - `page.tsx` Hero gets `posterSrc`; `components/BeforeAfter.tsx` renders
-    the real photo in BOTH layers ("before" = CSS salt-haze filter, so the
-    halves match); `pages/gallery.tsx` tiles are real `<img>` with gradient
-    caption overlay (no more grey placeholders).
-  - `cli/sitebuilder.mjs` — `media <lead-id> --niche <niche>` copies the
-    niche library → `public/media/<lead-id>/` and sets `heroPoster` in
-    `leads/<lead-id>/business.yaml`. Tested: `_template` filled (8 photos
-    copied, yaml updated; `heroVideo` left `''` — social fetch not built).
-  - `scripts/mobile-harness.html` — `/mobile?page=/gallery` tests any route
-    at 375px.
-  - `templates/README.md` — index row updated + new "Media (P4)" section.
-- Verification (all passed): `npm run build` 5 routes static, TS clean;
-  desktop hero/slider/gallery 0 console errors; slider keyboard (50→58) and
-  pointer drag (58→65) both move the clip-path — old "drag untested" bug is
-  CLOSED; mobile 375px homepage + gallery: no horizontal overflow, gallery
-  2-col, all images load, 0 errors.
+## DONE (P5)
+- **Injection path (John approved):** `src/site-config.ts` is GENERATED to
+  point at `@lead/<lead-id>/site-config`; template pages now import
+  `@/site-config` instead of their local config — 8 files under
+  `templates/` changed (`page.tsx` ×2, `pages/{about,contact,gallery}.tsx`
+  ×2 sets, `components/BeforeAfter.tsx`). Local template site-configs are
+  now the demo + SHAPE source of truth only.
+- `tsconfig.json`: added `"@lead/*": ["./leads/*"]`.
+- `cli/sitebuilder.mjs` — real commands (was stubs):
+  - `new <lead-id> --niche <n> --city <c> [--area <a>]` → creates
+    `leads/<id>/{business.yaml,site-config.ts}` (copied from template,
+    claim fields filled) + **exclusivity check** (one client per niche per
+    area; area defaults to city) → claim appended to `leads/registry.yaml`.
+  - `list` → table (lead, niche, area, city, name, deployed, dir).
+  - `deploy <id> [--no-vercel] [--no-build]` → switches the 5
+    active-template spots, writes `src/site-config.ts` → `@lead/<id>/…`,
+    runs `npm run build`, then `vercel link --yes --project <id>` +
+    `vercel deploy --prod`, sets registry `deployed: true`.
+  - `demo` → `src/site-config.ts` back to `@template/<niche>/site-config`
+    (active niche detected from `src/app/page.tsx`).
+  - `media` now also rewrites `/media/<niche>/` → `/media/<lead-id>/` in
+    the lead's `site-config.ts` (the file the build actually reads).
+- Shape parity: `templates/auto-repair/site-config.ts` gained an empty
+  `media` block — the build type-checks ALL templates against the ACTIVE
+  config, so every niche config must expose the same fields.
+- `vercel` CLI installed as a **devDependency** (project-local). John is
+  already logged in (`whoami` → `johnclaudecm`).
+- Live smoke (John approved): deployed `demo-lead-a` →
+  `https://demo-lead-a.vercel.app` served the full homepage; then project
+  deleted (`vercel project rm … --confirm-name …`), `.vercel/`, test leads,
+  test media removed, registry back to `claims: []`.
+- `templates/README.md` — new "Leads & deploy (P5)" section; switching +
+  media docs updated.
+- Verified: `npm run build` 5 routes static, TS clean, final tree =
+  auto-detailing demo, registry empty, no untracked files.
 
 ## IN PROGRESS
-Nothing — stopped after verification + commit + this handoff.
+Nothing — stopped after cleanup + build verification + commit + this handoff.
 
-## Next 3 steps (P5: per-lead deploy)
-1. `sitebuilder new <lead-id> --niche <niche> --city <city>`: create
-   `leads/<lead-id>/` from the template (copy `site-config.ts` shape +
-   business.yaml), then exclusivity check — one client per niche per area —
-   against `leads/registry.yaml` (needs a real YAML parse; `yaml` dep was
-   planned, check package.json).
-2. `sitebuilder list`: parse registry.yaml → print live sites + claimed
-   niche/city/area.
-3. `sitebuilder deploy <lead-id>`: per-lead build + Vercel CLI. DESIGN
-   QUESTION FIRST (see open questions): how does a lead's config get into
-   the build when `src/` currently points at the template demo only?
-   Note: Vercel auth is John's step — do not authenticate for him.
+## Next 3 steps (P6: populate)
+1. `sitebuilder populate <lead-id>`: AI writes `leads/<id>/business.yaml`
+   real values (name, phone, hours, address, reviews…) and rewrites the
+   VALUES in `leads/<id>/site-config.ts` — SHAPE must stay identical to
+   the template (build type-checks against the active config).
+2. Decide the AI call path/provider first (image provider returned
+   "Invalid credential" back in P4 — keys may need John).
+3. Then the existing chain: `sitebuilder media <lead-id> --niche <n>` →
+   `sitebuilder deploy <lead-id>` (build gate already green).
 
 ## Key decisions (carried + new)
-- Photos: user chose REAL stock downloads (Pexels) for hero + gallery.
-  Matched before/after pair via AI generation FAILED ("Invalid
-  credential" — image provider not configured in this env) → fallback:
-  one photo in both slider layers, "before" = CSS filter
-  (saturate .35 + grey/radial haze overlay). Replaceable later through
-  `site.media.compare`.
-- Media lives in `public/media/<niche>/` (static export serves it as-is);
-  per-lead copies in `public/media/<lead-id>/` (regenerate anytime with
-  `sitebuilder media`).
-- `site.media` sits in `site-config.ts` (per-lead data). Gallery slot
-  ORDER is synced manually between `site.media.gallery[]` and the `PHOTOS`
-  array in `pages/gallery.tsx` (commented in both files).
-- P3 decisions unchanged: templates/<niche>/ = source of truth, src/ =
-  active-template shell (5 switch spots), accent `#0f766e`, demo shop
-  North York Auto Spa, prices are placeholders.
+- **Injection path:** generate `src/site-config.ts` from the lead (John's
+  pick over env/flag). Consumers read `@/site-config`; never re-introduce
+  template-local imports of `site`.
+- **Shape parity rule:** all niche site-configs expose the same fields
+  (auto-repair carries empty `media`).
+- Vercel: one project per lead (`vercel link --project <lead-id>`), deploy
+  from repo root — Next builder detects `output: export` (worked live).
+  Auth is always John's step; Claude must never authenticate.
+- CLI flags: `deploy [--no-vercel] [--no-build]`, `new [--area]`.
+- `.gitignore` gained `.vercel` + `.env*` lines appended by the Vercel CLI
+  (redundant but kept so future deploys leave no diff).
+- P4 unchanged: Pexels stock library, CSS salt-haze before/after, gallery
+  slot order synced manually between `site.media.gallery[]` and `PHOTOS`.
+- P3 unchanged: `templates/<niche>/` = source of truth, `src/` = active
+  shell (5 switch spots, now automated by deploy), accent `#0f766e`,
+  demo shop North York Auto Spa, prices are placeholders.
 
 ## Known bugs / open questions
-- Social fetch (`heroVideo`) not built — stays `''` until a lead with
-  social presence needs it.
-- auto-repair has NO stock library yet — download one before P6 populates
-  a repair lead.
-- P5 design: how leads render (src/ → template demo only today; per-lead
-  site-config injection path undefined).
-- Booking submit still no backend (confirmation only) — P6.
-- Accent duplicated in template.config.yaml + globals.css (no build link).
-- Detailing prices + winter $189 still need real numbers from the user.
-- Gallery tiles lazy-load — full-page screenshots may catch them blank;
-  probe `naturalWidth` instead of trusting the first screenshot.
+- `.env.local` (VERCEL_OIDC_TOKEN) auto-created by the Vercel CLI in the
+  repo root — gitignored, regenerated per deploy; leave/delete is John's call.
+- `npm audit` highs/criticals all live in the `vercel` CLI's own tree
+  (dev-only, noisy) — no safe auto-fix; not app code.
+- Social fetch (`heroVideo`) not built — stays `''`.
+- auto-repair has NO stock library — download one before populating a
+  repair lead.
+- Deploying an UNPOPULATED lead publishes template demo copy (deploy warns);
+  populate before any real launch.
+- No `use <niche>` command — switching active niche without a lead is the
+  manual fallback documented in templates/README.md.
+- Booking submit still no backend — P6.
+- Detailing prices + winter $189 still placeholders — need John's numbers.
+- Gallery tiles lazy-load — probe `naturalWidth`, don't trust first screenshot.
 
 ## Files next session MUST read first
 1. AGENTS.md (CONTEXT HANDOFF rule)
 2. HANDOFF.md (this file)
-3. templates/README.md (structure + Media section)
+3. templates/README.md ("Leads & deploy (P5)" section)
 4. cli/sitebuilder.mjs
-5. templates/auto-detailing/site-config.ts (`site.media` block)
+5. leads/_template/business.yaml (the shape P6 must fill)
