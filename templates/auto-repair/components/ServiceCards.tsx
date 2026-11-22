@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SectionHeading } from './SectionHeading';
+import { SectionHeading } from '@site-core/components/SectionHeading';
 
 type Service = {
   name: string;

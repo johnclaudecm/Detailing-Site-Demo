@@ -18,14 +18,11 @@ export function Footer({ site }: Props) {
               aria-hidden
               className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent)] text-white"
             >
-              🔧
+              {site.logo}
             </span>
             {site.name}
           </p>
-          <p className="mt-3 text-sm leading-relaxed">
-            Licensed 310S auto repair serving {site.area} and the greater{' '}
-            {site.city} area since {site.established}.
-          </p>
+          <p className="mt-3 text-sm leading-relaxed">{site.tagline}</p>
           <div className="mt-4 flex gap-3 text-sm font-semibold">
             <a href={site.social.facebook} className="hover:text-[var(--accent)]">
               Facebook

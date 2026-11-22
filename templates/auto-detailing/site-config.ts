@@ -1,0 +1,43 @@
+// Demo placeholder business for the auto-detailing template.
+// P6 (populate) swaps these values per lead — every page reads from here.
+export const site = {
+  name: 'North York Auto Spa',
+  logo: '✨',
+  serviceLabel: 'Auto Detailing',
+  tagline:
+    'Ceramic coating and full-service auto detailing in North York since 2016.',
+  description:
+    'Auto detailing in North York, Toronto: hand wash, full interior detail, ceramic coating and paint protection film. Fixed prices in CAD + HST — book online.',
+  eyebrow: 'Ceramic coating & detailing specialists · Est. 2016',
+  headline: 'Showroom-shine auto detailing in North York, Toronto',
+  phone: '416-555-0142',
+  email: 'book@northyorkautospa.example',
+  address: '5120 Yonge St, North York, ON M2N 5R9',
+  area: 'North York',
+  city: 'Toronto',
+  neighbourhoods: [
+    'North York',
+    'Etobicoke',
+    'Scarborough',
+    'Vaughan',
+  ],
+  rating: 4.9,
+  reviewCount: 412,
+  licence: 'IDA-certified detailers',
+  established: 2016,
+  hoursShort: 'Mon–Fri 8–7 · Sat 9–6 · Sun 10–4',
+  hours: [
+    { days: 'Monday – Friday', time: '8:00 am – 7:00 pm' },
+    { days: 'Saturday', time: '9:00 am – 6:00 pm' },
+    { days: 'Sunday', time: '10:00 am – 4:00 pm' },
+  ],
+  ctaOnline: 'See prices & book',
+  headerCta: 'Book',
+  stickyCta: 'See your price & book',
+  social: {
+    facebook: '#',
+    instagram: '#',
+  },
+};
+
+export type SiteConfig = typeof site;

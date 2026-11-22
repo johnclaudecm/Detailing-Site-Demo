@@ -28,6 +28,9 @@
       ],
       "@site-core/*": [
         "./packages/site-core/*"
+      ],
+      "@template/*": [
+        "./templates/*"
       ]
     }
   },

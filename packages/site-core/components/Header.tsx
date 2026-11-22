@@ -5,6 +5,7 @@ type Props = {
   phone: string;
   ctaLabel: string;
   ctaHref?: string;
+  logo?: string;
 };
 
 const NAV = [
@@ -23,7 +24,13 @@ function navLinks(className: string) {
 }
 
 /** Sticky top header: logo, nav, phone, book CTA. Mobile: hamburger menu. */
-export function Header({ name, phone, ctaLabel, ctaHref = '/#book' }: Props) {
+export function Header({
+  name,
+  phone,
+  ctaLabel,
+  ctaHref = '/#book',
+  logo = '🔧',
+}: Props) {
   const tel = 'tel:' + phone.replace(/[^0-9+]/g, '');
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -36,7 +43,7 @@ export function Header({ name, phone, ctaLabel, ctaHref = '/#book' }: Props) {
             aria-hidden
             className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[var(--accent)] text-white"
           >
-            🔧
+            {logo}
           </span>
           <span className="truncate">{name}</span>
         </Link>

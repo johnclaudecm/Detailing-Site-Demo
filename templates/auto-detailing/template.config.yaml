@@ -1,0 +1,15 @@
+# Niche template config. One file per niche under templates/<niche>/.
+# P3 fills this for auto-detailing. Accent must stay in sync with
+# src/app/globals.css (--accent) while this niche is ACTIVE in src/.
+niche: auto-detailing
+city: toronto
+accent: '#0f766e'
+currency: CAD
+taxNote: '+ HST'
+spelling: en-CA
+# Pages that stay stock (non-homepage) for every lead in this niche:
+stockPages:
+  - about
+  - services
+  - gallery
+  - contact

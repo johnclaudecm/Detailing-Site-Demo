@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --accent: #2563eb;
+  /* Keep in sync with the ACTIVE niche's template.config.yaml accent
+     (auto-detailing: #0f766e — see templates/README.md). */
+  --accent: #0f766e;
 }
 
 html {

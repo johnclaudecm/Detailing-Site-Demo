@@ -7,11 +7,10 @@ import { site } from '@/site-config';
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Auto Repair in ${site.area}, ${site.city}`,
+    default: `${site.name} — ${site.serviceLabel} in ${site.area}, ${site.city}`,
     template: `%s | ${site.name}`,
   },
-  description:
-    'Licensed 310S auto repair in Scarborough, Toronto. Oil changes, brakes, tires and winter tire changeover. Book online and save $10.',
+  description: site.description,
 };
 
 export const viewport: Viewport = {
@@ -30,6 +29,7 @@ export default function RootLayout({
           phone={site.phone}
           ctaLabel={site.headerCta}
           ctaHref="/#book"
+          logo={site.logo}
         />
         <div className="flex-1 pb-14 md:pb-0">{children}</div>
         <Footer site={site} />

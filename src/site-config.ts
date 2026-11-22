@@ -1,38 +1,6 @@
-// Demo placeholder business for the auto-repair template.
-// P6 (populate) swaps these values per lead — every page reads from here.
-export const site = {
-  name: 'Scarborough Auto Clinic',
-  eyebrow: 'Licensed 310S technicians · Est. 2009',
-  headline: 'Honest auto repair in Scarborough, Toronto',
-  phone: '416-555-0100',
-  email: 'service@scarboroughauto.example',
-  address: '4220 Kingston Rd, Scarborough, ON M1E 0A1',
-  area: 'Scarborough',
-  city: 'Toronto',
-  neighbourhoods: [
-    'Scarborough',
-    'East York',
-    'North York',
-    'Pickering',
-    'Etobicoke',
-  ],
-  rating: 4.8,
-  reviewCount: 2355,
-  licence: '310S',
-  established: 2009,
-  hoursShort: 'Mon–Fri 8–6 · Sat 9–4',
-  hours: [
-    { days: 'Monday – Friday', time: '8:00 am – 6:00 pm' },
-    { days: 'Saturday', time: '9:00 am – 4:00 pm' },
-    { days: 'Sunday', time: 'Closed' },
-  ],
-  ctaOnline: 'Book online & save $10',
-  headerCta: 'Book',
-  stickyCta: 'See your price & book',
-  social: {
-    facebook: '#',
-    instagram: '#',
-  },
-};
-
-export type SiteConfig = typeof site;
+// ACTIVE TEMPLATE — auto-detailing.
+// To switch niches, re-point these four exports (src/app/page.tsx and the
+// four stock-page shims too) and update --accent in globals.css.
+// See templates/README.md for the full checklist.
+export { site } from '@template/auto-detailing/site-config';
+export type { SiteConfig } from '@template/auto-detailing/site-config';
