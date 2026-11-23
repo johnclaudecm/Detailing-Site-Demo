@@ -1,105 +1,95 @@
-# HANDOFF — P5 deploy (new/list/deploy/demo) DONE
+# HANDOFF — P6 populate (business.yaml → site-config) DONE
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
 ✅ P2  auto-repair niche         ████████████████ 100%
 ✅ P3  auto-detailing niche      ████████████████ 100%
 ✅ P4  Media pipeline (stock)    ████████████████ 100%
-✅ P5  Deploy (new/list/deploy)  ████████████████ 100%   ← live Vercel smoke verified
-⬜ P6  Populate (AI per-lead)    ░░░░░░░░░░░░░░░░    0%   ← NEXT
-⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
+✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
+✅ P6  Populate (per-lead data)  ████████████████ 100%   ← DONE this session
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← NEXT
 ```
 
 ## Current phase
-P5 — DONE (commit `3c3f061`, 2026-11-22). Next: P6 (populate — AI fills
-business.yaml + the lead's site-config copy).
+P6 — DONE (2026-11-22). Next: P8 (TeamLeadHub import) or the booking
+backend; the deploy chain for a real lead is green end-to-end.
 
-## DONE (P5)
-- **Injection path (John approved):** `src/site-config.ts` is GENERATED to
-  point at `@lead/<lead-id>/site-config`; template pages now import
-  `@/site-config` instead of their local config — 8 files under
-  `templates/` changed (`page.tsx` ×2, `pages/{about,contact,gallery}.tsx`
-  ×2 sets, `components/BeforeAfter.tsx`). Local template site-configs are
-  now the demo + SHAPE source of truth only.
-- `tsconfig.json`: added `"@lead/*": ["./leads/*"]`.
-- `cli/sitebuilder.mjs` — real commands (was stubs):
-  - `new <lead-id> --niche <n> --city <c> [--area <a>]` → creates
-    `leads/<id>/{business.yaml,site-config.ts}` (copied from template,
-    claim fields filled) + **exclusivity check** (one client per niche per
-    area; area defaults to city) → claim appended to `leads/registry.yaml`.
-  - `list` → table (lead, niche, area, city, name, deployed, dir).
-  - `deploy <id> [--no-vercel] [--no-build]` → switches the 5
-    active-template spots, writes `src/site-config.ts` → `@lead/<id>/…`,
-    runs `npm run build`, then `vercel link --yes --project <id>` +
-    `vercel deploy --prod`, sets registry `deployed: true`.
-  - `demo` → `src/site-config.ts` back to `@template/<niche>/site-config`
-    (active niche detected from `src/app/page.tsx`).
-  - `media` now also rewrites `/media/<niche>/` → `/media/<lead-id>/` in
-    the lead's `site-config.ts` (the file the build actually reads).
-- Shape parity: `templates/auto-repair/site-config.ts` gained an empty
-  `media` block — the build type-checks ALL templates against the ACTIVE
-  config, so every niche config must expose the same fields.
-- `vercel` CLI installed as a **devDependency** (project-local). John is
-  already logged in (`whoami` → `johnclaudecm`).
-- Live smoke (John approved): deployed `demo-lead-a` →
-  `https://demo-lead-a.vercel.app` served the full homepage; then project
-  deleted (`vercel project rm … --confirm-name …`), `.vercel/`, test leads,
-  test media removed, registry back to `claims: []`.
-- `templates/README.md` — new "Leads & deploy (P5)" section; switching +
-  media docs updated.
-- Verified: `npm run build` 5 routes static, TS clean, final tree =
-  auto-detailing demo, registry empty, no untracked files.
+## DONE (P6)
+- **No external AI API (John's call):** Claude fills
+  `leads/<id>/business.yaml` from John's business lists; `populate` is a
+  pure sync, not a model call.
+- `cli/sitebuilder.mjs` — new `populate <lead-id>`:
+  - `POPULATE_MAP` = business.yaml key → `site` key + mode
+    (`required` / `always` / `ifset`). Map: `hours`→`hoursShort`,
+    `hoursDetailed`→`hours[]`, `license`→`licence`, `copy.*`→
+    `tagline/description/eyebrow/headline/logo/serviceLabel`.
+  - Rewrites VALUE SPANS only (`findValueSpan` walks the literal, skipping
+    strings/`//` comments/braces) — comments and the `media` block survive
+    byte-for-byte; `media` still owns them.
+  - Shape heal: keys the template gained since `new` are copied in; keys the
+    lead has but the template doesn't are warned about; final key-set check
+    vs the template aborts the write on drift (**nothing written**).
+  - Required-field gate runs before any write (exit 1). Blank optional
+    fields are written with a warning; blank `logo`/`serviceLabel` keep the
+    template default. Numbers coerce from strings (`'1,234'`→`1102`).
+  - Idempotent: second run reports `already in sync`.
+- `leads/_template/business.yaml` extended: `hoursDetailed`, `established`,
+  `neighbourhoods`, `copy:{logo,serviceLabel,tagline,description,eyebrow,
+  headline}` (template comments document each mapping).
+- `cmdMedia` message fixed — it claimed `heroPoster` was set even when the
+  line was absent; now reports set / already current / missing-line.
+- `new` next-step hints now list fill → populate → media → deploy.
+- Verified: auto-detailing and auto-repair leads both `populate`d, built
+  green (`deploy --no-vercel`), idempotent re-run clean, missing-required
+  field exits 1 without writing, test leads + registry + `src/` restored
+  (`git status` = only the intended files).
+- Docs: `templates/README.md` new "Populate (P6 — business.yaml →
+  site-config values)" section.
 
 ## IN PROGRESS
 Nothing — stopped after cleanup + build verification + commit + this handoff.
 
-## Next 3 steps (P6: populate)
-1. `sitebuilder populate <lead-id>`: AI writes `leads/<id>/business.yaml`
-   real values (name, phone, hours, address, reviews…) and rewrites the
-   VALUES in `leads/<id>/site-config.ts` — SHAPE must stay identical to
-   the template (build type-checks against the active config).
-2. Decide the AI call path/provider first (image provider returned
-   "Invalid credential" back in P4 — keys may need John).
-3. Then the existing chain: `sitebuilder media <lead-id> --niche <n>` →
-   `sitebuilder deploy <lead-id>` (build gate already green).
+## Next 3 steps
+1. P8: `sitebuilder import` (TeamLeadHub CSV → business.yaml rows), or
+   booking-backend spike — John's pick.
+2. First real lead when John dumps a business list in chat: I write
+   `business.yaml`, then `new` → `populate` → `media` → `deploy`.
+3. auto-repair still has no stock library — `media` fails for it; download
+   one before a repair lead's media step.
 
 ## Key decisions (carried + new)
-- **Injection path:** generate `src/site-config.ts` from the lead (John's
-  pick over env/flag). Consumers read `@/site-config`; never re-introduce
-  template-local imports of `site`.
-- **Shape parity rule:** all niche site-configs expose the same fields
-  (auto-repair carries empty `media`).
-- Vercel: one project per lead (`vercel link --project <lead-id>`), deploy
-  from repo root — Next builder detects `output: export` (worked live).
-  Auth is always John's step; Claude must never authenticate.
+- **business.yaml is the single source of truth** for facts + copy;
+  `site-config.ts` values are derived. `media` owns the `media:` block only.
+- **Shape parity rule:** all niche site-configs expose the same fields (the
+  build type-checks ALL templates against the ACTIVE config) — populate
+  enforces it with a post-write key-set check.
+- **No AI API for populate** — Claude writes the YAML by hand from John's
+  lists; the CLI stays deterministic and offline.
+- Injection path (P5): generate `src/site-config.ts` from the lead; consumers
+  read `@/site-config`; never re-introduce template-local imports.
+- Vercel: one project per lead; auth is always John's step.
 - CLI flags: `deploy [--no-vercel] [--no-build]`, `new [--area]`.
-- `.gitignore` gained `.vercel` + `.env*` lines appended by the Vercel CLI
-  (redundant but kept so future deploys leave no diff).
 - P4 unchanged: Pexels stock library, CSS salt-haze before/after, gallery
   slot order synced manually between `site.media.gallery[]` and `PHOTOS`.
 - P3 unchanged: `templates/<niche>/` = source of truth, `src/` = active
-  shell (5 switch spots, now automated by deploy), accent `#0f766e`,
-  demo shop North York Auto Spa, prices are placeholders.
+  shell (5 switch spots), accent `#0f766e`, demo shop North York Auto Spa.
 
 ## Known bugs / open questions
-- `.env.local` (VERCEL_OIDC_TOKEN) auto-created by the Vercel CLI in the
-  repo root — gitignored, regenerated per deploy; leave/delete is John's call.
-- `npm audit` highs/criticals all live in the `vercel` CLI's own tree
-  (dev-only, noisy) — no safe auto-fix; not app code.
+- `.env.local` (VERCEL_OIDC_TOKEN) auto-created by the Vercel CLI —
+  gitignored; leave/delete is John's call.
+- `npm audit` highs/criticals all live in the `vercel` CLI's tree (dev-only)
+  — no safe auto-fix; not app code.
 - Social fetch (`heroVideo`) not built — stays `''`.
-- auto-repair has NO stock library — download one before populating a
-  repair lead.
-- Deploying an UNPOPULATED lead publishes template demo copy (deploy warns);
-  populate before any real launch.
-- No `use <niche>` command — switching active niche without a lead is the
-  manual fallback documented in templates/README.md.
-- Booking submit still no backend — P6.
+- auto-repair has NO stock library (see above).
+- Deploying an UNPOPULATED lead still publishes template demo copy (deploy
+  warns); populate before any real launch.
+- Booking submit still no backend — open phase.
 - Detailing prices + winter $189 still placeholders — need John's numbers.
 - Gallery tiles lazy-load — probe `naturalWidth`, don't trust first screenshot.
 
 ## Files next session MUST read first
 1. AGENTS.md (CONTEXT HANDOFF rule)
 2. HANDOFF.md (this file)
-3. templates/README.md ("Leads & deploy (P5)" section)
-4. cli/sitebuilder.mjs
-5. leads/_template/business.yaml (the shape P6 must fill)
+3. templates/README.md ("Populate (P6 …)" section)
+4. cli/sitebuilder.mjs (`POPULATE_MAP` + `cmdPopulate`)
+5. leads/_template/business.yaml (the shape populate fills)
