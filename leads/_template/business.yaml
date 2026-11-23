@@ -1,4 +1,6 @@
-# Per-lead business data. Created by `sitebuilder new`, filled by `populate` (P6).
+# Per-lead business data. Created by `sitebuilder new`, filled from a business
+# list (Claude writes this file — no external AI API), then synced into the
+# lead's site-config.ts by `sitebuilder populate` (P6).
 # Field names match TeamLeadHub export columns where possible.
 name: ''
 phone: ''
@@ -13,8 +15,23 @@ email: ''
 social:
   facebook: ''
   instagram: ''
+# hours → site.hoursShort (one-line, e.g. 'Mon–Fri 8–6 · Sat 9–4')
 hours: ''
+# hoursDetailed → site.hours: [{ days, time }, ...]
+hoursDetailed: []
+# license → site.licence (site uses British spelling)
 license: ''
+# opening year → site.established
+established: 0
+neighbourhoods: []
+# Marketing copy → site.tagline / description / eyebrow / headline / ...
+copy:
+  logo: '' # emoji → site.logo (niche default if empty)
+  serviceLabel: '' # → site.serviceLabel (niche default if empty)
+  tagline: ''
+  description: ''
+  eyebrow: ''
+  headline: ''
 # Media (P4): social video found? else stock
 heroVideo: ''
 heroPoster: '/media/_template/hero.jpg'

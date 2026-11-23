@@ -48,7 +48,8 @@ Manual fallback, if you ever edit by hand:
 
 - `sitebuilder new <lead-id> --niche <niche> --city <city> [--area <area>]`
   → creates `leads/<lead-id>/{business.yaml,site-config.ts}` (copied from the
-  template; P6 rewrites the values, keep the shape) and claims the niche+area
+  template; `populate` rewrites the values, keep the shape) and claims the
+  niche+area
   in `leads/registry.yaml`. **Exclusivity: one client per niche per area**
   (area defaults to city) — a duplicate claim is a hard error.
 - `sitebuilder list` → table of claims: lead, niche, area, name, deployed, dir.
@@ -64,6 +65,29 @@ Manual fallback, if you ever edit by hand:
   added to one niche's config must be added to all (auto-repair carries an
   empty `media` block for this reason).
 
+## Populate (P6 — business.yaml → site-config values)
+
+- `sitebuilder populate <lead-id>` syncs `leads/<id>/business.yaml` — filled
+  by Claude from John's business lists, **no external AI API** — into the
+  VALUES of `leads/<id>/site-config.ts`.
+- The niche template stays the SHAPE source of truth: keys the lead copy is
+  missing are copied over from the template, only value spans are rewritten
+  (comments and the `media` block — owned by `media` — survive byte-for-byte),
+  and a key-set check against the template aborts the write on any drift.
+- Field map (`business.yaml` → `site`): `hours` → `hoursShort`,
+  `hoursDetailed` → `hours[]` (`{ days, time }`), `license` → `licence`,
+  `copy.*` → `tagline / description / eyebrow / headline / logo /
+  serviceLabel`; `rating`, `reviewCount`, `established` are coerced from
+  strings (`'1,234'` → `1102`).
+- Required (name, phone, address, area, city, hours, hoursDetailed,
+  established, neighbourhoods, copy.*) → hard error **before** anything is
+  written. Blank optional fields are written anyway with a warning
+  (`email`, `social`); blank `logo`/`serviceLabel` keep the template's
+  default. Unknown/missing `business.yaml` keys are flagged (typos read as
+  empty otherwise).
+- Chain for a real lead: `new` → fill `business.yaml` → `populate` →
+  `media` → `deploy`. Deploying an unpopulated lead publishes demo copy.
+
 ## Media (P4 stock fallback)
 
 - Stock library: `public/media/<niche>/` (served at `/media/<niche>/…`),
@@ -78,8 +102,8 @@ Manual fallback, if you ever edit by hand:
 - Before/after slider: one stock photo in both layers; the "before" side is
   a CSS salt-haze filter, so the halves always match until a lead supplies
   a real pair.
-- auto-repair has no library yet — download one before P6 populates a
-  repair lead.
+- auto-repair has no library yet — `sitebuilder media` fails for a repair
+  lead until one is downloaded (`populate` and the build are unaffected).
 
 ## Rules
 

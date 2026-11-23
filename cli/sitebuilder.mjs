@@ -5,7 +5,7 @@
 //   deploy    (P5) point src/ at the lead → build → one Vercel project per lead
 //   demo      (P5) point src/ back at the template demo (no lead active)
 //   media     (P4) stock fallback → fills media fields (social fetch next)
-//   populate  (P6) AI fills business.yaml + the lead's site-config copy
+//   populate  (P6) sync business.yaml (filled by Claude) → lead site-config VALUES
 //   import    (P8) TeamLeadHub CSV/Excel import (deferred)
 
 import {
@@ -165,9 +165,10 @@ function cmdNew(argv) {
   console.log(`created leads/${leadId}/ (business.yaml + site-config.ts from ${niche})`);
   console.log(`registry: claimed ${niche} / ${area} for '${leadId}'`);
   console.log('next:');
-  console.log(`  1. sitebuilder media ${leadId} --niche ${niche}   # stock photos`);
-  console.log('  2. populate (P6) fills business.yaml + site-config values');
-  console.log(`  3. sitebuilder deploy ${leadId} --no-vercel        # build only`);
+  console.log(`  1. fill leads/${leadId}/business.yaml (facts + copy — Claude does this from your list)`);
+  console.log(`  2. sitebuilder populate ${leadId}    # sync business.yaml → site-config values`);
+  console.log(`  3. sitebuilder media ${leadId} --niche ${niche}   # stock photos`);
+  console.log(`  4. sitebuilder deploy ${leadId} --no-vercel        # build gate`);
 }
 
 // ---------- list --------------------------------------------------------
@@ -380,7 +381,8 @@ function cmdMedia(argv) {
   let yaml = readText(yamlPath);
   const beforeYaml = yaml;
   yaml = yaml.replace(/^heroPoster:.*$/m, `heroPoster: '/media/${leadId}/hero.jpg'`);
-  if (yaml !== beforeYaml) writeFileSync(yamlPath, yaml);
+  const posterSet = yaml !== beforeYaml;
+  if (posterSet) writeFileSync(yamlPath, yaml);
 
   // Point the lead's site-config copy at the copied photos too — that's the
   // file the build actually reads (deploy writes src/site-config.ts → it).
@@ -395,8 +397,313 @@ function cmdMedia(argv) {
   }
 
   console.log(`copied ${files.length} stock photos → public/media/${leadId}/`);
-  console.log(`heroPoster set in leads/${leadId}/business.yaml`);
+  if (posterSet) console.log(`heroPoster set in leads/${leadId}/business.yaml`);
+  else if (!/^heroPoster:.*$/m.test(beforeYaml)) {
+    console.log(`warn: leads/${leadId}/business.yaml has no top-level 'heroPoster:' line — ` +
+      'media paths were still written into site-config.ts');
+  } else {
+    console.log(`heroPoster already current in leads/${leadId}/business.yaml`);
+  }
   console.log('heroVideo: social fetch not implemented yet — left as-is');
+}
+
+// ---------- populate (P6) ----------------------------------------------
+// Sync leads/<id>/business.yaml → the VALUES in the lead's site-config.ts.
+// business.yaml is filled by Claude from John's business lists (no external
+// AI API). The niche template stays the SHAPE source of truth: keys missing
+// from the lead are copied over, and only value spans are rewritten — so
+// comments and the media block (owned by `media`) survive byte-for-byte.
+//
+// mode: 'required' — refuse to run until it's filled (real business data)
+//       'always'   — write it even when blank (clears demo values; warns)
+//       'ifset'    — niche-level default; keep the template's when blank
+
+const POPULATE_MAP = [
+  ['name', 'name', 'required'],
+  ['phone', 'phone', 'required'],
+  ['address', 'address', 'required'],
+  ['area', 'area', 'required'],
+  ['city', 'city', 'required'],
+  ['hours', 'hoursShort', 'required'],
+  ['hoursDetailed', 'hours', 'required'],
+  ['established', 'established', 'required'],
+  ['neighbourhoods', 'neighbourhoods', 'required'],
+  ['copy.tagline', 'tagline', 'required'],
+  ['copy.description', 'description', 'required'],
+  ['copy.eyebrow', 'eyebrow', 'required'],
+  ['copy.headline', 'headline', 'required'],
+  ['rating', 'rating', 'always'],
+  ['reviewCount', 'reviewCount', 'always'],
+  ['email', 'email', 'always'],
+  ['license', 'licence', 'always'],
+  ['social', 'social', 'always'],
+  ['copy.logo', 'logo', 'ifset'],
+  ['copy.serviceLabel', 'serviceLabel', 'ifset'],
+];
+
+const blank = (v) =>
+  v === undefined ||
+  v === null ||
+  (typeof v === 'string' && !v.trim()) ||
+  (Array.isArray(v) && v.length === 0) ||
+  (typeof v === 'object' && Object.values(v).every(blank)) ||
+  v === 0;
+
+const getPath = (obj, path) =>
+  path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+
+// Numbers arrive as strings in pasted business lists ('1,234', '4.7').
+function num(v, path) {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string') {
+    const n = Number(v.replace(/,/g, '').trim());
+    if (Number.isFinite(n)) return n;
+  }
+  fail(`${path} must be a number — got ${JSON.stringify(v)}`);
+}
+
+const clip = (s, n = 56) => {
+  const t = String(s).replace(/\s+/g, ' ').trim();
+  return t.length > n ? `${t.slice(0, n - 1)}…` : t;
+};
+
+// JS/TS value → literal. Arrays put each element on its own line; objects
+// used as array elements render inline (matches the template's `hours`), the
+// rest are multi-line (matches `social`).
+function tsLiteral(v, indent, inline = false) {
+  if (typeof v === 'string') {
+    return `'${v
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/\r?\n/g, '\\n')}'`;
+  }
+  if (typeof v === 'number') return String(v);
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    const pad = ' '.repeat(indent + 2);
+    return `[\n${v.map((x) => pad + tsLiteral(x, indent + 2, true)).join(',\n')},\n${' '.repeat(indent)}]`;
+  }
+  if (v && typeof v === 'object') {
+    const es = Object.entries(v);
+    if (!es.length) return '{}';
+    if (inline) {
+      return `{ ${es.map(([k, x]) => `${k}: ${tsLiteral(x, indent, false)}`).join(', ')} }`;
+    }
+    const pad = ' '.repeat(indent + 2);
+    return `{\n${es.map(([k, x]) => `${pad}${k}: ${tsLiteral(x, indent + 2, false)}`).join(',\n')},\n${' '.repeat(indent)}}`;
+  }
+  return 'null';
+}
+
+// { start, end } of the VALUE of top-level `key` in a site-config literal:
+// from the first non-space after `  key:` to the depth-0 comma (or the
+// object's closing brace). Strings and // comments are skipped so commas
+// inside them never end the span.
+function findValueSpan(src, key) {
+  const m = new RegExp(`^  ${key}:`, 'm').exec(src);
+  if (!m) return null;
+  let i = m.index + m[0].length;
+  while (i < src.length && /\s/.test(src[i])) i++;
+  const start = i;
+  let depth = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "'" || c === '"' || c === '`') {
+      i++;
+      while (i < src.length) {
+        if (src[i] === '\\') {
+          i += 2;
+          continue;
+        }
+        if (src[i] === c) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '/') {
+      while (i < src.length && src[i] !== '\n') i++;
+      continue;
+    }
+    if (c === '{' || c === '[') {
+      depth++;
+      i++;
+      continue;
+    }
+    if (c === '}' || c === ']') {
+      if (depth === 0) break;
+      depth--;
+      i++;
+      continue;
+    }
+    if (c === ',' && depth === 0) break;
+    i++;
+  }
+  return { start, end: i };
+}
+
+// Full `  key: value,` entry text (used to heal shape drift from the template).
+function extractEntry(src, key) {
+  const m = new RegExp(`^  ${key}:`, 'm').exec(src);
+  if (!m) return null;
+  const span = findValueSpan(src, key);
+  if (!span) return null;
+  return src.slice(m.index, src[span.end] === ',' ? span.end + 1 : span.end);
+}
+
+// Top-level keys of the site object (indent exactly 2 — nested keys are 4+).
+const siteKeys = (src) => [...src.matchAll(/^  (\w+):/gm)].map((m) => m[1]);
+
+function cmdPopulate(argv) {
+  const f = flags(argv);
+  const [leadId] = f._;
+  if (!leadId) fail('usage: sitebuilder populate <lead-id>');
+  const leadDir = resolve(root, 'leads', leadId);
+  const yamlPath = join(leadDir, 'business.yaml');
+  const sitePath = join(leadDir, 'site-config.ts');
+  if (!existsSync(yamlPath)) {
+    fail(`leads/${leadId}/business.yaml not found — run \`sitebuilder new\` first`);
+  }
+  if (!existsSync(sitePath)) {
+    fail(`leads/${leadId}/site-config.ts not found — run \`sitebuilder new\` first`);
+  }
+  const biz = readYaml(yamlPath);
+  if (!biz) fail(`could not parse ${yamlPath}`);
+
+  // Shape check against leads/_template/business.yaml — a typo'd key
+  // ('hours_short') would silently read as empty, so flag it loudly.
+  const tplYamlPath = resolve(root, 'leads/_template/business.yaml');
+  if (existsSync(tplYamlPath)) {
+    const want = [...readText(tplYamlPath).matchAll(/^(\w+):/gm)].map((m) => m[1]);
+    const have = Object.keys(biz);
+    for (const k of have.filter((k) => !want.includes(k))) {
+      console.log(`warn: business.yaml has '${k}' — not in leads/_template/business.yaml (typo? populate ignores it)`);
+    }
+    for (const k of want.filter((k) => !have.includes(k))) {
+      const mapped = POPULATE_MAP.some(([y]) => y === k);
+      console.log(
+        mapped
+          ? `warn: business.yaml is missing '${k}' — populate treats it as empty`
+          : `note: business.yaml is missing '${k}' (informational only — not synced into site-config)`,
+      );
+    }
+  }
+  const niche = biz.niche;
+  if (!niche) fail(`leads/${leadId}/business.yaml has no 'niche' field`);
+  const tplPath = resolve(root, 'templates', niche, 'site-config.ts');
+  if (!existsSync(tplPath)) fail(`templates/${niche}/site-config.ts not found`);
+  let tplSrc = readText(tplPath);
+
+  // 1. Coerce numbers (pasted lists bring '4.7' and '1,234').
+  if (blank(biz.rating)) biz.rating = 0;
+  else biz.rating = num(biz.rating, 'rating');
+  if (blank(biz.reviewCount)) biz.reviewCount = 0;
+  else biz.reviewCount = num(biz.reviewCount, 'reviewCount');
+  if (!blank(biz.established)) biz.established = num(biz.established, 'established');
+  if (!biz.email) biz.email = '';
+  if (!biz.license) biz.license = '';
+  if (!biz.social || typeof biz.social !== 'object') biz.social = {};
+
+  // 2. Required fields — refuse to publish a half-filled lead.
+  const missing = [];
+  for (const [y, , mode] of POPULATE_MAP) {
+    if (mode === 'required' && blank(getPath(biz, y))) missing.push(y);
+  }
+  if (missing.length) {
+    fail(
+      `business.yaml is missing required field(s): ${missing.join(', ')}\n` +
+        `  fill them in leads/${leadId}/business.yaml, then re-run populate`,
+    );
+  }
+
+  // 3. Type-check structured fields before writing anything.
+  if (!Array.isArray(biz.hoursDetailed)) fail('hoursDetailed must be a list of { days, time }');
+  for (const h of biz.hoursDetailed) {
+    if (!h || typeof h.days !== 'string' || typeof h.time !== 'string') {
+      fail(`hoursDetailed entries must be { days, time } strings — got ${JSON.stringify(h)}`);
+    }
+  }
+  if (!Array.isArray(biz.neighbourhoods)) fail('neighbourhoods must be a list of strings');
+  for (const n of biz.neighbourhoods) {
+    if (typeof n !== 'string') fail(`neighbourhoods entries must be strings — got ${JSON.stringify(n)}`);
+  }
+
+  // 4. Shape heal: keys the template gained since `new` copied the file.
+  let src = readText(sitePath);
+  const tplKeys = siteKeys(tplSrc);
+  const extra = siteKeys(src).filter((k) => !tplKeys.includes(k));
+  for (const k of extra) {
+    console.log(`warn: leads/${leadId}/site-config.ts has '${k}' but templates/${niche} does not — shape-parity rule: add it to the template or drop it here`);
+  }
+  const healed = tplKeys.filter((k) => !siteKeys(src).includes(k));
+  for (const k of healed) {
+    const entry = extractEntry(tplSrc, k);
+    if (!entry) fail(`templates/${niche}/site-config.ts has an unreadable '${k}' entry`);
+    src = src.replace(/\n\};/, `\n${entry}\n};`);
+    console.log(`  healed: added '${k}' from the template${POPULATE_MAP.some(([y, kk]) => kk === k) ? ' (populate overwrites it below if business.yaml has it)' : ' (demo value — media owns it)'}`);
+  }
+
+  // 5. Rewrite value spans (descending, so earlier offsets stay valid).
+  const writes = [];
+  const warns = [];
+  const notes = [];
+  const reps = [];
+  for (const [y, k, mode] of POPULATE_MAP) {
+    let v = getPath(biz, y);
+    if (mode === 'ifset' && blank(v)) {
+      const span = findValueSpan(src, k);
+      notes.push(`${y} not set — keeping template default ${span ? clip(src.slice(span.start, span.end)) : ''}`);
+      continue;
+    }
+    if (y === 'social') {
+      v = { facebook: v.facebook || '#', instagram: v.instagram || '#' };
+      if (blank(getPath(biz, 'social'))) {
+        warns.push('social not set — footer links point at # placeholders');
+      }
+    }
+    if (mode === 'always' && blank(getPath(biz, y)) && y !== 'social') {
+      if (y === 'rating' || y === 'reviewCount') {
+        warns.push(`${y} is 0 — the site will show 0 until you fill business.yaml`);
+      } else {
+        warns.push(`${y} is blank — wrote it anyway (cleared the template's demo value)`);
+      }
+    }
+    const span = findValueSpan(src, k);
+    if (!span) fail(`leads/${leadId}/site-config.ts has no '${k}' key after healing — unexpected file layout`);
+    const lit = tsLiteral(v, 2);
+    if (src.slice(span.start, span.end) === lit) continue;
+    reps.push({ k, y, span, lit, old: src.slice(span.start, span.end) });
+  }
+  reps.sort((a, b) => b.span.start - a.span.start);
+  for (const r of reps) {
+    src = src.slice(0, r.span.start) + r.lit + src.slice(r.span.end);
+    writes.push(r);
+  }
+
+  // 6. Verify shape parity with the template, then write once.
+  const outKeys = siteKeys(src).sort().join(',');
+  if (outKeys !== [...tplKeys].sort().join(',')) {
+    fail(
+      `shape check failed after rewrite — keys differ from templates/${niche}/site-config.ts\n` +
+        `  lead:     ${outKeys}\n  template: ${[...tplKeys].sort().join(',')}\n` +
+        '  nothing was written',
+    );
+  }
+  if (writes.length || healed.length) writeFileSync(sitePath, src);
+
+  console.log(`populate ${leadId} — ${writes.length} value(s) synced to leads/${leadId}/site-config.ts`);
+  for (const r of writes.slice().reverse()) {
+    console.log(`  ${r.k}: ${clip(r.old)} → ${clip(r.lit)}`);
+  }
+  if (!writes.length && !healed.length) console.log('  already in sync with business.yaml');
+  for (const n of notes) console.log(`note: ${n}`);
+  for (const w of warns) console.log(`warn: ${w}`);
+  if (!existsSync(resolve(root, 'public/media', leadId))) {
+    console.log(`next: sitebuilder media ${leadId} --niche ${niche}   # stock photos`);
+  }
+  console.log(`then: sitebuilder deploy ${leadId} --no-vercel       # build gate`);
 }
 
 // ---------- dispatch ----------------------------------------------------
@@ -410,6 +717,7 @@ if (!cmd || !COMMANDS.includes(cmd)) {
   console.log('  list                                                show leads + claims');
   console.log('  deploy <lead-id> [--no-vercel] [--no-build]         build + Vercel');
   console.log('  demo                                                back to template demo');
+  console.log('  populate <lead-id>                                  business.yaml → site-config values');
   process.exit(cmd ? 1 : 0);
 }
 
@@ -423,6 +731,8 @@ if (cmd === 'new') {
   cmdDemo();
 } else if (cmd === 'media') {
   cmdMedia(argv);
+} else if (cmd === 'populate') {
+  cmdPopulate(argv);
 } else {
   console.log(`[stub] '${cmd}' lands in its planned phase — see AGENTS.md / HANDOFF.md`);
 }
