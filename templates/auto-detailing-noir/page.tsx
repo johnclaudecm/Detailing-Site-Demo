@@ -123,6 +123,9 @@ export default function Home() {
           <div className="mt-10">
             <BookingFlow ctaLabel="Lock in my price" />
           </div>
+          <p className="mt-5 text-center text-sm text-slate-200">
+            Fully insured · Indoor climate-controlled studio · Certified coating installers
+          </p>
         </div>
       </section>
 
@@ -226,7 +229,10 @@ export default function Home() {
           <p className="font-display mb-7 text-center text-xs text-slate-300">Products we trust</p>
           <div className="marquee-pausable flex w-max marquee-left [--marquee-speed:30s]" aria-hidden>
             {[...site.brands, ...site.brands, ...site.brands, ...site.brands].map((b, i) => (
-              <span key={i} className="font-display px-10 text-xl text-white/70 sm:text-2xl">{b}</span>
+              <span key={i} className="flex items-center">
+                <span className="font-display px-8 text-xl tracking-wider text-white/70 sm:px-10 sm:text-2xl">{b}</span>
+                <GemIcon className="h-4 w-4 text-[var(--accent)]/60" />
+              </span>
             ))}
           </div>
           <p className="sr-only">{site.brands.join(', ')}</p>

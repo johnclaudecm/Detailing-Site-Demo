@@ -28,16 +28,16 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-black/20 lg:bg-gradient-to-r lg:from-black lg:from-[36%] lg:via-black/40 lg:via-[50%] lg:to-transparent" />
       <div className="hex-bg absolute inset-y-0 left-0 -z-10 hidden w-[45%] opacity-40 [mask-image:linear-gradient(90deg,#000_40%,transparent)] lg:block" />
 
-      <div className="mx-auto flex min-h-[66svh] max-w-7xl items-center px-4 py-14 lg:min-h-[68vh]">
-        <div className="max-w-xl">
+      <div className="mx-auto flex min-h-[66svh] max-w-7xl items-center px-4 pb-7 pt-14 lg:min-h-[68vh] lg:py-14">
+        <div className="max-w-xl lg:max-w-2xl">
           <Pill>{site.eyebrow}</Pill>
-          <h1 className="font-display mt-6 break-words text-balance text-[1.7rem] leading-[1.15] text-white sm:text-5xl">
-            <span className="text-accent-grad">{lead}</span> {rest}
+          <h1 className="font-display mt-6 break-words text-balance text-[1.7rem] leading-[1.15] text-white sm:text-5xl lg:text-[3.5rem]">
+            <span className="text-accent-grad lg:whitespace-nowrap">{lead}</span> {rest}
           </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg lg:max-w-lg lg:text-xl">
             {site.tagline}
           </p>
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-200">
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-200 lg:text-base">
             <span>
               <strong className="text-white">From {money(PACKAGES[0].prices[0])}</strong> · fixed price
             </span>
@@ -56,7 +56,7 @@ export function Hero() {
               Call {site.phone}
             </CtaButton>
           </div>
-          <p className="mt-4 text-sm text-slate-300">Open {site.hoursShort}</p>
+          <p className="mt-4 pr-14 text-sm text-slate-300 lg:pr-0 lg:text-base">Open {site.hoursShort}</p>
         </div>
       </div>
 

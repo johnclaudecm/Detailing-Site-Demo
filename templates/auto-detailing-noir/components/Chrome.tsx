@@ -119,7 +119,7 @@ export function Footer() {
         </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3">
-            <p className="py-2 text-xs text-slate-400">
+            <p className="py-2 text-xs text-slate-300">
               © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
             </p>
             <MotionToggle />
@@ -135,7 +135,10 @@ export function StickyCallBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/10 bg-black/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <a href={tel()} className="flex-1 py-3.5 text-center text-base font-semibold text-white">
-        📞 {site.phone}
+        <svg viewBox="0 0 24 24" className="mr-2 inline h-4 w-4 -translate-y-px text-[var(--accent)]" fill="currentColor" aria-hidden>
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+        </svg>
+        <span className="whitespace-nowrap">{site.phone}</span>
       </a>
       <a href="/#book" className="flex-[1.3] bg-[var(--accent)] py-3.5 text-center text-base font-bold text-black">
         {site.stickyCta}

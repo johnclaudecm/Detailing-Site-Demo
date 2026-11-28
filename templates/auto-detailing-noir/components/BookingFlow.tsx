@@ -17,10 +17,42 @@ const ADDONS = [
   { id: 'salt', label: 'Salt stain extraction', price: 49 },
 ];
 
-const SLOTS = [
-  '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
-  '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
-];
+// local date as YYYY-MM-DD (toISOString would be UTC → wrong day at night)
+const today = () => new Date().toLocaleDateString('en-CA');
+
+// Drop-off start hours (24h); each day only shows the ones inside its opening hours.
+const SLOT_HOURS = [8, 9, 10, 11, 13, 14, 15, 16];
+const slotLabel = (h: number) => `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
+
+const DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+/**
+ * Opening hours for a weekday (0 = Sun) read from site.hours, e.g.
+ * { days: 'Monday – Friday', time: '8:00 am – 6:00 pm' } → [8, 18].
+ * 'closed' when that day says Closed; null when unparseable (show every slot).
+ */
+function openHours(day: number): [number, number] | 'closed' | null {
+  for (const h of site.hours) {
+    const d = h.days.toLowerCase().match(/sun|mon|tue|wed|thu|fri|sat/g) ?? [];
+    const idx = d.map((x) => DAY.indexOf(x));
+    const hit = idx.length === 2 && /[–-]|to/.test(h.days) ? day >= idx[0] && day <= idx[1] : idx.includes(day);
+    if (!hit) continue;
+    if (/closed/i.test(h.time)) return 'closed';
+    const t = [...h.time.matchAll(/(\d{1,2})(?::\d\d)?\s*(am|pm)/gi)].map(
+      ([, n, ap]) => (+n % 12) + (ap.toLowerCase() === 'pm' ? 12 : 0),
+    );
+    return t.length === 2 ? [t[0], t[1]] : null;
+  }
+  return null;
+}
+
+function slotsFor(date: string): number[] {
+  if (!date) return SLOT_HOURS;
+  const hours = openHours(new Date(date + 'T12:00').getDay());
+  if (hours === 'closed') return [];
+  const nowHour = date === today() ? new Date().getHours() : -1;
+  return SLOT_HOURS.filter((h) => h > nowHour && (!hours || (h >= hours[0] && h < hours[1])));
+}
+
 
 const STEPS = ['Package', 'Size', 'Add-ons', 'Time', 'Contact'];
 
@@ -42,9 +74,6 @@ const EMPTY: Form = {
 };
 
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
-const closedSunday = site.hours.some((h) => /sun/i.test(h.days) && /closed/i.test(h.time));
-// local date as YYYY-MM-DD (toISOString would be UTC → wrong day at night)
-const today = () => new Date().toLocaleDateString('en-CA');
 
 const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-3 text-base text-white [color-scheme:dark] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30';
@@ -117,7 +146,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </h3>
         <p className="mx-auto mt-2 max-w-md text-slate-300">
           We’ll text {form.phone} within 15 minutes to confirm your{' '}
-          {pkg?.label ?? 'detail'} ({SIZES[sizeIdx]?.label}) on {form.date}{' '}
+          {pkg?.label ?? 'detail'}{sizeIdx >= 0 && form.packageId !== 'unsure' ? ` (${SIZES[sizeIdx].label})` : ''} on {form.date}{' '}
           at {form.time}.
         </p>
         {addonList.length > 0 && (
@@ -152,7 +181,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <li
             key={label}
             className={`flex flex-1 flex-col items-center gap-1 text-center text-xs font-bold sm:text-xs ${
-              i <= step ? 'text-[var(--accent)]' : 'text-slate-400'
+              i <= step ? 'text-[var(--accent)]' : 'text-slate-300'
             }`}
             aria-current={i === step ? 'step' : undefined}
           >
@@ -160,7 +189,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               className={`grid h-8 w-8 place-items-center rounded-full text-sm ${
                 i <= step
                   ? 'bg-[var(--accent)] text-black'
-                  : 'bg-white/10 text-slate-400'
+                  : 'bg-white/15 text-slate-200'
               }`}
             >
               {i < step ? '✓' : i + 1}
@@ -173,6 +202,14 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
       <p className="mt-2 text-center text-xs font-semibold text-slate-300 sm:hidden">
         Step {step + 1} of {STEPS.length} · {STEPS[step]}
       </p>
+
+      {/* Running price from step 2 on (step 5 has the full summary) */}
+      {step >= 1 && step <= 3 && total !== null && (
+        <p className="mt-4 rounded-lg bg-white/[0.04] px-4 py-2.5 text-center text-sm text-slate-200">
+          Your price: <strong className="text-white">{money(total)} + HST</strong>
+          {deposit > 0 && <span> · 20% deposit {money(deposit)}</span>}
+        </p>
+      )}
 
       {/* Step 1: package */}
       {step === 0 && (
@@ -325,22 +362,27 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               min={today()}
               onChange={(e) => {
                 const d = e.target.value;
-                if (d && closedSunday && new Date(d + 'T12:00').getDay() === 0) {
-                  setDateNote('We’re closed Sundays — pick another day.');
-                  return set({ date: '' });
+                if (d && slotsFor(d).length === 0) {
+                  setDateNote(
+                    openHours(new Date(d + 'T12:00').getDay()) === 'closed'
+                      ? 'We’re closed that day — pick another one.'
+                      : 'No times left that day — pick another one.',
+                  );
+                  return set({ date: '', time: '' });
                 }
                 setDateNote('');
-                set({ date: d });
+                // keep the chosen time only if it still exists on the new day
+                set({ date: d, time: slotsFor(d).map(slotLabel).includes(form.time) ? form.time : '' });
               }}
               className={field}
             />
           </label>
           {dateNote && <p className="mt-2 text-sm font-semibold text-amber-200" role="alert">{dateNote}</p>}
           <p className="mt-4 text-sm font-semibold text-slate-300">
-            Preferred time
+            {pkg?.deposit ? 'Preferred drop-off time' : 'Preferred time'}
           </p>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {SLOTS.map((t) => (
+            {slotsFor(form.date).map(slotLabel).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -355,6 +397,12 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-sm text-slate-300">
+            Need it today?{' '}
+            <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+              Call {site.phone}
+            </a>
+          </p>
         </fieldset>
       )}
 
@@ -419,7 +467,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <div className="mt-4 rounded-lg bg-white/[0.04] p-4 text-sm text-slate-300">
             <p className="font-bold text-white">Your price</p>
             <p className="mt-1">
-              {pkg?.label ?? 'Package'} · {SIZES[sizeIdx]?.label ?? '—'}{' '}
+              {pkg?.label ?? 'Package'}{form.packageId !== 'unsure' && sizeIdx >= 0 ? ` · ${SIZES[sizeIdx].label}` : ''}{' '}
               <strong>
                 {basePrice !== null ? `$${basePrice}` : 'quoted on inspection'}
               </strong>
@@ -461,7 +509,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
       <div className="mt-6 flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => setStep((s) => Math.max(0, s - 1))}
+          onClick={() => setStep((s) => (s === 2 && form.packageId === 'unsure' ? 0 : Math.max(0, s - 1)))}
           disabled={step === 0}
           className="rounded-full border border-white/20 px-5 py-3 font-semibold text-slate-200 disabled:invisible"
         >
@@ -475,7 +523,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         {step < STEPS.length - 1 ? (
           <button
             type="button"
-            onClick={() => canAdvance && setStep((s) => s + 1)}
+            onClick={() => canAdvance && setStep((s) => (s === 0 && form.packageId === 'unsure' ? 2 : s + 1))}
             disabled={!canAdvance}
             className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-60"
           >

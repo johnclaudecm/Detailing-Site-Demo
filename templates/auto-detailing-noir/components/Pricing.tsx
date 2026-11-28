@@ -61,7 +61,7 @@ export function Pricing() {
                     Most popular
                   </span>
                 )}
-                <h3 className="font-display text-base text-white">{p.name}</h3>
+                <h3 className="font-display text-base text-white xl:min-h-12">{p.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">{p.blurb}</p>
                 <div className="mt-auto border-t border-white/10 pt-5">
@@ -69,9 +69,10 @@ export function Pricing() {
                   <p className="font-display mt-1 text-4xl text-white">
                     {money(p.prices[size])}
                   </p>
-                  {p.deposit && (
-                    <p className="mt-2 text-sm text-slate-300">20% deposit holds your slot</p>
-                  )}
+                  {/* every card gets this line so the price rows line up */}
+                  <p className="mt-2 text-sm text-slate-300">
+                    {p.deposit ? '20% deposit holds your slot' : 'Paid at pickup'}
+                  </p>
                   <button
                     type="button"
                     onClick={() => book(p.id)}
