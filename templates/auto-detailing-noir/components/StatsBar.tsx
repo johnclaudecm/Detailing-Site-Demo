@@ -15,7 +15,8 @@ function Counter({ value, decimals = 0, prefix = '', suffix = '', run }: Stat & 
     const ms = 1400;
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / ms);
+      // first rAF stamp can predate `start` → clamp, or the stat reads "-0"
+      const p = Math.min(1, Math.max(0, (t - start) / ms));
       setN(value * (1 - Math.pow(1 - p, 3))); // ease-out
       if (p < 1) raf = requestAnimationFrame(tick);
     };
