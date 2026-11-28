@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/site-config';
-import { ArrowIcon } from './ui';
+import { CtaButton, ShieldLogo } from './ui';
 import { MobileMenu } from './MobileMenu';
 import { MotionToggle } from './motion';
 
@@ -17,8 +17,9 @@ const tel = () => 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 function Logo() {
   return (
     <Link href="/" className="flex min-w-0 items-center gap-3">
-      <span className="font-display grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[var(--accent)]/60 bg-[var(--accent)]/10 text-sm text-[var(--accent)]">
-        {site.logo}
+      <span className="relative grid h-11 w-9 shrink-0 place-items-center text-[var(--accent)]">
+        <ShieldLogo className="absolute inset-0 h-full w-full" />
+        <span className="font-display relative -mt-1 text-[10px] text-black">{site.logo}</span>
       </span>
       <span className="min-w-0 leading-tight">
         <span className="font-display block max-w-[12rem] text-sm text-white line-clamp-2 sm:max-w-none sm:line-clamp-none sm:text-base">{site.name}</span>
@@ -34,8 +35,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Logo />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <div className="float-in min-w-0">
+          <Logo />
+        </div>
+        <nav className="float-in hidden items-center gap-1 [--float-from:-11px] lg:flex" aria-label="Main">
           {NAV.map((n, i) => (
             <span key={n.href} className="flex items-center">
               {i > 0 && <span className="px-2 text-[var(--accent)]/60">/</span>}
@@ -49,15 +52,9 @@ export function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <Link
-            href="/#book"
-            className="group hidden items-center gap-3 rounded-full bg-[var(--accent)] py-1.5 pl-5 pr-1.5 text-xs font-bold uppercase tracking-wide text-black sm:inline-flex"
-          >
-            {site.headerCta}
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-[var(--accent)] transition group-hover:rotate-45">
-              <ArrowIcon />
-            </span>
-          </Link>
+          <span className="float-in hidden sm:inline-flex">
+            <CtaButton href="/#book" size="sm">{site.headerCta}</CtaButton>
+          </span>
           <MobileMenu>
               {NAV.map((n) => (
                 <Link

@@ -111,3 +111,78 @@ section:hover > div > .marquee-right,
     transition: none;
   }
 }
+
+/* ================= V2 shared pieces (SPEC.md #1, #2-4, #5, #11, #14, #15) ================= */
+
+.noir { --noir-card: #1a1a1a; --noir-glass: rgba(52, 52, 52, 0.55); }
+
+/* #1 Eyebrow pill: crisp teal arc travels around the border (conic ring, no glow). */
+@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes noir-rotate-border { to { --angle: 360deg; } }
+.eyebrow-pill {
+  position: relative;
+  isolation: isolate;
+  border-radius: 100px / 300px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.eyebrow-pill::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), var(--accent) 0%, rgba(255, 255, 255, 0.1) 20%, rgba(255, 255, 255, 0.1) 80%, var(--accent) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: noir-rotate-border 3s linear infinite;
+  pointer-events: none;
+}
+
+/* #2-4, #15 Flat-top hexagon (button chips, social icons, scroll button). */
+.clip-hex { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
+/* #5, #11, #13 Slanted edges. */
+.clip-slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); }      /* hero row */
+.hex-bg.hex-art { background-color: transparent; }   /* line art over another background */
+.clip-window { clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); }           /* window rows */
+.clip-panel { clip-path: polygon(0 5%, 100% 0, 100% 94%, 0 100%); }            /* glass panel */
+.clip-card { clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%); }             /* photo cards */
+.glass-panel { background: var(--noir-glass); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* #11 Fixed-bg "window": crisp top, fades to black. iOS ignores fixed → scroll below md. */
+.window-bg { background-size: cover; background-position: 50% 100px; background-attachment: scroll; position: relative; }
+@media (min-width: 768px) { .window-bg { background-attachment: fixed; } }
+.window-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(359deg, #000 1%, #000 19%, rgba(0, 0, 0, 0.118) 56%);
+  pointer-events: none;
+}
+
+/* #14 animate.css-style bounce: rests, hops -30px, rebounds -15px, settles. */
+@keyframes noir-bounce {
+  0%, 20%, 53%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+  40%, 43% { transform: translateY(-30px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+  70% { transform: translateY(-15px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+  80% { transform: translateY(0); }
+  90% { transform: translateY(-4px); }
+}
+.bounce-loop { animation: noir-bounce 3s ease infinite; transform-origin: center bottom; }
+
+/* #6 Header float-in, played once on load. */
+@keyframes noir-float-in { from { opacity: 0; transform: translateY(var(--float-from, -30px)); } }
+.float-in { animation: noir-float-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Hero: black → teal vertical wash under the copy. */
+.hero-wash { background: linear-gradient(180deg, #000 75%, var(--accent) 100%); }
+
+.motion-paused .eyebrow-pill::before,
+.motion-paused .bounce-loop { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-pill::before { animation: none; --angle: 45deg; }
+  .bounce-loop, .float-in { animation: none; }
+}

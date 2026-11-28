@@ -45,7 +45,7 @@ export function HeroVideo({ src, poster, className }: { src: string; poster: str
         onClick={() => setMotionPaused(!paused)}
         aria-pressed={paused}
         aria-label={paused ? 'Play background motion' : 'Pause background motion'}
-        className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur hover:border-[var(--accent)]"
+        className="absolute bottom-16 right-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur hover:border-[var(--accent)]"
       >
         {paused ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg>

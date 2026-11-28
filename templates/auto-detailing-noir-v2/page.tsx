@@ -44,7 +44,7 @@ export default function Home() {
       <StatsBar />
 
       {/* Services carousel — black */}
-      <section className="bg-black px-4 pb-4 pt-16 sm:pt-20">
+      <section id="services" className="scroll-mt-20 bg-black px-4 pb-4 pt-16 sm:pt-20">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <SectionTitle
@@ -179,7 +179,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <CtaButton href="#book">Book with {site.owner.name.split(' ')[0]}</CtaButton>
-                <CtaButton href={tel} variant="ghost">
+                <CtaButton href={tel} variant="dark">
                   Call {site.phone}
                 </CtaButton>
               </div>

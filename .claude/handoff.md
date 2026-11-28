@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S2 scaffold done → S3 build next)
+**Updated:** 2026-11-28 (S3 part 1 done: shared pieces + header + hero)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -19,13 +19,18 @@ exactly, with OUR words, photos, logo and brand names (HQD is a real business; n
   `templates/README.md` rows (V1 frozen, V2 planned), `docs/noir-v2-plan.md`.
 
 ## The exact next action
-S1 recon DONE (`docs/reference/hqd/SPEC.md`). S2 scaffold DONE (dee3436): `templates/auto-detailing-noir-v2/`
-is a straight copy of V1 with its own config + `public/media/auto-detailing-noir-v2/`; webpack build green.
-**Next: S3** — build from SPEC.md, shared pieces first: eyebrow pill (#1), buttons + hex chip (#2-4),
-slanted panel/clip-paths (#11), hex art, shield logo (#14). Then header → hero → … per `docs/noir-v2-plan.md`.
-To preview V2 you must run `sitebuilder demo auto-detailing-noir-v2`, which flips src/ — check first that no
-other session's dev server on :3000 needs V1. Verify builds in a throwaway worktree
-(junction node_modules → use `npx next build --webpack`; Turbopack refuses the junction).
+S3 part 1 DONE: shared pieces in V2 (`theme.css` bottom block: eyebrow-pill conic arc, `.clip-hex`, slant clips
+`.clip-slant-bottom/.clip-window/.clip-panel/.clip-card`, `.glass-panel`, `.window-bg` (fixed ≥md), `.bounce-loop`,
+`.float-in`, `.hero-wash`, `.hex-art`; `components/ui.tsx`: `Pill`, `CtaButton` variant solid|dark + size md|sm with hex
+chip (tel: → phone icon), `ShieldLogo`, `PhoneIcon`). Header = shield logo + float-in + sm CtaButton. Hero = SPEC #5
+(slant bottom, teal wash, slanted video, vertical rating pill, hex scroll btn → `#services`). V2 accent = `#1dccbb`.
+Build green; checked 1440 + 375 (no overflow) in a throwaway worktree.
+**Next: S3 part 2** — services carousel (#8) → ribbons 28 s/-3deg with shield separator (#9) → why-us (#10) →
+window/awards (#11, use the ready CSS classes) → brands 30 s (#12) → service area gallery 4 s + bouncing ShieldLogo (#13-14)
+→ social hex icons (#15-16) → restyled extras → footer (#17).
+To preview: build in a throwaway worktree (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,
+`npx next build --webpack`), serve `out/` with `python -m http.server 3101 -d out` (4173 is taken; `next start` fails on
+output: export). Hidden Browser pane can't show :hover — check hover rules via JS.
 
 ## Pending decisions (owner must answer)
 - none for S1. Ask John before adding any npm dependency during S3.

@@ -4,7 +4,7 @@
 niche: auto-detailing
 name: 'Noir V2 — Hyer Quality Detail finish (spec in docs/reference/hqd/SPEC.md)'
 city: toronto
-accent: '#2dd4bf'
+accent: '#1dccbb' # HQD teal rgb(29,204,187)
 currency: CAD
 taxNote: '+ HST'
 spelling: en-CA

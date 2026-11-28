@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-/** Small shared bits for this template only: icons, pill, CTA buttons. */
+/** Small shared bits for this template only: icons, shield, pill, CTA buttons. */
 
 export function ArrowIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -19,42 +19,74 @@ export function GemIcon({ className = 'h-7 w-7' }: { className?: string }) {
   );
 }
 
+export function PhoneIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+    </svg>
+  );
+}
+
+/** Our own faceted shield mark (SPEC #14) — original art, fills with currentColor. */
+export function ShieldLogo({ className = 'h-10 w-10' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 74 98" className={className} aria-hidden>
+      <path d="M37 2 72 14v32c0 24-15 40-35 50C17 86 2 70 2 46V14Z" fill="currentColor" />
+      <path d="M37 2v94M2 14l35 22 35-22M2 46l35-10 35 10M37 36 18 80M37 36l19 44" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M37 2 2 14l35 22Z" fill="#fff" fillOpacity=".22" />
+      <path d="M37 36 2 46c0 14 6 26 16 34Z" fill="#000" fillOpacity=".18" />
+      <path d="M37 36l35 10c0 14-6 26-16 34Z" fill="#fff" fillOpacity=".1" />
+    </svg>
+  );
+}
+
+/** Eyebrow pill with the travelling teal border arc (SPEC #1; CSS in theme.css). */
 export function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-200">
-      <span className="text-[var(--accent)]">✦</span>
+    <span className="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-100">
+      <span className="text-[var(--accent)]" aria-hidden>✦</span>
       {children}
     </span>
   );
 }
 
-/** Primary pill CTA with the arrow-in-circle chip. */
+/**
+ * Pill CTA with a hexagon icon chip (SPEC #2-4). No movement on hover, only
+ * a .2s colour swap: solid teal ⇄ dark outline. tel: links get a phone icon.
+ */
 export function CtaButton({
   href,
   children,
   variant = 'solid',
+  size = 'md',
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: 'solid' | 'ghost';
+  variant?: 'solid' | 'dark';
+  size?: 'md' | 'sm';
 }) {
   const solid = variant === 'solid';
+  const sm = size === 'sm';
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-bold uppercase tracking-wide transition ${
+      className={`group inline-flex items-center justify-between gap-4 rounded-full border border-[var(--accent)] font-bold uppercase tracking-wide transition-colors duration-200 ${
+        sm ? 'py-1 pl-5 pr-1.5 text-[11px]' : 'py-1.5 pl-6 pr-2 text-xs sm:text-[13px]'
+      } ${
         solid
-          ? 'bg-[var(--accent)] text-black hover:brightness-110'
-          : 'border border-[var(--accent)]/70 text-white hover:bg-[var(--accent)]/10'
+          ? 'bg-[var(--accent)] text-black hover:bg-[var(--noir-card)] hover:text-white'
+          : 'bg-[var(--noir-card)] text-white hover:bg-[var(--accent)] hover:text-black'
       }`}
     >
       {children}
       <span
-        className={`grid h-9 w-9 place-items-center rounded-full transition group-hover:rotate-45 ${
-          solid ? 'bg-black text-[var(--accent)]' : 'bg-[var(--accent)] text-black'
+        className={`clip-hex grid shrink-0 place-items-center transition-colors duration-200 ${sm ? 'h-8 w-9' : 'h-9 w-10'} ${
+          solid
+            ? 'bg-[var(--noir-card)] text-white group-hover:bg-[var(--accent)] group-hover:text-black'
+            : 'bg-[var(--accent)] text-black group-hover:bg-[var(--noir-card)] group-hover:text-white'
         }`}
       >
-        <ArrowIcon />
+        {href.startsWith('tel:') ? <PhoneIcon /> : <ArrowIcon />}
       </span>
     </Link>
   );
