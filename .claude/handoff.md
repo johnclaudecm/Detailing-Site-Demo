@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S3 part 2 done: every SPEC section built)
+**Updated:** 2026-11-28 (S3 done: extras + stock pages restyled)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -30,11 +30,16 @@ teal diagonal), awards → "window" (fixed photo, glass panel, photo card, HexCl
 service area (window row, `RotatingGallery` 4 s crossfade, bouncing ShieldLogo), social section (`SocialHexRow` from
 `site.social`, 4 tiles) + 2nd ribbons, footer (map embed + glass card). Page order: hero, stats, services, ribbons,
 why-us, pricing, booking, before/after, owner, awards window, brands, service area, FAQ, social, ribbons, footer.
-**Next: S3 part 3** — restyle the extras to the V2 look (Pricing, BookingFlow, BeforeAfter, owner, StatsBar, FAQ:
-use `--noir-card`, clip-hex chips, teal-only accents, drop `text-accent-grad`/`GemIcon`), then the 4 stock pages
-(`pages/*.tsx`, `PageHeader`). Then S4 (375px per section, reduced motion, focus, all-template builds, re-score).
-To preview: build in a throwaway worktree (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,
-`npx next build --webpack`), serve `out/` with `python -m http.server 3101 -d out` (4173 is taken; `next start` fails on
+S3 part 3 DONE: extras restyled to V2 — flat `--noir-card` cards (rounded-md, white/15 border → teal on hover, no lift,
+no glow), clip-hex chips (stats markers, booking steps, FAQ +, slider handle, Most-popular badge, services icons),
+`CtaButton` now takes `onClick` (renders a `<button>`; used by Pricing "Book X"), `text-accent-grad` + `GemIcon` deleted,
+old teal `#2dd4bf` gone from theme.css (hex tile + `.noir-glow` follow V2 teal), owner photo = `clip-card` + HexCluster,
+`PageHeader` = hex + slant bottom. Verified: tsc + build green, 375px no overflow on all 5 pages, Pricing → booking add-ons
+at $299.
+**Next: S4** — `prefers-reduced-motion` check in a real browser, keyboard focus on every control, `npm run build` for all
+4 templates, then re-score with the 2 Sonnet critics (tell John first: 2 agents, Sonnet).
+To preview: build in a throwaway worktree (copy the uncommitted template folder in) (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,
+`npx next build --webpack`), serve `out/` (sub-pages are `/services.html` etc.) with `python -m http.server 3101 -d out` (4173 is taken; `next start` fails on
 output: export). Hidden Browser pane can't show :hover — check hover rules via JS.
 
 ## Pending decisions (owner must answer)

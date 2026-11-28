@@ -135,13 +135,13 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
     return (
       <div
         id="book"
-        className="scroll-mt-24 rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent)]/[0.06] p-8 text-center"
+        className="scroll-mt-24 rounded-md border border-[var(--accent)] bg-[var(--noir-card)] p-8 text-center"
         role="status"
       >
-        <p className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--accent)] text-2xl font-bold text-black" aria-hidden>
+        <p className="clip-hex mx-auto grid h-14 w-16 place-items-center bg-[var(--accent)] text-2xl font-bold text-black" aria-hidden>
           ✓
         </p>
-        <h3 className="mt-3 text-2xl font-bold text-white">
+        <h3 className="font-display mt-4 text-xl text-white">
           Request received, {form.name.split(' ')[0]}!
         </h3>
         <p className="mx-auto mt-2 max-w-md text-slate-300">
@@ -170,7 +170,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   return (
     <div
       id="book"
-      className="scroll-mt-24 rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-5 shadow-2xl sm:p-8"
+      className="scroll-mt-24 rounded-md border border-white/15 bg-[var(--noir-card)] p-5 sm:p-8"
     >
       {/* Progress */}
       <ol
@@ -186,7 +186,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             aria-current={i === step ? 'step' : undefined}
           >
             <span
-              className={`grid h-8 w-8 place-items-center rounded-full text-sm ${
+              className={`clip-hex grid h-8 w-9 place-items-center text-sm ${
                 i <= step
                   ? 'bg-[var(--accent)] text-black'
                   : 'bg-white/15 text-slate-200'
@@ -225,7 +225,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             {OPTIONS.map((p) => (
               <label
                 key={p.id}
-                className={`flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap rounded-xl border p-3.5 transition ${
+                className={`flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap rounded-md border p-3.5 transition ${
                   form.packageId === p.id
                     ? 'border-[var(--accent)] bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]'
                     : 'border-white/10 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
@@ -271,7 +271,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             {SIZES.map((s) => (
               <label
                 key={s.id}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition ${
+                className={`flex cursor-pointer items-center gap-3 rounded-md border p-3.5 transition ${
                   form.sizeId === s.id
                     ? 'border-[var(--accent)] bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]'
                     : 'border-white/10 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
@@ -315,7 +315,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               return (
                 <label
                   key={a.id}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-md border p-3.5 transition ${
                     active
                       ? 'border-[var(--accent)] bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]'
                       : 'border-white/10 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
@@ -511,7 +511,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           type="button"
           onClick={() => setStep((s) => (s === 2 && form.packageId === 'unsure' ? 0 : Math.max(0, s - 1)))}
           disabled={step === 0}
-          className="rounded-full border border-white/20 px-5 py-3 font-semibold text-slate-200 disabled:invisible"
+          className="rounded-full border border-white/20 px-5 py-3 text-sm font-bold uppercase tracking-wide text-slate-200 transition-colors duration-200 hover:border-[var(--accent)] hover:text-white disabled:invisible"
         >
           Back
         </button>
@@ -525,7 +525,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             type="button"
             onClick={() => canAdvance && setStep((s) => (s === 0 && form.packageId === 'unsure' ? 2 : s + 1))}
             disabled={!canAdvance}
-            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition-colors duration-200 enabled:hover:bg-[var(--noir-card)] enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             Next
           </button>
@@ -534,7 +534,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             type="button"
             onClick={() => canAdvance && setSubmitted(true)}
             disabled={!canAdvance}
-            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition-colors duration-200 enabled:hover:bg-[var(--noir-card)] enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {ctaLabel}
           </button>

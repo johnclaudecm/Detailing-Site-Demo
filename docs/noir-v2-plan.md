@@ -17,8 +17,8 @@ brand names get copied. Decisions (John, 2026-11-28):
 ✅ S0  Freeze V1 + handoff            ████████████████ 100%
 ✅ S1  HQD recon (Chrome audit)        ████████████████ 100%   → docs/reference/hqd/SPEC.md
 ✅ S2  Scaffold v2 template            ████████████████ 100%
-🔄 S3  Build sections + effects        ████████████░░░░  75%  ← all 17 SPEC effects built; NEXT: restyle extras (pricing, booking, before/after, owner, stats, FAQ) + stock pages
-⬜ S4  Mobile, a11y, re-score          ░░░░░░░░░░░░░░░░   0%
+✅ S3  Build sections + effects        ████████████████ 100%
+⬜ S4  Mobile, a11y, re-score          ░░░░░░░░░░░░░░░░   0%  ← NOW: reduced motion, focus, all-template builds, re-score
 ```
 
 ## S0 — Freeze V1, save the reference, hand off (this session, then stop)

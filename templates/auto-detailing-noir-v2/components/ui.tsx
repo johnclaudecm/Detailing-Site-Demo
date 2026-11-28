@@ -11,15 +11,6 @@ export function ArrowIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-export function GemIcon({ className = 'h-7 w-7' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <path d="M16 2 28 13 16 30 4 13Z" fill="currentColor" opacity=".9" />
-      <path d="M4 13h24M16 2l-5 11 5 17 5-17-5-11" fill="none" stroke="#000" strokeOpacity=".45" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
 export function PhoneIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
@@ -80,25 +71,26 @@ export function CtaButton({
   children,
   variant = 'solid',
   size = 'md',
+  onClick,
 }: {
-  href: string;
+  /** link target; ignored when onClick is given (renders a <button>) */
+  href?: string;
+  onClick?: () => void;
   children: React.ReactNode;
   variant?: 'solid' | 'dark';
   size?: 'md' | 'sm';
 }) {
   const solid = variant === 'solid';
   const sm = size === 'sm';
-  return (
-    <Link
-      href={href}
-      className={`group inline-flex items-center justify-between gap-4 rounded-full border border-[var(--accent)] font-bold uppercase tracking-wide transition-colors duration-200 ${
+  const className = `group inline-flex items-center justify-between gap-4 rounded-full border border-[var(--accent)] font-bold uppercase tracking-wide transition-colors duration-200 ${
         sm ? 'py-1 pl-5 pr-1.5 text-[11px]' : 'py-1.5 pl-6 pr-2 text-xs sm:text-[13px]'
       } ${
         solid
           ? 'bg-[var(--accent)] text-black hover:bg-[var(--noir-card)] hover:text-white'
           : 'bg-[var(--noir-card)] text-white hover:bg-[var(--accent)] hover:text-black'
-      }`}
-    >
+      }`;
+  const inner = (
+    <>
       {children}
       <span
         className={`clip-hex grid shrink-0 place-items-center transition-colors duration-200 ${sm ? 'h-8 w-9' : 'h-9 w-10'} ${
@@ -107,9 +99,14 @@ export function CtaButton({
             : 'bg-[var(--accent)] text-black group-hover:bg-[var(--noir-card)] group-hover:text-white'
         }`}
       >
-        {href.startsWith('tel:') ? <PhoneIcon /> : <ArrowIcon />}
+        {href?.startsWith('tel:') ? <PhoneIcon /> : <ArrowIcon />}
       </span>
-    </Link>
+    </>
+  );
+  return onClick ? (
+    <button type="button" onClick={onClick} className={className}>{inner}</button>
+  ) : (
+    <Link href={href ?? '#'} className={className}>{inner}</Link>
   );
 }
 
@@ -122,7 +119,7 @@ export function SectionTitle({
 }: {
   eyebrow: string;
   title: string;
-  /** leading words rendered in the accent gradient */
+  /** leading words rendered in accent teal */
   accentWords?: string;
   subtitle?: string;
   center?: boolean;
@@ -131,7 +128,7 @@ export function SectionTitle({
     <div className={center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
       <Pill>{eyebrow}</Pill>
       <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-4xl">
-        {accentWords && <span className="text-accent-grad">{accentWords} </span>}
+        {accentWords && <span className="text-[var(--accent)]">{accentWords} </span>}
         {title}
       </h2>
       {subtitle && (

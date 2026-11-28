@@ -133,8 +133,9 @@ export default function Home() {
       </section>
 
       {/* Before / after — panel */}
-      <section className="border-y border-white/10 bg-[var(--noir-panel)] px-4 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <section className="relative overflow-hidden bg-black px-4 py-20 sm:py-24">
+        <div className="hex-bg hex-art absolute inset-y-0 left-0 w-1/2 opacity-50 [mask-image:linear-gradient(90deg,#000_20%,transparent)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <SectionTitle
               eyebrow="The difference"
@@ -155,7 +156,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,440px)_1fr] md:gap-14">
             <Reveal>
               <div className="relative">
-                <div className="absolute -inset-3 rounded-3xl border border-[var(--accent)]/30" aria-hidden />
+                <HexCluster className="absolute -right-8 bottom-10 z-10 hidden md:flex" />
                 {site.owner.photo && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -165,7 +166,7 @@ export default function Home() {
                     height={950}
                     loading="lazy"
                     decoding="async"
-                    className="relative aspect-[4/5] w-full rounded-2xl object-cover"
+                    className="clip-card relative aspect-[4/5] w-full object-cover"
                   />
                 )}
               </div>
@@ -303,11 +304,11 @@ export default function Home() {
                 key={f.q}
                 name="faq"
                 open={i === 0}
-                className="group rounded-xl border border-white/10 bg-[var(--noir-panel)] open:border-[var(--accent)]/50"
+                className="group rounded-md border border-white/15 bg-[var(--noir-card)] transition-colors duration-200 hover:border-[var(--accent)] open:border-[var(--accent)]"
               >
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="text-xl text-[var(--accent)] transition group-open:rotate-45" aria-hidden>+</span>
+                  <span className="clip-hex grid h-8 w-9 shrink-0 place-items-center bg-[var(--accent)] text-lg font-bold text-black" aria-hidden><span className="transition-transform duration-200 group-open:rotate-45">+</span></span>
                 </summary>
                 <p className="px-5 pb-5 text-sm leading-relaxed text-slate-300">{f.a}</p>
               </details>

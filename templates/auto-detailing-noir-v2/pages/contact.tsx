@@ -24,14 +24,14 @@ export default function ContactPage() {
             <a
               key={c.label}
               href={c.href}
-              className="rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-6 transition motion-safe:hover:-translate-y-1 hover:border-[var(--accent)]/50"
+              className="rounded-md border border-white/15 bg-[var(--noir-card)] p-6 transition-colors duration-200 hover:border-[var(--accent)]"
             >
               <p className="font-display text-xs text-[var(--accent)]">{c.label}</p>
               <p className="mt-3 break-words text-lg font-bold text-white">{c.value}</p>
             </a>
           ))}
         </div>
-        <div className="mx-auto mt-6 max-w-7xl rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-6">
+        <div className="mx-auto mt-6 max-w-7xl rounded-md border border-white/10 bg-[var(--noir-card)] p-6">
           <p className="font-display text-xs text-[var(--accent)]">Hours</p>
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
             {site.hours.map((h) => (

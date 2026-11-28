@@ -17,18 +17,10 @@
   text-transform: uppercase;
 }
 
-/* Two-tone headline accent */
-.text-accent-grad {
-  background: linear-gradient(90deg, var(--accent), #a7f3d0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Hex grid background (SVG tile, accent-tinted strokes) */
 .hex-bg {
   background-color: var(--noir-bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.17v32.33L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%232dd4bf' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='0' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='97' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='64.67' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.17v32.33L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%231dccbb' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='0' r='2.2' fill='%231dccbb' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='97' r='2.2' fill='%231dccbb' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='64.67' r='2.2' fill='%231dccbb' fill-opacity='.35'/%3E%3C/svg%3E");
   background-size: 56px 97px;
 }
 /* Tile = one pointy-top hex (side 32.33, so 3 sides = 97 tall) + the vertical
@@ -67,7 +59,7 @@
 
 /* Soft accent glow used behind panels */
 .noir-glow {
-  background: radial-gradient(60% 60% at 80% 100%, rgba(45, 212, 191, 0.28), transparent 70%);
+  background: radial-gradient(60% 60% at 80% 100%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
 }
 
 /* Hide native scrollbar on snap carousels */
@@ -94,11 +86,6 @@ section:hover > div > .marquee-right,
   outline-offset: 3px;
 }
 .noir .bg-\[var\(--accent\)\]:focus-visible { outline-color: #fff; }
-
-/* Windows high-contrast: gradient text would vanish */
-@media (forced-colors: active) {
-  .text-accent-grad { color: CanvasText; background: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-left,

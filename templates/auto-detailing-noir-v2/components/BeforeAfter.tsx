@@ -12,7 +12,7 @@ export function BeforeAfter() {
   if (!site.media.compareBefore || !site.media.compareAfter) return null;
 
   return (
-    <div className="relative aspect-[4/3] select-none lg:aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
+    <div className="relative aspect-[4/3] select-none lg:aspect-[16/10] overflow-hidden rounded-md border border-[var(--accent)]/40">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={site.media.compareBefore}
@@ -46,14 +46,14 @@ export function BeforeAfter() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 w-0.5 bg-[var(--accent)] shadow-[0_0_14px_var(--accent)]"
+        className="pointer-events-none absolute inset-y-0 w-0.5 bg-[var(--accent)]"
         style={{ left: `${position}%` }}
       >
-        <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-[var(--accent)] bg-black/70 text-base font-bold text-white backdrop-blur">
+        <span className="absolute left-1/2 top-1/2 clip-hex grid h-11 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center bg-[var(--accent)] text-base font-bold text-black">
           ⇄
         </span>
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-[var(--accent)] peer-focus-visible:ring-4" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-md ring-[var(--accent)] peer-focus-visible:ring-4" />
     </div>
   );
 }

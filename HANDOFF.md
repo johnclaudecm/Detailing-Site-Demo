@@ -1,4 +1,4 @@
-# HANDOFF — Noir V2 planned; S1 recon NEXT
+# HANDOFF — Noir V2 S3 done; S4 finish NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ████████████░░░░   75%   ← NOW: S3 extras restyle, then S4
+🔄 —   Noir V2 (HQD finish)      ██████████████░░   85%   ← NOW: S4 (motion, focus, builds, re-score)
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
@@ -58,7 +58,7 @@
 - V1 = `auto-detailing-noir`, frozen (`REFERENCE.md` holds the HQD URL + no-copy rule).
 - V2 = new `auto-detailing-noir-v2`: HQD layouts/motion/hover copied exactly; our own
   words, photos, shield logo. Keep prices/booking/FAQ/slider/stats, restyled.
-- Next: S1 Chrome recon → `docs/reference/hqd/SPEC.md`, then S2 scaffold, S3 build.
+- S1–S3 done (every SPEC section + extras + stock pages restyled). Next: S4 per `.claude/handoff.md`.
 
 ## Next 3 steps
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,

@@ -15,6 +15,7 @@ export function Pricing() {
   return (
     <section id="packages" className="relative scroll-mt-20 overflow-hidden bg-black px-4 py-20 sm:py-24">
       <div className="noir-glow absolute inset-0 opacity-60" />
+      <div className="hex-bg hex-art absolute inset-y-0 right-0 w-1/2 opacity-40 [mask-image:linear-gradient(270deg,#000_10%,transparent)]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle
@@ -50,14 +51,13 @@ export function Pricing() {
           {PACKAGES.map((p, n) => (
             <Reveal key={p.id} delay={n * 90} className="h-full">
               <article
-                className={`relative flex h-full flex-col rounded-2xl border p-6 transition motion-safe:hover:-translate-y-1 ${
-                  p.popular
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/[0.07] shadow-[0_0_40px_rgba(45,212,191,0.15)]'
-                    : 'border-white/10 bg-[var(--noir-panel)]'
+                className={`relative flex h-full flex-col rounded-md border bg-[var(--noir-card)] p-6 transition-colors duration-200 ${
+                  p.popular ? 'border-[var(--accent)]' : 'border-white/15 hover:border-[var(--accent)]'
                 }`}
               >
                 {p.popular && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-black">
+                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] py-1 pl-1 pr-3 text-xs font-extrabold uppercase tracking-wider text-black">
+                    <span className="clip-hex block h-4 w-[18px] bg-black/80" aria-hidden />
                     Most popular
                   </span>
                 )}
@@ -73,23 +73,17 @@ export function Pricing() {
                   <p className="mt-2 text-sm text-slate-300">
                     {p.deposit ? '20% deposit holds your slot' : 'Paid at pickup'}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => book(p.id)}
-                    className={`mt-5 min-h-11 w-full rounded-full px-5 text-sm font-bold transition ${
-                      p.popular
-                        ? 'bg-[var(--accent)] text-black hover:brightness-110'
-                        : 'border border-white/20 text-white hover:border-[var(--accent)] hover:text-[var(--accent)]'
-                    }`}
-                  >
-                    Book {p.name}
-                  </button>
+                  <div className="mt-5 [&>button]:w-full">
+                    <CtaButton onClick={() => book(p.id)} variant={p.popular ? 'solid' : 'dark'}>
+                      Book {p.name}
+                    </CtaButton>
+                  </div>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
-        <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-panel mt-8 flex flex-col gap-5 rounded-md border border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-slate-200">
             All prices in CAD + HST. Add-ons from $39 — pet hair, engine bay, headlights, salt stains.
             Coating and PPF deposits come off your final invoice.

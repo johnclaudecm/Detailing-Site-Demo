@@ -57,9 +57,8 @@ export function StatsBar() {
   ];
 
   return (
-    <div ref={ref} className="relative border-y border-white/10 bg-[var(--noir-panel)]">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent" />
-      <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+    <div ref={ref} className="relative border-y border-white/10 bg-[var(--noir-card)]">
+            <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
             key={s.label}
@@ -67,7 +66,8 @@ export function StatsBar() {
               i > 1 ? 'border-t border-white/10 lg:border-t-0' : ''
             } ${i === 2 ? 'lg:border-l' : ''}`}
           >
-            <dd className="font-display text-3xl text-[var(--accent)] sm:text-4xl">
+            <dd className="font-display text-3xl text-white sm:text-4xl">
+              <span className="clip-hex mx-auto mb-3 block h-2.5 w-3 bg-[var(--accent)]" aria-hidden />
               <Counter {...s} run={run} />
             </dd>
             <dt className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-300">{s.label}</dt>
