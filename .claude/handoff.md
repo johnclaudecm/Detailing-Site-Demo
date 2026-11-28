@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: r2 fixes applied except ⚑ #3/#9; #12 undone)
+**Updated:** 2026-11-28 (Noir V2: r3 scored 7.8 / 7.9)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -22,13 +22,10 @@ critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
   ("Book your price"), 3 static reviews, 44px targets, black social icons.
 
 ## The exact next action
-Round 2 scored sales 7.6 / design 7.8 (fresh, stricter critics; new baseline). John chose "all except ⚑".
-Applied: d869f53 (sales: "I'm flexible" booking time, hero "See prices", one "Book your price" label,
-deposit copy cut to cards + 1 FAQ + booking summary, Express carousel card, warranty FAQ) and 98891e1
-(design: glass .78, size switch aria-pressed, 12px label floor, ribbons h-32 on phones).
-#12 (bigger hero h1) was undone: it runs into the slanted video at 1440px.
-Next: ask John about the ⚑ items (#3 drop Follow along/brands, #9 stop pill ring + bouncing shield),
-then re-score (2 Sonnet agents; tell him first).
+Round 3 (same brief as r2, fresh critics): **sales 7.8 (r2 7.6), design 7.9 (r2 7.8)**. V1 sales was 8.7.
+Merged, verified list: `docs/noir-v2-critique-r3.md` (7 quick, 2 bigger, 2 ⚑ carried over from r2).
+Ask John which to do. #3 (deposit cancel policy) needs a real policy per lead, so ask how to handle it.
+⚑ items (#10 motion, #11 social/brands) have now been flagged by critics two rounds running.
 
 ## How to preview (works)
 Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
@@ -40,7 +37,7 @@ junction FIRST, then `git worktree remove --force`. For critic screenshots injec
 Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
 
 ## Pending decisions (owner must answer)
-- ⚑ #3 / #9 from docs/noir-v2-critique-r2.md (clash with his earlier picks)? Then re-score?
+- Which r3 fixes (docs/noir-v2-critique-r3.md)? ⚑ #10/#11 need his yes; #3 needs a policy decision.
 - Ask John before adding any npm dependency.
 
 ## Decisions already made (John, 2026-11-28)
