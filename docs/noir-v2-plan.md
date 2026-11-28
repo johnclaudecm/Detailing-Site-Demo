@@ -18,7 +18,7 @@ brand names get copied. Decisions (John, 2026-11-28):
 ✅ S1  HQD recon (Chrome audit)        ████████████████ 100%   → docs/reference/hqd/SPEC.md
 ✅ S2  Scaffold v2 template            ████████████████ 100%
 ✅ S3  Build sections + effects        ████████████████ 100%
-🔄 S4  Mobile, a11y, re-score          ████████████░░░░  75%  ← scored 8.4/8.4; NOW: John picks fixes from docs/noir-v2-critique-r1.md
+🔄 S4  Mobile, a11y, re-score          ██████████████░░  90%  ← quick fixes done; NOW: #7/#8 [bigger] or re-score
 ```
 
 ## S0 — Freeze V1, save the reference, hand off (this session, then stop)

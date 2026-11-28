@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S4 checks done; V2 scored 8.4/8.4; fixes pending John's pick)
+**Updated:** 2026-11-28 (critique r1 quick fixes applied; #7/#8 + re-score pending)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -40,7 +40,10 @@ S4 DONE except fixes (7f1f069): focus rings never clipped (hex clip moved to inn
 cards), reduced motion also stops scroll-behavior/JS smooth scroll/hover zoom; all 4 templates tsc + build green.
 Re-scored with 2 Sonnet critics: **sales 8.4 (V1 8.7), design 8.4 (V1 8.3)**. Merged, code-verified list:
 `docs/noir-v2-critique-r1.md` (11 items, Q/B tagged).
-**Next:** John picks which items to fix → implement in grouped commits → re-run critics.
+John picked "all the quick ones": #1–6, #9–11 applied (983c21f a11y, 460dab3 copy+reviews). Verified in preview:
+46px header CTA, 44px social links (black icon), 3 static reviews, no "no payment today" left, 375px no overflow.
+**Next:** ask John whether to do the 2 bigger items (#7 Pricing straight after services + "from $X" on carousel cards;
+#8 photo/CTA repetition, aria-hidden 2nd ribbons), then re-run the 2 Sonnet critics (tell him first).
 Throwaway preview worktree `../_noirv2-preview` may still exist (node_modules is a junction: `cmd /c rmdir` it before
 `git worktree remove --force`).
 To preview: build in a throwaway worktree (copy the uncommitted template folder in) (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,

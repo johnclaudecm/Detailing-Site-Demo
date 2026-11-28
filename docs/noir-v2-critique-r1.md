@@ -19,5 +19,9 @@ Merged list, highest impact first. [Q] = quick, [B] = bigger.
 | 10 | Booking has no low-commitment exit; FAQ "Do I need an appointment?" doesn't say yes/no | "Rather call?" link beside Next; answer the question first | BookingFlow.tsx, page.tsx | Q |
 | 11 | Section padding uneven (services pb-4, FAQ pt-8 under a slant edge, social pt-8) | Standard py-20 sm:py-24 | page.tsx | Q |
 
+**Applied 2026-11-28 (983c21f, 460dab3):** #1, #2, #3, #4, #5, #6, #9, #10, #11 (all quick ones).
+**Still open:** #7 (move Pricing up, "from $X" on carousel) and #8 (photo/CTA repetition, 2nd ribbons) — both [B].
+Not fixed on purpose: desktop header nav text links are 16px tall (mouse-only; phones use the menu).
+
 Already working (both critics): SPEC effect fidelity; fixed-price cards + booking share one
 `packages.ts`; mobile hero + sticky call bar; text contrast (slate-300 on card 10.9:1).
