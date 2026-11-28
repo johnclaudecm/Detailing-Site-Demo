@@ -97,7 +97,7 @@ export function ServiceCarousel() {
             onClick={() => track.current?.scrollTo({ left: n * (cardW() + 16), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
             aria-label={`Show ${c.label}`}
             aria-current={n === active ? 'true' : undefined}
-            className="grid h-11 w-7 place-items-center"
+            className="grid h-11 w-11 place-items-center"
           >
             <span className={`block h-1.5 rounded-full transition-all ${n === active ? 'w-5 bg-[var(--accent)]' : 'w-1.5 bg-white/30'}`} />
           </button>

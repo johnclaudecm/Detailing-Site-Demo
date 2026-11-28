@@ -93,7 +93,7 @@ export function CtaButton({
     <>
       {children}
       <span
-        className={`clip-hex grid shrink-0 place-items-center transition-colors duration-200 ${sm ? 'h-8 w-9' : 'h-9 w-10'} ${
+        className={`clip-hex grid shrink-0 place-items-center transition-colors duration-200 h-9 w-10 ${
           solid
             ? 'bg-[var(--noir-card)] text-white group-hover:bg-[var(--accent)] group-hover:text-black'
             : 'bg-[var(--accent)] text-black group-hover:bg-[var(--noir-card)] group-hover:text-white'
@@ -151,15 +151,15 @@ export function SocialHexRow({ className = '' }: { className?: string }) {
   const links = Object.entries(site.social as Record<string, string>).filter(([, url]) => url);
   if (!links.length) return null;
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`flex flex-wrap ${className}`}>
       {links.map(([name, url]) => (
         <li key={name}>
           <a
             href={url}
             aria-label={`${site.name} on ${name}`}
-            className="block transition-transform duration-200 ease-out motion-safe:hover:-translate-y-2"
+            className="grid h-11 w-11 place-items-center transition-transform duration-200 ease-out motion-safe:hover:-translate-y-2"
           >
-            <span className="clip-hex grid h-[30px] w-[35px] place-items-center bg-[var(--accent)] text-white">
+            <span className="clip-hex grid h-[30px] w-[35px] place-items-center bg-[var(--accent)] text-black">
             {SOCIAL_ICONS[name] ? (
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
                 <path d={SOCIAL_ICONS[name]} fillRule="evenodd" />

@@ -100,7 +100,7 @@ export function Footer() {
             <ul className="mt-3 text-sm text-slate-200">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="inline-block py-2 font-semibold uppercase tracking-wide hover:text-[var(--accent)]">{n.label}</Link>
+                  <Link href={n.href} className="inline-block py-3 font-semibold uppercase tracking-wide hover:text-[var(--accent)]">{n.label}</Link>
                 </li>
               ))}
             </ul>

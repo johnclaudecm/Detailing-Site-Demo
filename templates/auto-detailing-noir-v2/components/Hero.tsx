@@ -44,7 +44,7 @@ export function Hero() {
               <strong className="text-white">From {money(PACKAGES[0].prices[0])}</strong> · fixed price · open {site.hoursShort}
             </span>
             {site.reviewCount > 0 && (
-              <span className="flex items-center gap-x-2 lg:hidden">
+              <span className="flex items-center gap-x-2">
                 <span className="text-amber-400" aria-hidden>★★★★★</span>
                 <strong className="text-white">{site.rating.toFixed(1)}</strong>
                 from {site.reviewCount.toLocaleString('en-CA')} Google reviews
@@ -59,6 +59,7 @@ export function Hero() {
         {site.reviewCount > 0 && (
           <div
             className="flex items-center gap-3 rounded-full border border-white/10 bg-white/10 px-3 py-5 backdrop-blur [writing-mode:vertical-rl] rotate-180"
+            role="img"
             aria-label={`Rated ${site.rating.toFixed(1)} out of 5 from ${site.reviewCount} Google reviews`}
           >
             <span className="font-display text-base text-white">{site.rating.toFixed(1)}</span>
