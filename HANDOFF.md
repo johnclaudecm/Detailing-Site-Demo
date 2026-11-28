@@ -1,4 +1,4 @@
-# HANDOFF — P7 named templates + `auto-detailing-noir` DONE
+# HANDOFF — P7 noir template: critique round 3 NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -7,8 +7,8 @@
 ✅ P4  Media pipeline (stock)    ████████████████ 100%
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
-✅ P7  Named templates + noir    ████████████████ 100%   ← DONE this session
-⬜ P8  Critique fixes / import   ░░░░░░░░░░░░░░░░    0%   ← NEXT (John's pick)
+🔄 P7  Named templates + noir    ██████████████░░   85%   ← round 3 polish NEXT (list in .claude/handoff.md)
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-11-28)
@@ -38,6 +38,9 @@
 - Critics (2 Sonnet agents): light detailing 6.5/10, repair 5/10 — see next steps.
 
 ## Next 3 steps
+0. **Noir critique round 3** — full ordered list in `.claude/handoff.md` (scores now sales 8.2,
+   design 7.2; rounds 1–2 done in commits 494f9f0…0e6bc79: owner strip, size-switch pricing,
+   focus rings, MobileMenu, HeroVideo, stats bar).
 1. Critique fixes on light templates: review strip, slimmer hero, booking
    clarity; repair: hide empty Gallery, get shop photos, cut repeated "$10".
 2. P8 TeamLeadHub import, or first real lead (`new --template … → populate → media → deploy`).
