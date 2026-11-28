@@ -1,4 +1,4 @@
-# HANDOFF — P7 noir template: round 6 done, re-score or move on
+# HANDOFF — P7 done (noir: sales 8.7, design 8.3); pick next
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -7,8 +7,8 @@
 ✅ P4  Media pipeline (stock)    ████████████████ 100%
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
-🔄 P7  Named templates + noir    ███████████████░   97%   ← round 6 done; re-score (r7) or move on
-⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
+✅ P7  Named templates + noir    ████████████████ 100%
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← next, or light-template fixes / first real lead (John picks)
 ```
 
 ## Current state (2026-11-28)
