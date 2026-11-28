@@ -11,7 +11,8 @@ template only.
 |---|---|---|---|---|
 | `auto-repair` | ✅ Completed (P2) | `#2563eb` | Scarborough Auto Clinic | 2026-11-21 |
 | `auto-detailing` | ✅ Completed (P3 + P4) | `#0f766e` | North York Auto Spa | 2026-11-22 |
-| `auto-detailing-noir` | ✅ Completed — dark premium design (niche: auto-detailing) | `#2dd4bf` | Apex Detail Studio | 2026-11-28 |
+| `auto-detailing-noir` | 🧊 V1 frozen — dark premium design (ref: REFERENCE.md) (niche: auto-detailing) | `#2dd4bf` | Apex Detail Studio | 2026-11-28 |
+| `auto-detailing-noir-v2` | ⬜ Planned — V2 to Hyer Quality Detail finish (`docs/noir-v2-plan.md`) | `#2dd4bf` | — | — |
 
 **Template name vs niche.** The folder name is the *template name* — how you
 recall a design (`sitebuilder templates` lists them, `sitebuilder demo <name>`

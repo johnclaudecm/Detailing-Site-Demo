@@ -1,4 +1,4 @@
-# HANDOFF — light-template fixes done; re-score NEXT
+# HANDOFF — Noir V2 planned; S1 recon NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -8,12 +8,13 @@
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
-🔄 —   Light-template fixes      ██████████████░░   85%   ← known list done; re-score with critics next
+🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
+🔄 —   Noir V2 (HQD finish)      ███░░░░░░░░░░░░░   20%   ← NOW: S1 HQD recon (docs/noir-v2-plan.md)
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-11-28)
-- Active demo in src/: **auto-detailing** (`sitebuilder demo <template>` to switch).
+- Active demo in src/: **auto-detailing-noir** (V1) (`sitebuilder demo <template>` to switch).
 - Nothing deployed; registry empty. Repo is local-only (no git remote — John's choice).
 
 ## DONE this session
@@ -52,6 +53,12 @@
   swipe row on mobile; populate blanks them per lead).
 - Verified in browser: price button → add-ons with $299 running price; Sunday shows
   10–3 slots; repair cards preselect; no Gallery link; 375px no overflow; 3 builds green.
+
+## Noir V2 (2026-11-28) — read docs/noir-v2-plan.md first
+- V1 = `auto-detailing-noir`, frozen (`REFERENCE.md` holds the HQD URL + no-copy rule).
+- V2 = new `auto-detailing-noir-v2`: HQD layouts/motion/hover copied exactly; our own
+  words, photos, shield logo. Keep prices/booking/FAQ/slider/stats, restyled.
+- Next: S1 Chrome recon → `docs/reference/hqd/SPEC.md`, then S2 scaffold, S3 build.
 
 ## Next 3 steps
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
