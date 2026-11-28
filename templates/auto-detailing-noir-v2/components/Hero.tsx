@@ -71,9 +71,12 @@ export function Hero() {
         <a
           href="#services"
           aria-label="Scroll to services"
-          className="clip-hex grid h-11 w-12 place-items-center bg-[var(--accent)] text-black transition-colors duration-200 hover:bg-white"
+          className="group block"
         >
-          <ArrowIcon className="h-4 w-4 rotate-[135deg]" />
+          {/* hex on the inner span: clip-path on the link would clip its focus ring */}
+          <span className="clip-hex grid h-11 w-12 place-items-center bg-[var(--accent)] text-black transition-colors duration-200 group-hover:bg-white">
+            <ArrowIcon className="h-4 w-4 rotate-[135deg]" />
+          </span>
         </a>
       </div>
     </section>

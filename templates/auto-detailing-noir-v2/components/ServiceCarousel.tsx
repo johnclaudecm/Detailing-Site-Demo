@@ -23,7 +23,7 @@ export function ServiceCarousel() {
   const [active, setActive] = useState(0);
   const cardW = () => (track.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1;
   const scroll = (dir: number) =>
-    track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' });
+    track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   // Disable an arrow when the track is at that end.
   useEffect(() => {
@@ -49,13 +49,13 @@ export function ServiceCarousel() {
         role="region"
         aria-label="Services — scroll sideways for more"
         tabIndex={0}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto motion-safe:scroll-smooth pb-2"
       >
         {CARDS.map((c) => (
           <Link
             key={c.label}
             href="/services"
-            className="group relative aspect-[3/4] w-[72%] shrink-0 snap-start overflow-hidden rounded-md border border-white/15 transition-colors duration-200 hover:border-[var(--accent)] sm:w-[44%] lg:w-[calc(25%-12px)]"
+            className="focus-inset group relative aspect-[3/4] w-[72%] shrink-0 snap-start overflow-hidden rounded-md border border-white/15 transition-colors duration-200 hover:border-[var(--accent)] sm:w-[44%] lg:w-[calc(25%-12px)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -65,7 +65,7 @@ export function ServiceCarousel() {
               height={800}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
@@ -94,7 +94,7 @@ export function ServiceCarousel() {
           <button
             key={c.label}
             type="button"
-            onClick={() => track.current?.scrollTo({ left: n * (cardW() + 16), behavior: 'smooth' })}
+            onClick={() => track.current?.scrollTo({ left: n * (cardW() + 16), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
             aria-label={`Show ${c.label}`}
             aria-current={n === active ? 'true' : undefined}
             className="grid h-11 w-7 place-items-center"

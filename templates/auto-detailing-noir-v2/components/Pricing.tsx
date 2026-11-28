@@ -10,7 +10,7 @@ export function Pricing() {
   const [size, setSize] = useState(1);
   const book = (packageId: string) => {
     window.dispatchEvent(new CustomEvent<BookDetail>(BOOK_EVENT, { detail: { packageId, sizeIdx: size } }));
-    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('book')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
   return (
     <section id="packages" className="relative scroll-mt-20 overflow-hidden bg-black px-4 py-20 sm:py-24">

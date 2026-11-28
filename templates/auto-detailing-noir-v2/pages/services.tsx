@@ -29,7 +29,7 @@ export default function ServicesPage() {
             <Reveal key={s.title} delay={(i % 3) * 90}>
               <article className="group h-full overflow-hidden rounded-md border border-white/15 bg-[var(--noir-card)] transition-colors duration-200 hover:border-[var(--accent)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={site.media.gallery[s.slot]} alt={s.title} width={800} height={500} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={site.media.gallery[s.slot]} alt={s.title} width={800} height={500} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition duration-700 motion-safe:group-hover:scale-105" />
                 <div className="p-6">
                   <h2 className="font-display flex items-center gap-3 text-sm text-white">
                     <span className="clip-hex block h-3.5 w-4 shrink-0 bg-[var(--accent)]" aria-hidden /> {s.title}

@@ -157,8 +157,9 @@ export function SocialHexRow({ className = '' }: { className?: string }) {
           <a
             href={url}
             aria-label={`${site.name} on ${name}`}
-            className="clip-hex grid h-[30px] w-[35px] place-items-center bg-[var(--accent)] text-white transition-transform duration-200 ease-out hover:-translate-y-2"
+            className="block transition-transform duration-200 ease-out motion-safe:hover:-translate-y-2"
           >
+            <span className="clip-hex grid h-[30px] w-[35px] place-items-center bg-[var(--accent)] text-white">
             {SOCIAL_ICONS[name] ? (
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
                 <path d={SOCIAL_ICONS[name]} fillRule="evenodd" />
@@ -166,6 +167,7 @@ export function SocialHexRow({ className = '' }: { className?: string }) {
             ) : (
               <span className="text-[10px] font-bold uppercase" aria-hidden>{name[0]}</span>
             )}
+            </span>
           </a>
         </li>
       ))}

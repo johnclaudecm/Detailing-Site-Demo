@@ -86,6 +86,8 @@ section:hover > div > .marquee-right,
   outline-offset: 3px;
 }
 .noir .bg-\[var\(--accent\)\]:focus-visible { outline-color: #fff; }
+/* Cards inside scroll strips: an outside ring would be cut off by the strip → draw it inside. */
+.noir .focus-inset:focus-visible { outline-offset: -4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-left,
@@ -170,6 +172,7 @@ section:hover > div > .marquee-right,
 .motion-paused .bounce-loop { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }   /* globals.css sets smooth for every template */
   .eyebrow-pill::before { animation: none; --angle: 45deg; }
   .bounce-loop, .float-in { animation: none; }
 }
