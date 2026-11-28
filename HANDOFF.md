@@ -1,4 +1,4 @@
-# HANDOFF — P7 noir template: critique round 3 NEXT
+# HANDOFF — P7 noir template: round 6 done, re-score or move on
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
