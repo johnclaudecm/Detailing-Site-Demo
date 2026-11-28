@@ -14,9 +14,9 @@ brand names get copied. Decisions (John, 2026-11-28):
 - **Hand off before building**, once this plan is approved.
 
 ```
-⬜ S0  Freeze V1 + handoff            ░░░░░░░░░░░░░░░░   0%  ← first, right after approval
-⬜ S1  HQD recon (Chrome audit)        ░░░░░░░░░░░░░░░░   0%
-⬜ S2  Scaffold v2 template            ░░░░░░░░░░░░░░░░   0%
+✅ S0  Freeze V1 + handoff            ████████████████ 100%
+✅ S1  HQD recon (Chrome audit)        ████████████████ 100%   → docs/reference/hqd/SPEC.md
+⬜ S2  Scaffold v2 template            ░░░░░░░░░░░░░░░░   0%  ← NEXT
 ⬜ S3  Build sections + effects        ░░░░░░░░░░░░░░░░   0%
 ⬜ S4  Mobile, a11y, re-score          ░░░░░░░░░░░░░░░░   0%
 ```

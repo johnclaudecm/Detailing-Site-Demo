@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2 plan approved; S0 done → S1 recon next)
+**Updated:** 2026-11-28 (S1 HQD recon done → S2 scaffold next)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -19,16 +19,10 @@ exactly, with OUR words, photos, logo and brand names (HQD is a real business; n
   `templates/README.md` rows (V1 frozen, V2 planned), `docs/noir-v2-plan.md`.
 
 ## The exact next action
-**S1 — HQD recon in Claude in Chrome** (read-only), per `docs/noir-v2-plan.md`:
-screenshot every HQD homepage element at rest AND on hover (John's example: social hex icons
-lift on hover), read real CSS values with javascript_tool, check 375px, and save to
-`docs/reference/hqd/` + `docs/reference/hqd/SPEC.md` (one row per effect: what, timing, how
-we build it). Must-pin effects: eyebrow pill with a light travelling around its border (crisp,
-not glowy); button hover states; the "window" section (fixed background photo, crisp top,
-faded bottom, slanted glass panel); bouncing logo (ours = original **shield** shape); 3-photo
-gallery that rotates every 4 s; hex social icons lifting on hover.
-Then S2 scaffold → S3 build section by section (check 21st.dev for patterns; no new npm deps
-without asking John) → S4 mobile/a11y/re-score.
+S1 recon is DONE: `docs/reference/hqd/SPEC.md` (17 effects with measured values) + screenshots.
+**Next: S2 scaffold** `templates/auto-detailing-noir-v2/` as a copy of V1 (see `docs/noir-v2-plan.md`),
+then S3 build section by section from SPEC.md. Open question for John: HQD's gallery swaps every
+3 s (he remembered 4 s); SPEC defaults to 3 s.
 
 ## Pending decisions (owner must answer)
 - none for S1. Ask John before adding any npm dependency during S3.

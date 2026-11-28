@@ -1,0 +1,35 @@
+# HQD effect spec (S1 recon, 2026-11-28)
+
+Source: https://www.hyerqualitydetail.com/ (Duda site). Values were read live from the page's computed
+styles in Chrome at desktop width. Screenshots in this folder are for **internal comparison only**.
+Never serve them, and never copy HQD's text, logo, photos, award or brand names.
+
+**Global look:** black `#000`, panels `#1a1a1a` / `rgba(52,52,52,.55)`, accent teal **`rgb(29,204,187)` = `#1dccbb`**.
+Display font is a wide caps face (HQD uses "NoaVoren"; ours stays **Michroma**). Body font is Space Grotesk
+(ours stays **Manrope**). Pills use `border-radius: 100px/300px`.
+
+| # | Effect | What it does (measured) | Timing | How we build it |
+|---|---|---|---|---|
+| 1 | **Eyebrow pill** (01, 02) | Dark pill `rgba(255,255,255,.1)`. Its `::before` sits at `inset:-1.5px; padding:1.5px` with background `conic-gradient(from var(--angle), #1dccbb 0%, rgba(255,255,255,.1) 20%, rgba(255,255,255,.1) 80%, #1dccbb 100%)`, masked to a ring (`mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude`). A crisp teal arc travels around the border. No blur and no glow. | `rotateBorder 3s linear infinite` (animates `--angle` 0→360deg) | Copy as-is in CSS: `@property --angle {syntax:'<angle>'; inherits:false; initial-value:0deg}`. Reduced motion: stop the arc at a fixed angle. |
+| 2 | **Primary button** (h1, h2) | Teal pill, `1px solid` teal border, dark caps text, plus a dark **hexagon** arrow chip on the right. Hover: background turns dark `#1a1a1a` with the teal outline kept, text turns white, and the chip turns teal with a dark arrow. | `background-color .2s, border-color .2s`; inner `color .2s` | Tailwind classes plus a hex `clip-path` on the chip. No movement, only a color swap. |
+| 3 | **Secondary button** (h1, h3) | The opposite: dark `#1a1a1a` pill with a teal border and a teal hex chip holding a phone icon. Hover: turns into a solid teal pill with a dark chip. | .2s | Same component, `variant="dark"`. |
+| 4 | **Header CTA** (h4) | Same as #2 at the top right. Hover shows the dark/outline version. | .2s | Reuse #2. |
+| 5 | **Hero** (01) | Full-bleed video row, `clip-path: polygon(0 0,100% 0,100% 95%,0 100%)` (slanted bottom edge). Left side: black→teal vertical gradient (`#000 75%, #1dccbb 100%`) with hex line art. Right side: video panel clipped `polygon(10% 0,100% 0,100% 100%,0 100%)` (slanted left edge). A vertical rating pill sits at the right edge (44×118, rotated 180°, `rgba(255,255,255,.1)`, avatars plus a star score) with a teal hex "scroll down" button under it. | video loop | Keep V1's split video hero and re-clip it to these polygons. The rating pill uses our demo rating (populate fills it per lead). |
+| 6 | **Header nav load-in** | Logo, nav and CTA start offset (`translateY(-30px)` / `-11px`) and float in on load (`effect-float`). | ~1 s on load | One CSS keyframe, played once. Optional, so do it last. |
+| 7 | **Section fade-in** | Text blocks use `fadeInUp 1s ease` when scrolled into view. | 1 s | IntersectionObserver plus a class (V1 may already have this, so reuse it). |
+| 8 | **Services carousel** (02) | 4 tall photo cards in a row with a caption bottom-left and a teal round arrow bottom-right. Side arrows and dots. | — | Restyle V1's scroll-snap cards. |
+| 9 | **Crossed ribbons** (02, 07) | Two 92px tapes, wrapper `rotate(-3deg)`, teal `#1dccbb` (z2) over white (z1). Caps text with a diamond logo between items. The teal tape scrolls one way and the white tape scrolls the opposite way (`animation-direction: reverse`). | `tape-move 28s linear infinite` | V1 already has this; match the speed (28 s) and angle. Our separator = small shield. |
+| 10 | **Why-us** (03) | Left: dark card holding a Google rating summary plus a review carousel (arrows, dots). Right: eyebrow pill, title with teal words, text, CTA. Background: hex line art at the left and a teal diagonal glow at the right. | — | Restyle V1's review card. |
+| 11 | **"Window" section** (04) | Row with a **fixed** background photo (`background-attachment: fixed; size: cover; position: 50% 100px`), row `clip-path: polygon(0 5%,100% 0,100% 95%,0 100%)`. `::before` overlay `linear-gradient(359deg, #000 1%, #000 19%, rgba(0,0,0,.118) 56%)`, so the top stays crisp and the bottom fades to black. **Glass panel**: `backdrop-filter: blur(6px); background: rgba(52,52,52,.55); clip-path: polygon(0 5%,100% 0,100% 94%,0 100%)`. **Photo card** to its right: `clip-path: polygon(0 4%,100% 0,100% 96%,0 100%)`. Teal hex shapes overlap the seam. | static (scroll parallax from the fixed bg) | Pure CSS. **iOS ignores `fixed`**, so below `md` use `background-attachment: scroll`. |
+| 12 | **Brands row** (05) | Monochrome logo strip, endless scroll. | `scroll 30s linear infinite` | Reuse V1's marquee at 30 s. Our brand list stays generic or per-lead. |
+| 13 | **Service area** (05, 06) | Fixed-bg row (same as #11) with a slanted glass panel (`polygon(0 4%,100% 0,100% 96%,0 100%)`), city list with pin icons, and 2 CTAs. **Left card = rotating gallery**: 3 photos, the same slant clip. | Swap every **3.0 s** (measured 2369→5368→8366 ms) with an `opacity .75s ease-in-out` crossfade. *Note: John remembered 4 s; HQD is 3 s. Use 3 s unless John says otherwise.* | Stack 3 absolutely positioned images, toggle opacity via a `setInterval(3000)` or a 9 s CSS keyframe. Pause on reduced motion. |
+| 14 | **Bouncing logo** (06) | A big 296×392 faceted teal logo overlapping the panel corner. It hops: rest at 0 → jumps to **-30px** → small rebound to **-15px** → settles. It rests most of the cycle (animate.css `bounce`). Sampled y: 0…0, -4.7, -15.9, -27.5, -30, -12.8, -2.1, 0, -9.4, -14.8, -14.5, -9.9, -5, -2, 0. | `bounce 3s ease infinite` | Our **faceted shield** SVG in teal plus a keyframe copy of animate.css bounce (0/20/53/100% rest, 40–43% -30px, 70% -15px, 90% -4px). |
+| 15 | **Social hex icons** (h5, h6) | Row of 6, each 35×30, `clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)` (flat-top hexagon), teal bg, white icon. Hover: **`translateY(-8px)`**. | `transition: .2s ease-out` | Tailwind: `hover:-translate-y-2 transition duration-200 ease-out` plus the clip-path. Also used in the footer. |
+| 16 | **Social section** (07) | Title, hex icons, then 4 photo tiles in a carousel with side arrows. Ribbons cross over the bottom. | — | Our stock photos. Ribbons repeat (#9). |
+| 17 | **Footer** (08) | Hex line art, logo plus blurb plus map embed on the left; a dark rounded glass card on the right with quick links, social hex row, service areas, location/contact/hours, and a full-width CTA. | — | Restyle V1's footer and keep our map/contact from site-config. |
+
+## Not captured
+- **True 375px view:** Chrome's window would not shrink, so the page stayed 2560px wide. Check our build at 375 in S4 instead
+  (rules there: iOS fixed-bg fallback, gallery and bounce stop on reduced motion, no horizontal overflow).
+- HQD's stylesheets are cross-origin, so the `tape-move`/`scroll`/`bounce` keyframe bodies were unreadable. Speeds and positions
+  above were measured from computed styles/sampling instead.
