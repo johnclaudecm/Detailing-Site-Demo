@@ -7,7 +7,7 @@
 ✅ P4  Media pipeline (stock)    ████████████████ 100%
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
-🔄 P7  Named templates + noir    ███████████████░   95%   ← round 4 done (8.5 / 7.8 before it); re-score or move on
+🔄 P7  Named templates + noir    ███████████████░   95%   ← round 5 scores 8.7 / 8.3; round-6 list in .claude/handoff.md
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

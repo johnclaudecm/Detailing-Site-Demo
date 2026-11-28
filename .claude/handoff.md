@@ -38,6 +38,17 @@ Verified in browser: Sunday refused, min=today, unsure→call link, motion persi
 NEXT: optional round-5 re-score (2 Sonnet critics), or move on (light templates / P8 / first lead).
 Still parked: real lead delivery (booking backend) — owner decision.
 
+## Round 6 list (round 5 scores: sales 8.5 → 8.7, design 7.8 → 8.3) — awaiting John's pick
+E. Real slots (BookingFlow.tsx SLOTS): filter by weekday from site.hours (Sat opens 9 → no 8 AM),
+   hide past slots when date = today; "Preferred drop-off time" for deposit packages; running
+   "Your price: $X + HST" line from step 2 on (deposit when it applies); "Need it today? Call" in step 4.
+F. Desktop scale: hero h1 lg:text-6xl, tagline lg:text-xl, price/hours lg:text-base, lg:max-w-2xl;
+   pricing titles min-h so PPF's 2-line title doesn't drop its price row.
+G. Polish: sticky-bar 📞 → SVG; pause button inline with the hours line on phones; inactive
+   booking step circles slate-400 → bg-white/15 text-slate-200; footer © slate-300; marquee ⬢
+   separators; "Not sure" skips the size step; insured/warranty line beside pricing/booking CTA.
+Stale: radios already accent-coloured; sticky-bar number "clipped" = Next dev badge overlap.
+
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").
 - Light templates' critique fixes (detailing 6.5, repair 5) still parked — John's call when.
