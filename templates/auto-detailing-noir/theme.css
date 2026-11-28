@@ -100,7 +100,24 @@ section:hover > div > .marquee-right,
   .text-accent-grad { color: CanvasText; background: none; }
 }
 
+/* ---- Header CTA: soft accent glow that breathes; brighter + steady on hover. ---- */
+@keyframes noir-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent), 0 0 10px 0 color-mix(in srgb, var(--accent) 25%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 22px 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
+.glow-pulse {
+  animation: noir-glow-pulse 2.8s ease-in-out infinite;
+}
+.glow-pulse:hover,
+.glow-pulse:focus-visible {
+  animation: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 28px 4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .glow-pulse {
+    animation: none;
+  }
   .marquee-left,
   .marquee-right {
     animation: none;

@@ -51,7 +51,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/#book"
-            className="group hidden items-center gap-3 rounded-full bg-[var(--accent)] py-1.5 pl-5 pr-1.5 text-xs font-bold uppercase tracking-wide text-black sm:inline-flex"
+            className="glow-pulse group hidden items-center gap-3 rounded-full bg-[var(--accent)] py-1.5 pl-5 pr-1.5 text-xs font-bold uppercase tracking-wide text-black sm:inline-flex"
           >
             {site.headerCta}
             <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-[var(--accent)] transition group-hover:rotate-45">
