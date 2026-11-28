@@ -7,7 +7,7 @@
 ✅ P4  Media pipeline (stock)    ████████████████ 100%
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
-🔄 P7  Named templates + noir    ██████████████░░   85%   ← round 3 polish NEXT (list in .claude/handoff.md)
+🔄 P7  Named templates + noir    ███████████████░   90%   ← round 3 done; re-score with critics NEXT
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
@@ -38,7 +38,7 @@
 - Critics (2 Sonnet agents): light detailing 6.5/10, repair 5/10 — see next steps.
 
 ## Next 3 steps
-0. **Noir critique round 3** — full ordered list in `.claude/handoff.md` (scores now sales 8.2,
+0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
    design 7.2; rounds 1–2 done in commits 494f9f0…0e6bc79: owner strip, size-switch pricing,
    focus rings, MobileMenu, HeroVideo, stats bar).
 1. Critique fixes on light templates: review strip, slimmer hero, booking
