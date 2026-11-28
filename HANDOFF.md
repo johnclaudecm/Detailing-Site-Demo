@@ -31,16 +31,17 @@
   hex-grid "why us" + rotating Google review card, dark pricing w/ Most popular,
   slider, awards, brand marquee, dark 5-step booking (hint + "we'll text you"),
   service area, FAQ, own Header/Footer/StickyCallBar + 4 stock pages.
-  No new npm deps. Media = placeholder copies in `public/media/auto-detailing-noir/`.
+  No new npm deps. Media = dark Pexels stock (IDs in `public/media/auto-detailing-noir/CREDITS.md`),
+  hero = ping-pong 720p loop of video 6872093 (1.2 MB); before/after = John's BMW pair.
 - Proof fields `reviews/awards/brands` on ALL configs (empty on light ones);
   populate mode `always` → blank business.yaml clears demo proof; `as T[]` casts kept.
 - Critics (2 Sonnet agents): light detailing 6.5/10, repair 5/10 — see next steps.
 
 ## Next 3 steps
-1. Swap noir placeholder media for dark stock (same filenames) + John's own clips.
-2. Critique fixes on light templates: review strip, slimmer hero, booking
+1. Critique fixes on light templates: review strip, slimmer hero, booking
    clarity; repair: hide empty Gallery, get shop photos, cut repeated "$10".
-3. P8 TeamLeadHub import, or first real lead (`new --template … → populate → media → deploy`).
+2. P8 TeamLeadHub import, or first real lead (`new --template … → populate → media → deploy`).
+3. Swap noir stock for John's own clips when he has them (same filenames).
 
 ## Key decisions
 - John: noir is a SEPARATE template, never shared code with the light one;
