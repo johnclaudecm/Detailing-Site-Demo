@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (round 6 done)
+**Updated:** 2026-11-28 (P7 done → light-template fixes next)
 **Resume mode:** pickup
 **Engine:** none (freeform build — noir template critique rounds)
 
@@ -20,32 +20,19 @@ Pexels media, and has been through 2 critique rounds. Scores: sales 7.5 → **8.
 - Round-2 critics re-scored; round-3 list merged (below).
 
 ## The exact next action
-Round 3 is DONE (commits 11d4b7f, (group 3), e2ba464): shared `components/packages.ts`, per-card
-Book buttons (`noir:book` event → booking step 3), booking moved right after Pricing, text-balance
-headlines, hero pause button pauses ALL motion (`html.motion-paused`), horizontal rating chip,
-awards "Award — Issuer Year", Reveal no above-fold flash. tsc + build green for all 3 templates.
-Skipped as already-present: reviews centering (grid is items-center), price block mt-auto.
-NEXT: re-run the two Sonnet critics on noir to re-score (needs John's OK — 2 agents, Sonnet).
-Not verified: stats count-up (pane was hidden → rAF paused; StatsBar untouched).
-
-## Round 4 DONE (scores before it: sales 8.5, design 7.8)
-All of A–D built in one commit (mobile header/booking rows/CTAs, date rules + Sunday closed,
-'Not sure' call link, hero price anchor + hours, page-wide motion switch in `components/motion.tsx`
-(hero + footer, localStorage), FAQ exclusive accordion, slate-200 on hex, 6 dated reviews).
-Reviews now accept optional `service`/`date` (all 3 configs' types widened; lead template documents).
-Verified in browser: Sunday refused, min=today, unsure→call link, motion persists across reload,
-375px no overflow. Build green ×3.
-NEXT: optional round-5 re-score (2 Sonnet critics), or move on (light templates / P8 / first lead).
-Still parked: real lead delivery (booking backend) — owner decision.
-
-## Round 6 DONE (commit c92a9f9; scores before it: sales 8.7, design 8.3)
-E slots from site.hours per weekday + past times hidden today, drop-off wording, running price,
-'Need it today? Call'; F hero 56px + aligned pricing rows ('Paid at pickup' line); G SVG phone icon,
-pause level with hours on phones, step-circle contrast, marquee gems, 'Not sure' skips size, trust line.
-Verified in browser (Tue 8 slots, Sat from 9, Sun refused, today 3–4 PM at 2 PM; prices aligned;
-375px no overflow). Build green ×3.
-NEXT: optional round-7 re-score, or move on: light-template critique fixes / P8 / first real lead.
-Real lead delivery (booking backend) still parked — owner decision.
+P7 (noir) is DONE — final scores sales 8.7, design 8.3 (rounds 1–6, commits 494f9f0…c92a9f9).
+John picked NEXT: **light-template critique fixes** (`templates/auto-detailing/` 6.5/10,
+`templates/auto-repair/` 5/10). Start: `demo auto-detailing` (CLI), capture fresh screenshots,
+then run the 2 Sonnet critics on BOTH light templates (tell John: 2 agents, Sonnet) — or skip
+straight to the known list below if he prefers. Implement in committed groups; build all 3.
+Known list (from the first critique): detailing — review strip, slimmer hero, booking clarity;
+repair — hide empty Gallery, get shop photos, cut the repeated "$10".
+Port what worked in noir (separate code — never share files with noir):
+- one packages data file used by Pricing + BookingFlow (prices can't disagree)
+- booking slots from site.hours per weekday + past times hidden today, min=today
+- running price line, 'Not sure' → call link, per-card Book buttons
+- text-balance headlines, StatsBar rAF clamp (Math.max(0, …)) if it counts up
+Screenshot method + critic briefing: see memory `critique-loop`.
 
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").

@@ -1,4 +1,4 @@
-# HANDOFF — P7 done (noir: sales 8.7, design 8.3); pick next
+# HANDOFF — P7 done; light-template fixes NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -8,7 +8,8 @@
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
-⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← next, or light-template fixes / first real lead (John picks)
+🔄 —   Light-template fixes      ░░░░░░░░░░░░░░░░    0%   ← NOW (John's pick; list in .claude/handoff.md)
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-11-28)
