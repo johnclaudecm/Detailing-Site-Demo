@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (P7 done → light-template fixes next)
+**Updated:** 2026-11-28 (light-template known list done → re-score next)
 **Resume mode:** pickup
 **Engine:** none (freeform build — noir template critique rounds)
 
@@ -17,26 +17,18 @@ Pexels media, and has been through 2 critique rounds. Scores: sales 7.5 → **8.
 - Count-up stats bar under the hero.
 - Round-1 fixes in 3 committed groups (conversion · a11y/readability · layout), owner strip
   (`site.owner` on every config + populate), size-switch pricing, focus rings, MobileMenu, HeroVideo.
-- Round-2 critics re-scored; round-3 list merged (below).
-
-## The exact next action
-P7 (noir) is DONE — final scores sales 8.7, design 8.3 (rounds 1–6, commits 494f9f0…c92a9f9).
-John picked NEXT: **light-template critique fixes** (`templates/auto-detailing/` 6.5/10,
-`templates/auto-repair/` 5/10). Start: `demo auto-detailing` (CLI), capture fresh screenshots,
-then run the 2 Sonnet critics on BOTH light templates (tell John: 2 agents, Sonnet) — or skip
-straight to the known list below if he prefers. Implement in committed groups; build all 3.
-Known list (from the first critique): detailing — review strip, slimmer hero, booking clarity;
-repair — hide empty Gallery, get shop photos, cut the repeated "$10".
-Port what worked in noir (separate code — never share files with noir):
-- one packages data file used by Pricing + BookingFlow (prices can't disagree)
-- booking slots from site.hours per weekday + past times hidden today, min=today
-- running price line, 'Not sure' → call link, per-card Book buttons
-- text-balance headlines, StatsBar rAF clamp (Math.max(0, …)) if it counts up
+- Round-2 critics re-scored; round-3 list merged## The exact next action
+Light-template known list is DONE (commits 0d9e91e repair, 68d036c detailing — details in
+HANDOFF.md). Next: re-run the 2 Sonnet critics on `auto-detailing` and `auto-repair` to
+re-score (tell John: 2 agents, Sonnet). Still open for repair: shop photos (no stock library
+yet) and a review strip like detailing's. Then P8 TeamLeadHub import or first real lead.
 Screenshot method + critic briefing: see memory `critique-loop`.
+
+ue-loop`.
 
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").
-- Light templates' critique fixes (detailing 6.5, repair 5) still parked — John's call when.
+- Repair shop photos: stock library or wait for a lead's own photos?
 - P8 TeamLeadHub import still parked.
 
 ## Last memory (embedded)
@@ -47,5 +39,5 @@ first; verify critic claims against code (they cite stale screenshots).
 
 ## State of the tree
 Branch `main`, clean, all committed (latest `0e6bc79`). No remote (local only — John's choice).
-Active demo in src/: `auto-detailing-noir`. Dev server `npm run dev` on :3000 and static `out/`
+Active demo in src/: `auto-detailing`. Dev server `npm run dev` on :3000 and static `out/`
 server (`.claude/launch.json` "out") on :4173 may still be running.

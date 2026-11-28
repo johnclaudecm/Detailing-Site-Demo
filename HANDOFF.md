@@ -1,4 +1,4 @@
-# HANDOFF — P7 done; light-template fixes NEXT
+# HANDOFF — light-template fixes done; re-score NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -8,12 +8,12 @@
 ✅ P5  Deploy (new/list/deploy)  ████████████████ 100%
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
-🔄 —   Light-template fixes      ░░░░░░░░░░░░░░░░    0%   ← NOW (John's pick; list in .claude/handoff.md)
+🔄 —   Light-template fixes      ██████████████░░   85%   ← known list done; re-score with critics next
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-11-28)
-- Active demo in src/: **auto-detailing-noir** (`sitebuilder demo <template>` to switch).
+- Active demo in src/: **auto-detailing** (`sitebuilder demo <template>` to switch).
 - Nothing deployed; registry empty. Repo is local-only (no git remote — John's choice).
 
 ## DONE this session
@@ -38,12 +38,27 @@
   populate mode `always` → blank business.yaml clears demo proof; `as T[]` casts kept.
 - Critics (2 Sonnet agents): light detailing 6.5/10, repair 5/10 — see next steps.
 
+## Light-template fixes (2026-11-28, commits 0d9e91e, 68d036c)
+- Shared: `packages/site-core/components/slots.ts` (slots from site.hours, min=today,
+  past hours hidden; light templates only — noir keeps its own copy). Hero slimmer
+  (64/70vh, badge hidden <sm, text-balance). Header `gallery` prop; Footer hides
+  Gallery when `site.media.gallery` is empty.
+- Repair: `components/services.ts` = one list for cards + booking; per-card Book
+  buttons + winter band preselect the service (event `repair:book`); "$10" now only
+  in hero CTA + booking intro (+ FAQ/services/contact pages); 'Something else' → call.
+- Detailing: `components/packages.ts` = one list for table, add-ons, booking; every
+  price cell is a Book button (event `detail:book` → add-ons step); running price;
+  'Not sure' skips size + call link; `ReviewStrip` (demo reviews in site-config,
+  swipe row on mobile; populate blanks them per lead).
+- Verified in browser: price button → add-ons with $299 running price; Sunday shows
+  10–3 slots; repair cards preselect; no Gallery link; 375px no overflow; 3 builds green.
+
 ## Next 3 steps
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
    design 7.2; rounds 1–2 done in commits 494f9f0…0e6bc79: owner strip, size-switch pricing,
    focus rings, MobileMenu, HeroVideo, stats bar).
-1. Critique fixes on light templates: review strip, slimmer hero, booking
-   clarity; repair: hide empty Gallery, get shop photos, cut repeated "$10".
+1. Re-run the 2 Sonnet critics on both light templates to re-score (was 6.5 / 5).
+   Still open for repair: real shop photos (no stock library), review strip.
 2. P8 TeamLeadHub import, or first real lead (`new --template … → populate → media → deploy`).
 3. Swap noir stock for John's own clips when he has them (same filenames).
 
