@@ -36,7 +36,7 @@ export function Hero({
 }: Props) {
   const tel = 'tel:' + phone.replace(/[^0-9+]/g, '');
   return (
-    <header className="relative flex min-h-[85vh] items-end overflow-hidden bg-slate-900 text-white">
+    <header className="relative flex min-h-[64vh] items-end sm:min-h-[70vh] overflow-hidden bg-slate-900 text-white">
       {videoSrc ? (
         <video
           className="absolute inset-0 h-full w-full object-cover opacity-60"
@@ -60,15 +60,15 @@ export function Hero({
           className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950"
         />
       )}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-20 pt-24">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-20 sm:pb-16">
         <p className="text-sm font-semibold uppercase tracking-wide text-sky-300">
           {subline}
         </p>
-        <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        <h1 className="mt-3 text-balance text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
           {headline}
         </h1>
         {badge && (
-          <p className="mt-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold">
+          <p className="mt-4 hidden rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold sm:inline-block">
             {badge}
           </p>
         )}
@@ -99,7 +99,7 @@ export function Hero({
             <dd>{hours}</dd>
           </div>
         </dl>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={ctaHref}
             className="rounded-lg bg-[var(--accent)] px-8 py-4 text-lg font-bold shadow-lg"

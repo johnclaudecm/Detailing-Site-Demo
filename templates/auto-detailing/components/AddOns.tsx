@@ -1,29 +1,5 @@
 import { SectionHeading } from '@site-core/components/SectionHeading';
-
-const ADDONS = [
-  {
-    name: 'Pet hair removal',
-    price: '$39',
-    blurb:
-      'Deep extraction for embedded dog and cat hair — seats, carpets and the cargo area.',
-  },
-  {
-    name: 'Engine bay detail',
-    price: '$49',
-    blurb: 'Degrease and dress the engine bay. Safe for daily drivers and EV frunks.',
-  },
-  {
-    name: 'Headlight restoration',
-    price: '$59',
-    blurb: 'Sanded, polished and UV-sealed so cloudy lenses see clearly again.',
-  },
-  {
-    name: 'Salt stain extraction',
-    price: '$49',
-    blurb:
-      'November to April: shampoo and extract road-salt stains from carpet and floor mats.',
-  },
-];
+import { ADDONS, money } from './packages';
 
 /** Fixed-price add-ons — bolted onto any package. */
 export function AddOns() {
@@ -38,13 +14,13 @@ export function AddOns() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ADDONS.map((addon) => (
             <article
-              key={addon.name}
+              key={addon.id}
               className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="font-bold text-slate-900">{addon.name}</h3>
                 <span className="whitespace-nowrap text-lg font-bold text-[var(--accent)]">
-                  {addon.price}
+                  {money(addon.price)}
                 </span>
               </div>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">

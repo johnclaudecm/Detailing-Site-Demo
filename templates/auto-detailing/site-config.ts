@@ -40,9 +40,32 @@ export const site = {
   },
   // Owner strip (noir-style templates; empty = hidden).
   owner: { name: '', role: '', photo: '', quote: '' },
-  // Proof (noir-style templates show these; light templates ignore them).
-  // `populate` fills them from business.yaml — empty = section hidden.
-  reviews: [] as { name: string; car: string; text: string; service?: string; date?: string }[],
+  // Proof: this template shows `reviews` (review strip); awards/brands unused.
+  // `populate` fills them from business.yaml — empty = section hidden, so a
+  // lead never ships these demo reviews.
+  reviews: [
+    {
+      name: 'Daniel K.',
+      car: 'Honda CR-V',
+      service: 'Full Detail',
+      date: 'Nov 2026',
+      text: 'Two kids and a golden retriever — the inside looks like the day we bought it. Paid exactly the price on the website.',
+    },
+    {
+      name: 'Aisha R.',
+      car: 'Audi Q5',
+      service: 'Ceramic Coating',
+      date: 'Oct 2026',
+      text: 'Dropped it off Friday, picked it up Saturday. First salty week and it rinsed clean at the coin wash in five minutes.',
+    },
+    {
+      name: 'Tom L.',
+      car: 'Ford F-150',
+      service: 'Express Detail',
+      date: 'Sep 2026',
+      text: 'Booked online in a minute, they called back to confirm right away. Truck was done before lunch.',
+    },
+  ] as { name: string; car: string; text: string; service?: string; date?: string }[],
   awards: [] as string[],
   brands: [] as string[],
   // Media (P4): stock fallback from public/media/<niche>/ — P6 / `sitebuilder

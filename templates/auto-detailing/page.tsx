@@ -7,6 +7,7 @@ import { PackageCards } from './components/PackageCards';
 import { AddOns } from './components/AddOns';
 import { BeforeAfter } from './components/BeforeAfter';
 import { SeasonalCTA } from './components/SeasonalCTA';
+import { ReviewStrip } from './components/ReviewStrip';
 import { DetailBookingFlow } from './components/DetailBookingFlow';
 import { site } from '@/site-config';
 
@@ -89,8 +90,9 @@ export default function Home() {
       />
       <ProductLogos />
       <TrustStrip items={PERKS} />
+      <ReviewStrip />
 
-      <PackageCards ctaHref="#book" />
+      <PackageCards />
 
       <AddOns />
 

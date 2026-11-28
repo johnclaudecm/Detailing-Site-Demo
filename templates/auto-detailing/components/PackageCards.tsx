@@ -1,56 +1,22 @@
-import Link from 'next/link';
+'use client';
+
 import { SectionHeading } from '@site-core/components/SectionHeading';
-
-const SIZES = ['Coupe', 'Sedan / 2-Row SUV', '3-Row / Truck / Minivan'];
-
-type Pkg = {
-  name: string;
-  blurb: string;
-  prices: [string, string, string];
-  deposit?: boolean;
-};
-
-const PACKAGES: Pkg[] = [
-  {
-    name: 'Express Detail',
-    blurb:
-      'Hand wash, clay bar and sealant shine outside; vacuum and wipe-down inside. In and out in one morning.',
-    prices: ['$129', '$159', '$189'],
-  },
-  {
-    name: 'Full Detail',
-    blurb:
-      'Deep interior shampoo and extraction, leather and trim conditioning, paint decontamination and a six-month sealant.',
-    prices: ['$249', '$299', '$349'],
-  },
-  {
-    name: 'Ceramic Coating',
-    blurb:
-      'Paint correction plus a professional ceramic coating. Cured protection that shrugs off Toronto road salt and brine all winter.',
-    prices: ['$899', '$1,099', '$1,299'],
-    deposit: true,
-  },
-  {
-    name: 'Paint Protection Film',
-    blurb:
-      'Self-healing PPF on the high-impact panels — bumper, hood, mirrors. Clear, glossy, invisible.',
-    prices: ['$1,199', '$1,399', '$1,599'],
-    deposit: true,
-  },
-];
+import { site } from '@/site-config';
+import { PACKAGES, SIZES, bookPackage, money } from './packages';
 
 /**
  * Package pricing table: rows are packages, the 3 columns are vehicle
  * sizes (mobile: stacked cards with size labels). Fixed prices, CAD + HST.
+ * Every price is a button: tap it to book that package + size.
  */
-export function PackageCards({ ctaHref = '/#book' }: { ctaHref?: string }) {
+export function PackageCards() {
   return (
-    <section id="packages" className="px-4 py-16 sm:py-20">
+    <section id="packages" className="scroll-mt-20 px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Fixed prices"
           title="Packages & pricing"
-          subtitle="Pick your package and your vehicle size — the price is fixed before you book. No hourly rates, no surprise add-ons."
+          subtitle="Tap the price for your vehicle size to book it — the price is fixed before you book. No hourly rates, no surprise add-ons."
         />
 
         {/* Desktop table header */}
@@ -58,10 +24,10 @@ export function PackageCards({ ctaHref = '/#book' }: { ctaHref?: string }) {
           <div />
           {SIZES.map((size) => (
             <div
-              key={size}
+              key={size.id}
               className="text-center text-xs font-bold uppercase tracking-wide text-slate-500"
             >
-              {size}
+              {size.label}
             </div>
           ))}
         </div>
@@ -86,17 +52,25 @@ export function PackageCards({ ctaHref = '/#book' }: { ctaHref?: string }) {
                 </p>
               </div>
               {pkg.prices.map((price, i) => (
-                <div
-                  key={SIZES[i]}
-                  className="flex items-baseline justify-between gap-2 md:block md:min-w-0 md:text-center"
+                <button
+                  key={SIZES[i].id}
+                  type="button"
+                  onClick={() => bookPackage({ packageId: pkg.id, sizeIdx: i })}
+                  aria-label={`Book ${pkg.name}, ${SIZES[i].label}, ${money(price)}`}
+                  className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-4 py-2.5 transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 md:flex-col md:justify-center md:gap-0.5 md:py-3"
                 >
                   <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 md:hidden">
-                    {SIZES[i]}
+                    {SIZES[i].label}
                   </span>
-                  <span className="text-lg font-bold text-slate-900">
-                    {price}
+                  <span className="flex items-baseline gap-2 md:flex-col md:items-center md:gap-0">
+                    <span className="text-lg font-bold text-slate-900">
+                      {money(price)}
+                    </span>
+                    <span className="text-xs font-bold text-[var(--accent)]">
+                      Book →
+                    </span>
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           ))}
@@ -108,12 +82,12 @@ export function PackageCards({ ctaHref = '/#book' }: { ctaHref?: string }) {
             your slot with a <strong>20% deposit</strong>, applied to your
             final invoice.
           </p>
-          <Link
-            href={ctaHref}
+          <a
+            href={'tel:' + site.phone.replace(/[^0-9+]/g, '')}
             className="shrink-0 rounded-lg bg-[var(--accent)] px-7 py-3.5 text-center font-bold text-white"
           >
-            Book your detail
-          </Link>
+            Not sure? Call {site.phone}
+          </a>
         </div>
       </div>
     </section>

@@ -1,32 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { site } from '@/site-config';
+import { dateNote, slotsFor, today } from '@site-core/components/slots';
+import { ADDONS as ADDON_LIST, BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
 
-const PACKAGES = [
-  { id: 'express', label: 'Express Detail', prices: [129, 159, 189], deposit: false },
-  { id: 'full', label: 'Full Detail', prices: [249, 299, 349], deposit: false },
-  { id: 'ceramic', label: 'Ceramic Coating', prices: [899, 1099, 1299], deposit: true },
-  { id: 'ppf', label: 'Paint Protection Film', prices: [1199, 1399, 1599], deposit: true },
-  { id: 'unsure', label: 'Not sure — recommend one', prices: null, deposit: false },
+// Shared with PackageCards + the 'unsure' option that only booking offers.
+const OPTIONS: { id: string; label: string; prices: readonly number[] | null; deposit?: boolean }[] = [
+  ...PACKAGES.map((p) => ({ id: p.id, label: p.name, prices: p.prices, deposit: p.deposit })),
+  { id: 'unsure', label: 'Not sure — recommend one', prices: null },
 ];
-
-const SIZES = [
-  { id: 'coupe', label: 'Coupe' },
-  { id: 'suv', label: 'Sedan / 2-Row SUV' },
-  { id: 'large', label: '3-Row / Truck / Minivan' },
-];
-
-const ADDONS = [
-  { id: 'pet', label: 'Pet hair removal', price: 39 },
-  { id: 'engine', label: 'Engine bay detail', price: 49 },
-  { id: 'lights', label: 'Headlight restoration', price: 59 },
-  { id: 'salt', label: 'Salt stain extraction', price: 49 },
-];
-
-const SLOTS = [
-  '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
-  '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
-];
+const ADDONS = ADDON_LIST.map((a) => ({ id: a.id, label: a.name, price: a.price }));
+const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 const STEPS = ['Package', 'Size', 'Add-ons', 'Time', 'Contact'];
 
@@ -61,6 +46,20 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
 
+  const [note, setNote] = useState('');
+
+  // Price-table button -> preselect package + size, jump to add-ons.
+  useEffect(() => {
+    const onBook = (e: Event) => {
+      const { packageId, sizeIdx } = (e as CustomEvent<BookDetail>).detail;
+      setForm((f) => ({ ...f, packageId, sizeId: SIZES[sizeIdx]?.id ?? '' }));
+      setSubmitted(false);
+      setStep(2);
+    };
+    window.addEventListener(BOOK_EVENT, onBook);
+    return () => window.removeEventListener(BOOK_EVENT, onBook);
+  }, []);
+
   const set = (patch: Partial<Form>) => setForm((f) => ({ ...f, ...patch }));
 
   const toggleAddon = (id: string) =>
@@ -71,7 +70,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
         : [...f.addons, id],
     }));
 
-  const pkg = PACKAGES.find((p) => p.id === form.packageId);
+  const pkg = OPTIONS.find((p) => p.id === form.packageId);
   const sizeIdx = SIZES.findIndex((s) => s.id === form.sizeId);
   const basePrice = pkg?.prices && sizeIdx >= 0 ? pkg.prices[sizeIdx] : null;
   const addonList = ADDONS.filter((a) => form.addons.includes(a.id));
@@ -83,7 +82,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
     step === 0
       ? !!form.packageId
       : step === 1
-        ? !!form.sizeId
+        ? !!form.sizeId || form.packageId === 'unsure'
         : step === 2
           ? true // add-ons are optional
           : step === 3
@@ -94,7 +93,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
     return (
       <div
         id="book"
-        className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
+        className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
         role="status"
       >
         <p className="text-4xl" aria-hidden>
@@ -105,7 +104,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </h3>
         <p className="mx-auto mt-2 max-w-md text-slate-600">
           We will call {form.phone} shortly to confirm your{' '}
-          {pkg?.label ?? 'detail'} ({SIZES[sizeIdx]?.label}) on {form.date}{' '}
+          {pkg?.label ?? 'detail'}{sizeIdx >= 0 && form.packageId !== 'unsure' ? ` (${SIZES[sizeIdx].label})` : ''} on {form.date}{' '}
           at {form.time}.
         </p>
         {addonList.length > 0 && (
@@ -129,7 +128,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
   return (
     <div
       id="book"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8"
     >
       {/* Progress */}
       <ol
@@ -162,6 +161,14 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
         Step {step + 1} of {STEPS.length} · {STEPS[step]}
       </p>
 
+      {/* Running price from step 2 on (step 5 has the full summary) */}
+      {step >= 1 && step <= 3 && total !== null && (
+        <p className="mt-4 rounded-lg bg-[var(--accent)]/5 px-4 py-2.5 text-center text-sm text-slate-700" aria-live="polite">
+          {pkg?.label} · {SIZES[sizeIdx]?.label}: <strong className="text-slate-900">{money(total)} + HST</strong>
+          {deposit > 0 && <span className="text-slate-500"> · {money(deposit)} deposit</span>}
+        </p>
+      )}
+
       {/* Step 1: package */}
       {step === 0 && (
         <fieldset className="mt-6">
@@ -173,7 +180,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
             you confirm.
           </p>
           <div className="mt-4 grid gap-2.5">
-            {PACKAGES.map((p) => (
+            {OPTIONS.map((p) => (
               <label
                 key={p.id}
                 className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition ${
@@ -201,11 +208,21 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
                   </span>
                 </span>
                 <span className="whitespace-nowrap text-sm font-bold text-slate-500">
-                  {p.prices ? `from $${p.prices[0]}` : 'Free estimate'}
+                  {p.prices ? `from ${money(p.prices[0])}` : 'Free advice'}
                 </span>
               </label>
             ))}
           </div>
+          {form.packageId === 'unsure' && (
+            <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+              Fastest:{' '}
+              <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+                call {site.phone}
+              </a>{' '}
+              and we’ll recommend one in two minutes — or keep going and we’ll
+              suggest one when we confirm.
+            </p>
+          )}
         </fieldset>
       )}
 
@@ -302,15 +319,28 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
             <input
               type="date"
               value={form.date}
-              onChange={(e) => set({ date: e.target.value })}
+              min={today()}
+              onChange={(e) => {
+                const d = e.target.value;
+                const n = dateNote(site.hours, d);
+                setNote(n);
+                if (n) return set({ date: '', time: '' });
+                // keep the chosen time only if it still exists on the new day
+                set({ date: d, time: slotsFor(site.hours, d).includes(form.time) ? form.time : '' });
+              }}
               className={field}
             />
           </label>
+          {note && (
+            <p className="mt-2 text-sm font-semibold text-amber-700" role="alert">
+              {note}
+            </p>
+          )}
           <p className="mt-4 text-sm font-semibold text-slate-700">
-            Available slots
+            {pkg?.deposit ? 'Preferred drop-off time' : 'Preferred time'}
           </p>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {SLOTS.map((t) => (
+            {slotsFor(site.hours, form.date).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -325,6 +355,12 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-sm text-slate-600">
+            Need it today?{' '}
+            <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+              Call {site.phone}
+            </a>
+          </p>
         </fieldset>
       )}
 
@@ -389,9 +425,9 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm text-slate-700">
             <p className="font-bold text-slate-900">Your price</p>
             <p className="mt-1">
-              {pkg?.label ?? 'Package'} · {SIZES[sizeIdx]?.label ?? '—'}{' '}
+              {pkg?.label ?? 'Package'}{form.packageId !== 'unsure' && sizeIdx >= 0 ? ` · ${SIZES[sizeIdx].label}` : ''}{' '}
               <strong>
-                {basePrice !== null ? `$${basePrice}` : 'quoted on inspection'}
+                {basePrice !== null ? money(basePrice) : 'we’ll recommend one'}
               </strong>
             </p>
             <p className="mt-1">
@@ -402,7 +438,7 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
             </p>
             {total !== null && (
               <p className="mt-1 font-bold text-slate-900">
-                Total: ${total} + HST
+                Total: {money(total)} + HST
               </p>
             )}
             {deposit > 0 && (
@@ -422,16 +458,21 @@ export function DetailBookingFlow({ ctaLabel }: { ctaLabel: string }) {
       <div className="mt-6 flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => setStep((s) => Math.max(0, s - 1))}
+          onClick={() => setStep((s) => (s === 2 && form.packageId === 'unsure' ? 0 : Math.max(0, s - 1)))}
           disabled={step === 0}
           className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 disabled:invisible"
         >
           Back
         </button>
+        {!canAdvance && (
+          <span className="ml-auto text-right text-xs text-slate-500">
+            {step === 3 ? 'Pick a date and time' : step === 4 ? 'Add your name and phone' : 'Choose an option to continue'}
+          </span>
+        )}
         {step < STEPS.length - 1 ? (
           <button
             type="button"
-            onClick={() => canAdvance && setStep((s) => s + 1)}
+            onClick={() => canAdvance && setStep((s) => (s === 0 && form.packageId === 'unsure' ? 2 : s + 1))}
             disabled={!canAdvance}
             className="rounded-lg bg-[var(--accent)] px-7 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
