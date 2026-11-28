@@ -55,7 +55,7 @@ export function ShieldLogo({ className = 'h-10 w-10' }: { className?: string }) 
 /** Eyebrow pill with the travelling teal border arc (SPEC #1; CSS in theme.css). */
 export function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-100">
+    <span className="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-100">
       <span className="text-[var(--accent)]" aria-hidden>✦</span>
       {children}
     </span>
@@ -83,7 +83,7 @@ export function CtaButton({
   const solid = variant === 'solid';
   const sm = size === 'sm';
   const className = `group inline-flex items-center justify-between gap-4 rounded-full border border-[var(--accent)] font-bold uppercase tracking-wide transition-colors duration-200 ${
-        sm ? 'py-1 pl-5 pr-1.5 text-[11px]' : 'py-1.5 pl-6 pr-2 text-xs sm:text-[13px]'
+        sm ? 'py-1 pl-5 pr-1.5 text-xs' : 'py-1.5 pl-6 pr-2 text-xs sm:text-[13px]'
       } ${
         solid
           ? 'bg-[var(--accent)] text-black hover:bg-[var(--noir-card)] hover:text-white'

@@ -28,13 +28,12 @@ export function Pricing() {
           {/* Size switch */}
           <div>
             <p id="size-label" className="mb-2 text-sm font-semibold text-slate-300 lg:text-right">Your vehicle:</p>
-            <div role="radiogroup" aria-labelledby="size-label" className="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1">
+            <div role="group" aria-labelledby="size-label" className="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1">
               {SIZES.map((s, i) => (
                 <button
                   key={s.id}
                   type="button"
-                  role="radio"
-                  aria-checked={size === i}
+                  aria-pressed={size === i}
                   onClick={() => setSize(i)}
                   className={`min-h-11 rounded-full px-4 text-xs font-bold uppercase tracking-wide transition sm:px-5 sm:text-sm ${
                     size === i ? 'bg-[var(--accent)] text-black' : 'text-slate-200 hover:text-white'

@@ -77,7 +77,7 @@ export function Header() {
 
 /** SPEC #17: hex art; logo, blurb + map left; glass card with links, social, areas, contact, CTA right. */
 export function Footer() {
-  const h = 'font-display text-[11px] text-[var(--accent)]';
+  const h = 'font-display text-xs text-[var(--accent)]';
   return (
     <footer className="relative overflow-hidden bg-black">
       <div className="hex-bg hex-art absolute inset-y-0 left-0 w-1/2 opacity-50 [mask-image:linear-gradient(90deg,#000_30%,transparent)]" aria-hidden />

@@ -103,7 +103,7 @@ section:hover > div > .marquee-right,
 
 /* ================= V2 shared pieces (SPEC.md #1, #2-4, #5, #11, #14, #15) ================= */
 
-.noir { --noir-card: #1a1a1a; --noir-glass: rgba(52, 52, 52, 0.55); }
+.noir { --noir-card: #1a1a1a; --noir-glass: rgba(30, 30, 30, 0.78); /* dark enough for slate text over any lead photo */ }
 
 /* #1 Eyebrow pill: crisp teal arc travels around the border (conic ring, no glow). */
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
