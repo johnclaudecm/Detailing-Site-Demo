@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (round 3 done)
+**Updated:** 2026-11-28 (round 4 done)
 **Resume mode:** pickup
 **Engine:** none (freeform build — noir template critique rounds)
 
@@ -28,19 +28,15 @@ Skipped as already-present: reviews centering (grid is items-center), price bloc
 NEXT: re-run the two Sonnet critics on noir to re-score (needs John's OK — 2 agents, Sonnet).
 Not verified: stats count-up (pane was hidden → rAF paused; StatsBar untouched).
 
-## Round 4 list (critics re-scored: sales 8.2 → 8.5, design 7.2 → 7.8) — awaiting John's pick
-A. Mobile polish: header name truncates "APEX DETAIL ST…" (Chrome.tsx:23 max-w-[11rem] truncate);
-   booking step-1 rows wrap (deposit pill splits) → pill whitespace-nowrap, price under name <sm;
-   hero CTAs full-width on mobile.
-B. Booking friction: date min=today + Sundays closed + "Preferred times" label; "Not sure" path →
-   call link in summary; disabled Next opacity-60; hero "From $129 · fixed price" anchor;
-   hours ("Open until 6pm") near the call buttons.
-C. A11y/motion: second "Pause motion" toggle (footer) + remember choice (localStorage);
-   FAQ `name="faq"` exclusive accordion; text-slate-200 on hex/glow backgrounds.
-D. Proof: 5-6 dated reviews w/ service; desktop shows rating twice (chip + stars row) → stars row lg:hidden.
-Stale/skipped: "9px nav" = screenshot downscale (nav is text-xs 12px). Real lead delivery = backend
-(owner decision, still parked).
-Fixed this session outside the list: StatsBar "-0" (931f47a).
+## Round 4 DONE (scores before it: sales 8.5, design 7.8)
+All of A–D built in one commit (mobile header/booking rows/CTAs, date rules + Sunday closed,
+'Not sure' call link, hero price anchor + hours, page-wide motion switch in `components/motion.tsx`
+(hero + footer, localStorage), FAQ exclusive accordion, slate-200 on hex, 6 dated reviews).
+Reviews now accept optional `service`/`date` (all 3 configs' types widened; lead template documents).
+Verified in browser: Sunday refused, min=today, unsure→call link, motion persists across reload,
+375px no overflow. Build green ×3.
+NEXT: optional round-5 re-score (2 Sonnet critics), or move on (light templates / P8 / first lead).
+Still parked: real lead delivery (booking backend) — owner decision.
 
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").
