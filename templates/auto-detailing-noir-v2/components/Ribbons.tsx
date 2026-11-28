@@ -26,9 +26,10 @@ function Track({ items, dir, tone }: { items: string[]; dir: 'left' | 'right'; t
  * SPEC #9: two 92px tapes in a -3deg wrapper, teal (on top) scrolls left,
  * white scrolls right, 28 s per loop. Pure CSS; static under reduced motion.
  */
-export function Ribbons() {
+/** `decorative`: a repeat copy — hidden from screen readers so the list isn't read twice. */
+export function Ribbons({ decorative = false }: { decorative?: boolean }) {
   return (
-    <section className="relative h-44 overflow-hidden bg-black sm:h-72">
+    <section aria-hidden={decorative || undefined} className="relative h-44 overflow-hidden bg-black sm:h-72">
       <div className="absolute inset-x-[-10%] top-1/2 -translate-y-1/2 -rotate-3 [--marquee-speed:28s]">
         <div className="relative z-[2] bg-[var(--accent)] text-black">
           <Track items={TOP} dir="left" tone="accent" />
@@ -37,9 +38,11 @@ export function Ribbons() {
           <Track items={BOTTOM} dir="right" tone="light" />
         </div>
       </div>
-      <span className="sr-only">
-        Services: {[...TOP, ...BOTTOM].join(', ')}
-      </span>
+      {!decorative && (
+        <span className="sr-only">
+          Services: {[...TOP, ...BOTTOM].join(', ')}
+        </span>
+      )}
     </section>
   );
 }

@@ -20,7 +20,7 @@ Merged list, highest impact first. [Q] = quick, [B] = bigger.
 | 11 | Section padding uneven (services pb-4, FAQ pt-8 under a slant edge, social pt-8) | Standard py-20 sm:py-24 | page.tsx | Q |
 
 **Applied 2026-11-28 (983c21f, 460dab3):** #1, #2, #3, #4, #5, #6, #9, #10, #11 (all quick ones).
-**Still open:** #7 (move Pricing up, "from $X" on carousel) and #8 (photo/CTA repetition, 2nd ribbons) — both [B].
+**Applied later the same day:** #7 (Pricing straight after services; carousel cards show "From $X" / "$X add-on" from `packages.ts` and link to `#packages`) and #8 (social photo tiles dropped; Book+Call pair only on hero + service area; 2nd `<Ribbons decorative/>` is aria-hidden). All 11 done; next = re-score.
 Not fixed on purpose: desktop header nav text links are 16px tall (mouse-only; phones use the menu).
 
 Already working (both critics): SPEC effect fidelity; fixed-price cards + booking share one

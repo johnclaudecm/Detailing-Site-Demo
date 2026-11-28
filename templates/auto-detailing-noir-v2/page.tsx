@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 // Section rhythm: black → panel → hex alternate so the long scroll changes
-// pace. Order: proof → services → prices → book → results → people → FAQ.
+// pace. Order: proof → services → prices → why us → book → results → people → FAQ.
 export default function Home() {
   return (
     <main className="bg-black">
@@ -61,6 +61,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* Pricing — first price one scroll after the services */}
+      <Pricing />
 
       <Ribbons />
 
@@ -101,16 +104,13 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8">
-              <CtaButton href="#packages">See our prices</CtaButton>
+              <CtaButton href="#book">{site.ctaOnline}</CtaButton>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Pricing — black + glow */}
-      <Pricing />
-
-      {/* Booking — hex, straight after the prices */}
+      {/* Booking — hex; every price button jumps here */}
       <section className="hex-bg relative px-4 py-20 sm:py-24">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
         <div className="relative mx-auto max-w-3xl">
@@ -181,11 +181,8 @@ export default function Home() {
               <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-slate-300">
                 {site.owner.role} · {site.name}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8">
                 <CtaButton href="#book">Book with {site.owner.name.split(' ')[0]}</CtaButton>
-                <CtaButton href={tel} variant="dark">
-                  Call {site.phone}
-                </CtaButton>
               </div>
             </Reveal>
           </div>
@@ -216,10 +213,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-                <CtaButton href="#book">{site.ctaOnline}</CtaButton>
-                <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
-              </div>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.address}`)}`}
                 className="mt-6 inline-block py-3 text-sm font-semibold text-[var(--accent)] underline underline-offset-4"
@@ -322,33 +315,17 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Social — SPEC #16: title, hex icons, photo tiles; ribbons cross below */}
-      <section className="bg-black px-4 pb-16 pt-8">
+      {/* Social — SPEC #16: title + hex icons (photo tiles dropped: they repeated the carousel); ribbons cross below */}
+      <section className="bg-black px-4 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl text-center">
           <Pill>Follow along</Pill>
           <h2 className="font-display mx-auto mt-5 max-w-3xl text-balance text-2xl leading-tight text-white sm:text-3xl">
             Follow <span className="text-[var(--accent)]">{site.name}</span> on social media
           </h2>
           <SocialHexRow className="mt-6 justify-center" />
-          <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 lg:overflow-visible">
-            {site.media.gallery.slice(2, 6).map((src) => (
-              <li key={src} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={src}
-                  alt=""
-                  width={600}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square w-full rounded-md border border-[var(--accent)]/40 object-cover"
-                />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
-      <Ribbons />
+      <Ribbons decorative />
     </main>
   );
 }

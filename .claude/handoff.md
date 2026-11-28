@@ -1,13 +1,13 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: S3 + S4 done, critique round 1 quick fixes applied)
+**Updated:** 2026-11-28 (Noir V2: all 11 critique r1 fixes applied, incl. #7/#8)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
 ## Where we are
 `templates/auto-detailing-noir-v2` (HQD-finish rebuild of the dark template) is fully built, restyled,
 accessibility-checked and scored once: **sales 8.4 (V1 8.7), design 8.4 (V1 8.3)**. 9 of the 11
-critique fixes are applied. Two bigger ones remain, then a re-score.
+critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
 
 ## What just happened (this session)
 - S3 part 3 (c1037a2): pricing, booking, before/after, owner, stats, FAQ + 4 stock pages → V2 look
@@ -22,11 +22,10 @@ critique fixes are applied. Two bigger ones remain, then a re-score.
   ("Book your price"), 3 static reviews, 44px targets, black social icons.
 
 ## The exact next action
-Ask John whether to do the 2 bigger items from `docs/noir-v2-critique-r1.md`:
-- **#7** move `<Pricing/>` straight after the services carousel; "from $X" on carousel cards → `#packages`.
-- **#8** photo/CTA repetition (same gallery photos in carousel/recognition/social; Book+Call pair on 4
-  panels; aria-hidden the 2nd `<Ribbons/>`).
-Then re-run the 2 Sonnet critics (tell John first: 2 agents, Sonnet) to see if sales clears V1's 8.7.
+Re-run the 2 Sonnet critics (tell John first: 2 agents, Sonnet) on fresh screenshots to see if sales
+clears V1's 8.7. #7/#8 landed: Pricing sits right after the services carousel; carousel cards show
+"From $X" / "$X add-on" (from `packages.ts`, which now also owns `ADDONS`) and jump to `#packages`;
+social photo tiles dropped; Book+Call pair only on hero + service area; 2nd Ribbons `decorative`.
 
 ## How to preview (works)
 Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
@@ -38,7 +37,7 @@ junction FIRST, then `git worktree remove --force`. For critic screenshots injec
 Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
 
 ## Pending decisions (owner must answer)
-- Do #7 and #8 (bigger fixes)? Then re-score?
+- Re-score now (2 Sonnet agents)?
 - Ask John before adding any npm dependency.
 
 ## Decisions already made (John, 2026-11-28)

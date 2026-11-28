@@ -1,19 +1,23 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/site-config';
 import { ArrowIcon } from './ui';
+import { ADDONS, PACKAGES, money } from './packages';
 
 // Slot order matches site.media.gallery[] (ceramic, interior, headlight, pet,
 // winter, paint). Swap photos via `sitebuilder media`; labels stay stock.
+const pkgFrom = (id: string) => 'From ' + money(PACKAGES.find((p) => p.id === id)!.prices[0]);
+const addOn = (id: string) => money(ADDONS.find((a) => a.id === id)!.price) + ' add-on';
+
+// Prices come from packages.ts, so cards can't drift from the price table.
 const CARDS = [
-  { label: 'Ceramic coating', slot: 0 },
-  { label: 'Interior detail', slot: 1 },
-  { label: 'Headlight restoration', slot: 2 },
-  { label: 'Pet hair removal', slot: 3 },
-  { label: 'Salt & winter care', slot: 4 },
-  { label: 'Paint correction', slot: 5 },
+  { label: 'Ceramic coating', slot: 0, price: pkgFrom('ceramic') },
+  { label: 'Interior detail', slot: 1, price: pkgFrom('full') },
+  { label: 'Headlight restoration', slot: 2, price: addOn('lights') },
+  { label: 'Pet hair removal', slot: 3, price: addOn('pet') },
+  { label: 'Salt & winter care', slot: 4, price: addOn('salt') },
+  { label: 'Paint correction', slot: 5, price: 'In Ceramic, ' + pkgFrom('ceramic').toLowerCase() },
 ];
 
 /** SPEC #8: tall photo cards, caption bottom-left, teal round arrow; side arrows + dots. */
@@ -52,9 +56,9 @@ export function ServiceCarousel() {
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto motion-safe:scroll-smooth pb-2"
       >
         {CARDS.map((c) => (
-          <Link
+          <a
             key={c.label}
-            href="/services"
+            href="#packages"
             className="focus-inset group relative aspect-[3/4] w-[72%] shrink-0 snap-start overflow-hidden rounded-md border border-white/15 transition-colors duration-200 hover:border-[var(--accent)] sm:w-[44%] lg:w-[calc(25%-12px)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,12 +73,15 @@ export function ServiceCarousel() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
-              <span className="font-display text-[11px] text-white sm:text-xs">{c.label}</span>
+              <span>
+                <span className="font-display block text-[11px] text-white sm:text-xs">{c.label}</span>
+                <span className="mt-1.5 block text-sm font-semibold text-[var(--accent)]">{c.price}</span>
+              </span>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-black transition-transform duration-200 group-hover:rotate-45">
                 <ArrowIcon />
               </span>
             </div>
-          </Link>
+          </a>
         ))}
       </div>
       {[-1, 1].map((d) => (

@@ -1,4 +1,4 @@
-# HANDOFF — Noir V2 quick fixes done; bigger fixes / re-score NEXT
+# HANDOFF — Noir V2 critique r1 all fixed; re-score NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   95%   ← NOW: #7/#8 [bigger] from docs/noir-v2-critique-r1.md, then re-score
+🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← NOW: all 11 critique r1 fixes in; re-run the 2 Sonnet critics
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

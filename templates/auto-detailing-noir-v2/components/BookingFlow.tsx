@@ -2,19 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { site } from '@/site-config';
-import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
+import { ADDONS, BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
 
 // Shared with Pricing + the 'unsure' option that only booking offers.
 const OPTIONS: { id: string; label: string; prices: readonly number[] | null; deposit?: boolean }[] = [
   ...PACKAGES.map((p) => ({ id: p.id, label: p.name, prices: p.prices, deposit: p.deposit })),
   { id: 'unsure', label: 'Not sure — recommend one', prices: null },
-];
-
-const ADDONS = [
-  { id: 'pet', label: 'Pet hair removal', price: 39 },
-  { id: 'engine', label: 'Engine bay detail', price: 49 },
-  { id: 'lights', label: 'Headlight restoration', price: 59 },
-  { id: 'salt', label: 'Salt stain extraction', price: 49 },
 ];
 
 // local date as YYYY-MM-DD (toISOString would be UTC → wrong day at night)

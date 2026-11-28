@@ -51,6 +51,13 @@ export const PACKAGES: Package[] = [
   },
 ];
 
+export const ADDONS = [
+  { id: 'pet', label: 'Pet hair removal', price: 39 },
+  { id: 'engine', label: 'Engine bay detail', price: 49 },
+  { id: 'lights', label: 'Headlight restoration', price: 59 },
+  { id: 'salt', label: 'Salt stain extraction', price: 49 },
+];
+
 export const money = (n: number) => '$' + n.toLocaleString('en-CA');
 
 /** Pricing "Book" button → BookingFlow listens and jumps to add-ons. */
