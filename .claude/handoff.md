@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: r3 scored 7.8 / 7.9)
+**Updated:** 2026-11-28 (Noir V2: r3 quick fixes applied)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -22,10 +22,13 @@ critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
   ("Book your price"), 3 static reviews, 44px targets, black social icons.
 
 ## The exact next action
-Round 3 (same brief as r2, fresh critics): **sales 7.8 (r2 7.6), design 7.9 (r2 7.8)**. V1 sales was 8.7.
-Merged, verified list: `docs/noir-v2-critique-r3.md` (7 quick, 2 bigger, 2 ⚑ carried over from r2).
-Ask John which to do. #3 (deposit cancel policy) needs a real policy per lead, so ask how to handle it.
-⚑ items (#10 motion, #11 social/brands) have now been flagged by critics two rounds running.
+Round 3 scored sales 7.8 / design 7.9 (V1 sales 8.7). John picked "the 7 quick ones", all applied:
+8c23194 (hero price line under the H1, first review under the pricing grid, deposit "refundable 48 h
+ahead" on cards + FAQ, repeated trust line cut) and 5bc3014 (12px hero rating, ribbons sm:h-64,
+text-sm carousel labels + stronger gradient).
+Open in `docs/noir-v2-critique-r3.md`: #8 shorter price cards on phones [B], #9 quick booking path
+(phone earlier) [B], ⚑ #10 always-on motion, ⚑ #11 drop social/brands. Ask John: those, or re-score.
+Default deposit-refund rule is template copy, NOT per lead. Make it a populate field before a real deploy.
 
 ## How to preview (works)
 Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
@@ -37,7 +40,7 @@ junction FIRST, then `git worktree remove --force`. For critic screenshots injec
 Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
 
 ## Pending decisions (owner must answer)
-- Which r3 fixes (docs/noir-v2-critique-r3.md)? ⚑ #10/#11 need his yes; #3 needs a policy decision.
+- r3 #8/#9 (bigger), ⚑ #10/#11, or re-score? Deposit rule per lead: populate field?
 - Ask John before adding any npm dependency.
 
 ## Decisions already made (John, 2026-11-28)

@@ -20,6 +20,10 @@ earlier John decision, so it's his call. ✱ = needs a real business fact from e
 | 10 | Always-on motion: pill ring spins forever (~10 pills); shield bounces forever | ⚑ Same as r2 #9: spin once on reveal; static shield | theme.css:128, page.tsx:295 | Q |
 | 11 | Social section + brands strip add length, no bookings | ⚑ Same as r2 #3 | page.tsx | Q |
 
+**Applied 2026-11-28 (8c23194 sales, 5bc3014 design):** #1–#7 (all quick ones). #3 uses a default rule
+("refundable if moved/cancelled 48 h before drop-off") on the cards + FAQ. Swap it for each lead's real policy.
+**Open:** #8, #9 [B]; ⚑ #10, #11.
+
 Checked and partly wrong: "motion pause only reachable from the hero". The footer also has a
 "Pause page motion" button. A control near the ribbons would still help, but it's minor.
 
