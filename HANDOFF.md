@@ -1,4 +1,4 @@
-# HANDOFF — Noir V2 critique r2 scored; John picks r2 fixes NEXT
+# HANDOFF — Noir V2 critique r2 fixes applied; ⚑ items + re-score NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← NOW: r2 scored sales 7.6 / design 7.8 — John picks fixes from docs/noir-v2-critique-r2.md
+🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← NOW: r2 fixes in (9 of 12); ⚑ #3/#9 are John's call; then re-score
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

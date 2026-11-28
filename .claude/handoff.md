@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: r1 all fixed; r2 scored 7.6 / 7.8)
+**Updated:** 2026-11-28 (Noir V2: r2 fixes applied except ⚑ #3/#9; #12 undone)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -22,11 +22,13 @@ critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
   ("Book your price"), 3 static reviews, 44px targets, black social icons.
 
 ## The exact next action
-Round 2 scored (fresh critics, 22 new shots): **sales 7.6, design 7.8**, lower than r1 (8.4 / 8.4).
-No r1 fix was undone; the critics were fresh and stricter, so treat it as a new baseline.
-Merged, verified list (12 items, mostly quick): `docs/noir-v2-critique-r2.md`. Ask John which to do.
-Items marked ⚑ (drop "Follow along"/brands; stop the spinning pill ring + bouncing shield) clash
-with his earlier choices, so they're his call.
+Round 2 scored sales 7.6 / design 7.8 (fresh, stricter critics; new baseline). John chose "all except ⚑".
+Applied: d869f53 (sales: "I'm flexible" booking time, hero "See prices", one "Book your price" label,
+deposit copy cut to cards + 1 FAQ + booking summary, Express carousel card, warranty FAQ) and 98891e1
+(design: glass .78, size switch aria-pressed, 12px label floor, ribbons h-32 on phones).
+#12 (bigger hero h1) was undone: it runs into the slanted video at 1440px.
+Next: ask John about the ⚑ items (#3 drop Follow along/brands, #9 stop pill ring + bouncing shield),
+then re-score (2 Sonnet agents; tell him first).
 
 ## How to preview (works)
 Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
@@ -38,7 +40,7 @@ junction FIRST, then `git worktree remove --force`. For critic screenshots injec
 Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
 
 ## Pending decisions (owner must answer)
-- Which r2 fixes to do (docs/noir-v2-critique-r2.md)? The ⚑ items need his yes.
+- ⚑ #3 / #9 from docs/noir-v2-critique-r2.md (clash with his earlier picks)? Then re-score?
 - Ask John before adding any npm dependency.
 
 ## Decisions already made (John, 2026-11-28)

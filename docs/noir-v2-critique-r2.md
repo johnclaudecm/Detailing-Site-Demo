@@ -25,6 +25,10 @@ earlier John decision, so it's his call.
 | 11 | 11px Michroma labels hard to read (pill, small CTA, carousel, footer heads) | 12px floor | ui.tsx, ServiceCarousel.tsx, Chrome.tsx | Q |
 | 12 | Hero h1 at lg (2.75rem) barely outranks section h2s (2.25rem) | `lg:text-5xl`, check wrap at 46% column | Hero.tsx:32 | Q |
 
+**Applied 2026-11-28 (d869f53 sales, 98891e1 design):** #1, #2, #4, #5, #6, #7, #8, #10, #11.
+**Tried and undone:** #12. At `lg:text-5xl` the hero headline runs into the slanted video at 1440px.
+**Left for John (⚑):** #3 (drop Follow along / brands), #9 (stop pill ring + bouncing shield).
+
 Minor: MobileMenu doesn't return focus on Escape or trap focus.
 
 Already working (both critics): price + rating in the first screen; sticky call/book bar; pricing
