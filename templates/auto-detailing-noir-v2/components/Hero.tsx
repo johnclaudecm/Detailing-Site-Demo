@@ -32,6 +32,9 @@ export function Hero() {
           <h1 className="font-display mt-6 break-words text-balance text-[1.7rem] leading-[1.15] text-white sm:text-5xl lg:text-[2.75rem]">
             <span className="text-[var(--accent)]">{lead}</span> {rest}
           </h1>
+          <p className="mt-5 text-lg text-white sm:text-xl">
+            <span className="font-display text-[var(--accent)]">From {money(PACKAGES[0].prices[0])}</span> · fixed price, set before we start
+          </p>
           <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
             <CtaButton href="#packages">See prices</CtaButton>
             <CtaButton href={'tel:' + site.phone.replace(/[^0-9+]/g, '')} variant="dark">
@@ -41,7 +44,7 @@ export function Hero() {
           <p className="mt-7 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">{site.tagline}</p>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 pr-14 text-sm text-slate-200 lg:pr-0">
             <span>
-              <strong className="text-white">From {money(PACKAGES[0].prices[0])}</strong> · fixed price · open {site.hoursShort}
+              Open {site.hoursShort}
             </span>
             {site.reviewCount > 0 && (
               <span className="flex items-center gap-x-2">

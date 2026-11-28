@@ -22,7 +22,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much is the deposit on coating or PPF?',
-    a: '20% of the package price, taken by phone when we confirm, holds your slot and comes off your final invoice. Everything else is paid at pickup.',
+    a: '20% of the package price, taken by phone when we confirm, holds your slot and comes off your final invoice. Need to move or cancel? Tell us 48 hours before drop-off and it’s refunded in full. Everything else is paid at pickup.',
   },
   {
     q: 'Is coating or PPF covered by a warranty?',
@@ -130,9 +130,6 @@ export default function Home() {
           <div className="mt-10">
             <BookingFlow ctaLabel={site.ctaOnline} />
           </div>
-          <p className="mt-5 text-center text-sm text-slate-200">
-            Fully insured · Indoor climate-controlled studio · Certified coating installers
-          </p>
         </div>
       </section>
 
@@ -206,8 +203,7 @@ export default function Home() {
                 {site.name} is <span className="text-[var(--accent)]">recognized across</span> {site.city}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-200">
-                Since {site.established} we have set the standard for detailing and protection in {site.area}:
-                certified installers, an insured indoor studio and fixed prices agreed before we start.
+                Since {site.established} we have set the standard for detailing and protection in {site.area}.
               </p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {site.awards.map((a) => (

@@ -71,7 +71,7 @@ export function Pricing() {
                   </p>
                   {/* every card gets this line so the price rows line up */}
                   <p className="mt-2 text-sm text-slate-300">
-                    {p.deposit ? '20% deposit by phone holds your slot' : 'Paid at pickup'}
+                    {p.deposit ? '20% deposit, refundable 48 h ahead' : 'Paid at pickup'}
                   </p>
                   <div className="mt-5 [&>button]:w-full">
                     <CtaButton onClick={() => book(p.id)} variant={p.popular ? 'solid' : 'dark'}>
@@ -83,6 +83,14 @@ export function Pricing() {
             </Reveal>
           ))}
         </div>
+        {site.reviews[0] && (
+          <figure className="mx-auto mt-10 max-w-2xl text-center">
+            <blockquote className="text-base leading-relaxed text-white sm:text-lg">“{site.reviews[0].text}”</blockquote>
+            <figcaption className="mt-2 text-sm text-slate-300">
+              <span className="text-amber-400" aria-hidden>★★★★★</span> {site.reviews[0].name} · {site.reviews[0].car}
+            </figcaption>
+          </figure>
+        )}
         <div className="glass-panel mt-8 flex flex-col gap-5 rounded-md border border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-slate-200">
             All prices in CAD + HST. Add-ons from $39 — pet hair, engine bay, headlights, salt stains.
