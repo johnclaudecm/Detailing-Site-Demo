@@ -6,6 +6,8 @@ type Props = {
   ctaLabel: string;
   ctaHref?: string;
   logo?: string;
+  /** false = no Gallery link (template has no photos yet). */
+  gallery?: boolean;
 };
 
 const NAV = [
@@ -15,8 +17,8 @@ const NAV = [
   { label: 'Contact', href: '/contact' },
 ];
 
-function navLinks(className: string) {
-  return NAV.map((item) => (
+function navLinks(className: string, gallery: boolean) {
+  return NAV.filter((item) => gallery || item.href !== '/gallery').map((item) => (
     <Link key={item.href} href={item.href} className={className}>
       {item.label}
     </Link>
@@ -30,6 +32,7 @@ export function Header({
   ctaLabel,
   ctaHref = '/#book',
   logo = '🔧',
+  gallery = true,
 }: Props) {
   const tel = 'tel:' + phone.replace(/[^0-9+]/g, '');
   return (
@@ -49,7 +52,7 @@ export function Header({
         </Link>
 
         <nav className="hidden gap-6 text-sm font-semibold text-slate-600 md:flex">
-          {navLinks('hover:text-slate-900')}
+          {navLinks('hover:text-slate-900', gallery)}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -79,7 +82,7 @@ export function Header({
               >
                 Home
               </Link>
-              {navLinks('block px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50')}
+              {navLinks('block px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50', gallery)}
             </nav>
           </details>
         </div>

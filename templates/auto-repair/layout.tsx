@@ -31,6 +31,7 @@ export default function RootLayout({
           ctaLabel={site.headerCta}
           ctaHref="/#book"
           logo={site.logo}
+          gallery={site.media.gallery.length > 0}
         />
         <div className="flex-1 pb-14 md:pb-0">{children}</div>
         <Footer site={site} />

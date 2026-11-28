@@ -80,7 +80,7 @@ export default function Home() {
       />
       <TrustStrip items={PERKS} />
 
-      <ServiceCards ctaHref="#book" />
+      <ServiceCards />
 
       {/* Why-us trust block */}
       <section className="bg-slate-50 px-4 py-16 sm:py-20">
@@ -106,15 +106,15 @@ export default function Home() {
         </div>
       </section>
 
-      <FeaturedCTA ctaLabel={site.ctaOnline} ctaHref="#book" phone={site.phone} />
+      <FeaturedCTA ctaLabel="Book your changeover" phone={site.phone} />
 
       {/* Booking */}
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <SectionHeading
             eyebrow="Book online"
-            title={site.ctaOnline}
-            subtitle="Four quick steps — service, vehicle, time, contact. Takes under a minute and no payment today."
+            title="Book your service"
+            subtitle="Four quick steps — service, vehicle, time, contact. Under a minute, no payment today, and $10 off for booking online."
             center
           />
           <div className="mt-8">

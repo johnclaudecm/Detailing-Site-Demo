@@ -1,5 +1,5 @@
 # Autoflow state
 
-**Updated:** 2026-11-28
-**Stage:** freeform — noir critique round 3 (resumed via /pickup)
-**Next:** see `.claude/handoff.md` round-3 list
+**Updated:** 2026-11-28 (resumed via /pickup)
+**Stage:** freeform — light-template critique fixes (auto-detailing 6.5, auto-repair 5)
+**Next:** see `.claude/handoff.md` "The exact next action"

@@ -1,6 +1,9 @@
+'use client';
+
+import { bookService } from './services';
+
 type Props = {
   ctaLabel: string;
-  ctaHref: string;
   phone: string;
 };
 
@@ -8,7 +11,7 @@ type Props = {
  * Featured seasonal CTA band — winter tire changeover + storage (Nov–Apr).
  * Full-width dark band so it stands out from the white sections.
  */
-export function FeaturedCTA({ ctaLabel, ctaHref, phone }: Props) {
+export function FeaturedCTA({ ctaLabel, phone }: Props) {
   const tel = 'tel:' + phone.replace(/[^0-9+]/g, '');
   return (
     <section className="bg-slate-900 px-4 py-14 text-white sm:py-16">
@@ -28,12 +31,13 @@ export function FeaturedCTA({ ctaLabel, ctaHref, phone }: Props) {
           </ul>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-          <a
-            href={ctaHref}
+          <button
+            type="button"
+            onClick={() => bookService('winter')}
             className="rounded-lg bg-[var(--accent)] px-8 py-4 text-center text-lg font-bold shadow-lg"
           >
             {ctaLabel}
-          </a>
+          </button>
           <a
             href={tel}
             className="rounded-lg border border-white/40 px-8 py-4 text-center text-lg font-bold hover:bg-white/10"

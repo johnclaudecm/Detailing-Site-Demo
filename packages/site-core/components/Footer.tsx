@@ -43,11 +43,13 @@ export function Footer({ site }: Props) {
                 Services
               </Link>
             </li>
-            <li>
-              <Link href="/gallery" className="hover:text-[var(--accent)]">
-                Gallery
-              </Link>
-            </li>
+            {site.media.gallery.length > 0 && (
+              <li>
+                <Link href="/gallery" className="hover:text-[var(--accent)]">
+                  Gallery
+                </Link>
+              </li>
+            )}
             <li>
               <Link href="/about" className="hover:text-[var(--accent)]">
                 About

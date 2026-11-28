@@ -1,18 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { site } from '@/site-config';
+import { dateNote, slotsFor, today } from '@site-core/components/slots';
+import { BOOK_EVENT, SERVICES as LIST } from './services';
 
-type Service = { id: string; label: string; price: string };
-
-const SERVICES: Service[] = [
-  { id: 'oil', label: 'Oil change', price: 'from $64.99' },
-  { id: 'brakes', label: 'Brakes', price: 'from $149.99' },
-  { id: 'tires', label: 'Tires', price: 'from $89.99' },
-  { id: 'winter', label: 'Winter tire changeover', price: 'from $79.99' },
-  { id: 'diag', label: 'Diagnostics', price: 'from $110.00' },
-  { id: 'safety', label: 'Safety inspection', price: '$139.99' },
-  { id: 'other', label: 'Something else', price: 'Free estimate' },
+const OTHER = 'Something else';
+const SERVICES = [
+  ...LIST.map((s) => ({ id: s.id, label: s.name, price: s.price })),
+  { id: 'other', label: OTHER, price: 'Free estimate' },
 ];
+const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 const YEARS = Array.from({ length: 36 }, (_, i) => String(2026 - i));
 const MAKES = [
@@ -20,10 +18,6 @@ const MAKES = [
   'Honda', 'Hyundai', 'Infiniti', 'Jeep', 'Kia', 'Lexus', 'Mazda',
   'Mercedes-Benz', 'Nissan', 'Ram', 'Subaru', 'Tesla', 'Toyota',
   'Volkswagen', 'Volvo', 'Other',
-];
-const SLOTS = [
-  '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
-  '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
 ];
 
 const STEPS = ['Service', 'Vehicle', 'Time', 'Contact'];
@@ -58,8 +52,22 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
+  const [note, setNote] = useState('');
 
   const set = (patch: Partial<Form>) => setForm((f) => ({ ...f, ...patch }));
+
+  // Service card "Book" -> preselect service, jump to vehicle.
+  useEffect(() => {
+    const onBook = (e: Event) => {
+      const s = SERVICES.find((x) => x.id === (e as CustomEvent<string>).detail);
+      if (!s) return;
+      setForm((f) => ({ ...f, service: s.label }));
+      setSubmitted(false);
+      setStep(1);
+    };
+    window.addEventListener(BOOK_EVENT, onBook);
+    return () => window.removeEventListener(BOOK_EVENT, onBook);
+  }, []);
 
   const canAdvance =
     step === 0
@@ -74,7 +82,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
     return (
       <div
         id="book"
-        className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
+        className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
         role="status"
       >
         <p className="text-4xl" aria-hidden>
@@ -96,7 +104,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   }
 
   return (
-    <div id="book" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
+    <div id="book" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
       {/* Progress */}
       <ol className="flex items-center justify-between gap-1" aria-label="Booking progress">
         {STEPS.map((label, i) => (
@@ -161,6 +169,15 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </label>
             ))}
           </div>
+          {form.service === OTHER && (
+            <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+              Not sure what it is?{' '}
+              <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+                Call {site.phone}
+              </a>{' '}
+              — or keep going and tell us in the notes.
+            </p>
+          )}
         </fieldset>
       )}
 
@@ -241,15 +258,28 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             <input
               type="date"
               value={form.date}
-              onChange={(e) => set({ date: e.target.value })}
+              min={today()}
+              onChange={(e) => {
+                const d = e.target.value;
+                const note = dateNote(site.hours, d);
+                setNote(note);
+                if (note) return set({ date: '', time: '' });
+                // keep the chosen time only if it still exists on the new day
+                set({ date: d, time: slotsFor(site.hours, d).includes(form.time) ? form.time : '' });
+              }}
               className={field}
             />
           </label>
+          {note && (
+            <p className="mt-2 text-sm font-semibold text-amber-700" role="alert">
+              {note}
+            </p>
+          )}
           <p className="mt-4 text-sm font-semibold text-slate-700">
-            Available slots
+            Available times
           </p>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {SLOTS.map((t) => (
+            {slotsFor(site.hours, form.date).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -264,6 +294,12 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-sm text-slate-600">
+            Need it today?{' '}
+            <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+              Call {site.phone}
+            </a>
+          </p>
         </fieldset>
       )}
 
@@ -340,6 +376,11 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         >
           Back
         </button>
+        {!canAdvance && (
+          <span className="ml-auto text-right text-xs text-slate-500">
+            {step === 1 ? 'Add year, make and model' : step === 2 ? 'Pick a date and time' : step === 3 ? 'Add your name and phone' : 'Choose a service to continue'}
+          </span>
+        )}
         {step < STEPS.length - 1 ? (
           <button
             type="button"
