@@ -28,6 +28,20 @@ Skipped as already-present: reviews centering (grid is items-center), price bloc
 NEXT: re-run the two Sonnet critics on noir to re-score (needs John's OK — 2 agents, Sonnet).
 Not verified: stats count-up (pane was hidden → rAF paused; StatsBar untouched).
 
+## Round 4 list (critics re-scored: sales 8.2 → 8.5, design 7.2 → 7.8) — awaiting John's pick
+A. Mobile polish: header name truncates "APEX DETAIL ST…" (Chrome.tsx:23 max-w-[11rem] truncate);
+   booking step-1 rows wrap (deposit pill splits) → pill whitespace-nowrap, price under name <sm;
+   hero CTAs full-width on mobile.
+B. Booking friction: date min=today + Sundays closed + "Preferred times" label; "Not sure" path →
+   call link in summary; disabled Next opacity-60; hero "From $129 · fixed price" anchor;
+   hours ("Open until 6pm") near the call buttons.
+C. A11y/motion: second "Pause motion" toggle (footer) + remember choice (localStorage);
+   FAQ `name="faq"` exclusive accordion; text-slate-200 on hex/glow backgrounds.
+D. Proof: 5-6 dated reviews w/ service; desktop shows rating twice (chip + stars row) → stars row lg:hidden.
+Stale/skipped: "9px nav" = screenshot downscale (nav is text-xs 12px). Real lead delivery = backend
+(owner decision, still parked).
+Fixed this session outside the list: StatsBar "-0" (931f47a).
+
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").
 - Light templates' critique fixes (detailing 6.5, repair 5) still parked — John's call when.
