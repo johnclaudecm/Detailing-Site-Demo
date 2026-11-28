@@ -24,7 +24,7 @@ export default function ContactPage() {
             <a
               key={c.label}
               href={c.href}
-              className="rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-6 transition hover:-translate-y-1 hover:border-[var(--accent)]/50"
+              className="rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-6 transition motion-safe:hover:-translate-y-1 hover:border-[var(--accent)]/50"
             >
               <p className="font-display text-xs text-[var(--accent)]">{c.label}</p>
               <p className="mt-3 break-words text-lg font-bold text-white">{c.value}</p>

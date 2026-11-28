@@ -29,11 +29,11 @@ function Track({ items, dir, tone }: { items: string[]; dir: 'left' | 'right'; t
  */
 export function Ribbons() {
   return (
-    <section className="relative h-52 overflow-hidden bg-black sm:h-80" aria-label="Our services">
-      <div className="absolute left-[-10%] top-[24%] w-[120%] -rotate-[5deg] bg-[var(--accent)] text-black shadow-[0_10px_40px_rgba(45,212,191,0.25)]">
+    <section className="relative h-40 overflow-hidden bg-black sm:h-64">
+      <div className="absolute left-[-10%] top-[20%] w-[120%] -rotate-[5deg] bg-[var(--accent)] text-black shadow-[0_10px_40px_rgba(45,212,191,0.25)]">
         <Track items={TOP} dir="left" tone="accent" />
       </div>
-      <div className="absolute left-[-10%] top-[56%] w-[120%] -rotate-[2deg] bg-white text-black shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
+      <div className="absolute left-[-10%] top-[55%] w-[120%] -rotate-[2deg] bg-white text-black shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
         <Track items={BOTTOM} dir="right" tone="light" />
       </div>
       <span className="sr-only">

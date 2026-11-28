@@ -77,7 +77,7 @@ export function SectionTitle({
   return (
     <div className={center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
       <Pill>{eyebrow}</Pill>
-      <h2 className="font-display mt-5 text-2xl leading-tight text-white sm:text-4xl">
+      <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-4xl">
         {accentWords && <span className="text-accent-grad">{accentWords} </span>}
         {title}
       </h2>

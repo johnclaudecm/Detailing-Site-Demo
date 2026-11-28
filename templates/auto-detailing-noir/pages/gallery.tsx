@@ -16,7 +16,7 @@ const PHOTOS = [
   { label: 'Headlight restoration', span: '' },
   { label: 'Pet hair extraction', span: '' },
   { label: 'Winter salt recovery', span: '' },
-  { label: 'Paint correction', span: 'sm:col-span-2' },
+  { label: 'Paint correction', span: 'sm:col-span-4' },
 ];
 
 export default function GalleryPage() {
@@ -30,7 +30,7 @@ export default function GalleryPage() {
               site.media.gallery[i] ? (
                 <figure key={p.label} className={`group relative overflow-hidden rounded-xl border border-white/10 ${p.span}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={site.media.gallery[i]} alt={p.label} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <img src={site.media.gallery[i]} alt={p.label} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   <figcaption className="font-display absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-xs text-white">
                     {p.label}
                   </figcaption>
