@@ -20,7 +20,7 @@ function Logo() {
         {site.logo}
       </span>
       <span className="min-w-0 leading-tight">
-        <span className="font-display block max-w-[11rem] truncate text-sm text-white sm:max-w-none sm:text-base">{site.name}</span>
+        <span className="font-display block max-w-[11rem] truncate text-sm text-white sm:max-w-none sm:overflow-visible sm:whitespace-normal sm:text-base">{site.name}</span>
         <span className="block text-xs font-bold uppercase tracking-[0.25em] text-slate-300">
           {site.serviceLabel}
         </span>

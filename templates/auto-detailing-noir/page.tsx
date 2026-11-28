@@ -214,16 +214,19 @@ export default function Home() {
       {/* Service area — panel card on black */}
       <section className="bg-black px-4 pb-20 pt-8 sm:pb-24">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-[var(--noir-panel)] lg:grid lg:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={site.media.gallery[0] ?? site.media.heroPoster}
-            alt={`${site.name} in ${site.area}`}
-            width={1600}
-            height={1067}
-            loading="lazy"
-            decoding="async"
-            className="h-64 w-full object-cover lg:h-full"
-          />
+          {/* photo fills its column; the text side sets the card height */}
+          <div className="relative h-64 lg:h-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={site.media.gallery[0] ?? site.media.heroPoster}
+              alt={`${site.name} in ${site.area}`}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
           <Reveal className="p-8 sm:p-12">
             <Pill>Convenient · local · easy to reach</Pill>
             <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-3xl">
