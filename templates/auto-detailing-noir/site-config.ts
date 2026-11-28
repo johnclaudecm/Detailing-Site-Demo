@@ -44,6 +44,14 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Owner strip ("Meet the owner") — populate fills it per lead; blank
+  // name = section hidden. photo is a PLACEHOLDER until the lead's own.
+  owner: {
+    name: 'Daniel R.',
+    role: 'Founder & lead detailer',
+    photo: '/media/auto-detailing-noir/owner.jpg',
+    quote: 'I started this studio because I was tired of shops that quote one price and charge another. Every car gets the same care I give my own — and you know the price before I pick up a polisher.',
+  },
   // Proof — DEMO ONLY. `populate` overwrites these from business.yaml
   // (blank there = section hidden), so a lead never ships fake reviews.
   reviews: [
@@ -66,7 +74,7 @@ export const site = {
   awards: [
     'Top-rated detailer in Etobicoke 2025',
     'Certified ceramic coating installer',
-    '600+ five-star Google reviews',
+    '600+ Google reviews, 4.9 average',
     'Fully insured indoor studio',
   ] as string[],
   brands: [

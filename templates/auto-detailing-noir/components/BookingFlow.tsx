@@ -43,7 +43,7 @@ type Form = {
 };
 
 const EMPTY: Form = {
-  packageId: '', sizeId: '', addons: [], date: '', time: '',
+  packageId: 'full', sizeId: '', addons: [], date: '', time: '',
   name: '', phone: '', email: '', notes: '',
 };
 
@@ -438,7 +438,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             type="button"
             onClick={() => canAdvance && setStep((s) => s + 1)}
             disabled={!canAdvance}
-            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
           </button>

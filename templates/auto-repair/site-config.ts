@@ -39,6 +39,8 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Owner strip (noir-style templates; empty = hidden).
+  owner: { name: '', role: '', photo: '', quote: '' },
   // Proof (noir-style templates show these; light templates ignore them).
   // `populate` fills them from business.yaml — empty = section hidden.
   reviews: [] as { name: string; car: string; text: string }[],

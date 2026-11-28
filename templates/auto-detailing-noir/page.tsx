@@ -33,14 +33,18 @@ const FAQ_ITEMS = [
   },
 ];
 
+const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
+
+// Section rhythm: black → panel → hex alternate so the long scroll changes
+// pace. Order: proof → services → prices → results → people → book → FAQ.
 export default function Home() {
   return (
     <main className="bg-black">
       <Hero />
       <StatsBar />
 
-      {/* Services carousel */}
-      <section className="bg-black px-4 pb-6 pt-16 sm:pt-20">
+      {/* Services carousel — black */}
+      <section className="bg-black px-4 pb-4 pt-16 sm:pt-20">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <SectionTitle
@@ -59,8 +63,8 @@ export default function Home() {
 
       <Ribbons />
 
-      {/* Why us: reviews card + story on a hex grid */}
-      <section className="hex-bg relative overflow-hidden px-4 py-20 sm:py-28">
+      {/* Why us — hex */}
+      <section className="hex-bg relative overflow-hidden px-4 py-20 sm:py-24">
         <div className="noir-glow absolute inset-0" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,420px)_1fr]">
           <Reveal>
@@ -68,7 +72,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={120}>
             <Pill>Education-first service</Pill>
-            <h2 className="font-display mt-5 text-2xl leading-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-4xl">
               <span className="text-accent-grad">Why</span> {site.name}?
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
@@ -80,7 +84,7 @@ export default function Home() {
             <h3 className="font-display mt-8 text-sm text-white sm:text-base">
               {site.area}’s ceramic & PPF destination
             </h3>
-            <ul className="mt-4 grid gap-3 text-sm text-slate-300 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-3 text-sm text-slate-200 sm:grid-cols-2">
               {[
                 'Fixed prices — approved before we start',
                 'Indoor, climate-controlled curing',
@@ -94,16 +98,17 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8">
-              <CtaButton href="#book">{site.ctaOnline}</CtaButton>
+              <CtaButton href="#packages">See our prices</CtaButton>
             </div>
           </Reveal>
         </div>
       </section>
 
+      {/* Pricing — black + glow */}
       <Pricing />
 
-      {/* Before / after */}
-      <section className="bg-black px-4 py-20 sm:py-28">
+      {/* Before / after — panel */}
+      <section className="border-y border-white/10 bg-[var(--noir-panel)] px-4 py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <SectionTitle
@@ -119,95 +124,122 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recognition */}
-      {site.awards.length > 0 && (
-        <section className="relative overflow-hidden border-y border-white/10 bg-[var(--noir-panel)] px-4 py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      {/* Meet the owner — black */}
+      {site.owner.name && (
+        <section className="bg-black px-4 py-20 sm:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,380px)_1fr] md:gap-16">
             <Reveal>
-              <Pill>Trusted by {site.area} drivers</Pill>
-              <h2 className="font-display mt-5 text-2xl leading-tight text-white sm:text-4xl">
-                Recognized across <span className="text-accent-grad">{site.city}</span>
-              </h2>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-                {site.awards.map((a) => (
-                  <li key={a} className="flex items-start gap-3 text-sm text-slate-200">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-xs font-bold text-black">✓</span>
-                    {a}
-                  </li>
-                ))}
-              </ul>
+              <div className="relative">
+                <div className="absolute -inset-3 rounded-3xl border border-[var(--accent)]/30" aria-hidden />
+                {site.owner.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={site.owner.photo}
+                    alt={`${site.owner.name}, ${site.owner.role}`}
+                    width={760}
+                    height={950}
+                    loading="lazy"
+                    decoding="async"
+                    className="relative aspect-[4/5] w-full rounded-2xl object-cover"
+                  />
+                )}
+              </div>
             </Reveal>
             <Reveal delay={120}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={site.media.gallery[5] ?? site.media.heroPoster}
-                alt={`${site.name} studio work`}
-                loading="lazy"
-                className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover"
-              />
+              <Pill>Meet the owner</Pill>
+              <blockquote className="mt-6 text-xl leading-relaxed text-white sm:text-2xl">
+                <span className="font-display mr-1 text-4xl leading-none text-[var(--accent)]" aria-hidden>“</span>
+                {site.owner.quote}
+              </blockquote>
+              <p className="font-display mt-6 text-base text-white">{site.owner.name}</p>
+              <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-slate-300">
+                {site.owner.role} · {site.name}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <CtaButton href="#book">Book with {site.owner.name.split(' ')[0]}</CtaButton>
+                <CtaButton href={tel} variant="ghost">
+                  Call {site.phone}
+                </CtaButton>
+              </div>
             </Reveal>
           </div>
         </section>
       )}
 
-      {/* Brands */}
+      {/* Recognition — hex, badge grid */}
+      {site.awards.length > 0 && (
+        <section className="hex-bg relative overflow-hidden border-y border-white/10 px-4 py-20">
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/60" />
+          <div className="relative mx-auto max-w-7xl">
+            <Reveal>
+              <SectionTitle
+                center
+                eyebrow={`Trusted by ${site.area} drivers`}
+                accentWords="Recognized"
+                title={`across ${site.city}`}
+              />
+            </Reveal>
+            <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {site.awards.map((a, i) => (
+                <li key={a}>
+                  <Reveal delay={i * 80} className="h-full">
+                    <div className="flex h-full flex-col items-center rounded-2xl border border-[var(--accent)]/30 bg-black/60 px-5 py-7 text-center backdrop-blur">
+                      <span className="relative grid h-14 w-14 place-items-center">
+                        <GemIcon className="absolute h-14 w-14 text-[var(--accent)]/20" />
+                        <GemIcon className="relative h-7 w-7 text-[var(--accent)]" />
+                      </span>
+                      <span className="font-display mt-4 text-xs leading-relaxed text-white">{a}</span>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Brands — black */}
       {site.brands.length > 0 && (
-        <section className="overflow-hidden bg-black py-14" aria-label="Brands we use">
-          <p className="font-display mb-8 text-center text-xs text-slate-400">Products we trust</p>
-          <div className="flex w-max marquee-left [--marquee-speed:30s]" aria-hidden>
+        <section className="overflow-hidden bg-black py-12" aria-label="Products we use">
+          <p className="font-display mb-7 text-center text-xs text-slate-300">Products we trust</p>
+          <div className="marquee-pausable flex w-max marquee-left [--marquee-speed:30s]" aria-hidden>
             {[...site.brands, ...site.brands, ...site.brands, ...site.brands].map((b, i) => (
-              <span key={i} className="font-display px-10 text-xl text-white/40 sm:text-2xl">{b}</span>
+              <span key={i} className="font-display px-10 text-xl text-white/50 sm:text-2xl">{b}</span>
             ))}
           </div>
           <p className="sr-only">{site.brands.join(', ')}</p>
         </section>
       )}
 
-      {/* Booking */}
-      <section className="hex-bg relative px-4 py-20 sm:py-28">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
-        <div className="relative mx-auto max-w-3xl">
-          <Reveal>
-            <SectionTitle
-              center
-              eyebrow="Book online"
-              accentWords="See your price"
-              title="& book"
-              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm, no payment today."
-            />
-          </Reveal>
-          <div className="mt-10">
-            <BookingFlow ctaLabel="Request my booking" />
-          </div>
-        </div>
-      </section>
-
-      {/* Service area */}
-      <section className="bg-black px-4 py-20 sm:py-28">
+      {/* Service area — panel card on black */}
+      <section className="bg-black px-4 pb-20 pt-8 sm:pb-24">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-[var(--noir-panel)] lg:grid lg:grid-cols-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={site.media.gallery[0] ?? site.media.heroPoster}
             alt={`${site.name} in ${site.area}`}
+            width={1600}
+            height={1067}
             loading="lazy"
+            decoding="async"
             className="h-64 w-full object-cover lg:h-full"
           />
           <Reveal className="p-8 sm:p-12">
             <Pill>Convenient · local · easy to reach</Pill>
-            <h2 className="font-display mt-5 text-2xl leading-tight text-white sm:text-3xl">
+            <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-3xl">
               Serving <span className="text-accent-grad">{site.area}</span> and nearby
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">{site.address}</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">{site.address}</p>
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {site.neighbourhoods.map((n) => (
                 <li key={n} className="flex items-center gap-2 text-sm text-slate-200">
-                  <span className="text-[var(--accent)]">⌖</span> {n}
+                  <span className="text-[var(--accent)]" aria-hidden>⌖</span> {n}
                 </li>
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <CtaButton href="#book">Get a quote</CtaButton>
-              <CtaButton href={'tel:' + site.phone.replace(/[^0-9+]/g, '')} variant="ghost">
+              <CtaButton href="#book">Book online</CtaButton>
+              <CtaButton href={tel} variant="ghost">
                 Call {site.phone}
               </CtaButton>
             </div>
@@ -215,8 +247,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-black px-4 pb-24">
+      {/* Booking — hex, last stop before the FAQ */}
+      <section className="hex-bg relative px-4 py-20 sm:py-24">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
+        <div className="relative mx-auto max-w-3xl">
+          <Reveal>
+            <SectionTitle
+              center
+              eyebrow="Book online"
+              accentWords="Lock in"
+              title="your price"
+              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm, no payment today."
+            />
+          </Reveal>
+          <div className="mt-10">
+            <BookingFlow ctaLabel="Lock in my price" />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ — black */}
+      <section className="bg-black px-4 pb-24 pt-8">
         <div className="mx-auto max-w-3xl">
           <SectionTitle center eyebrow="Good to know" accentWords="Questions," title="answered" />
           <div className="mt-10 space-y-3">
@@ -226,11 +277,11 @@ export default function Home() {
                 open={i === 0}
                 className="group rounded-xl border border-white/10 bg-[var(--noir-panel)] open:border-[var(--accent)]/50"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-white [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="text-xl text-[var(--accent)] transition group-open:rotate-45">+</span>
+                  <span className="text-xl text-[var(--accent)] transition group-open:rotate-45" aria-hidden>+</span>
                 </summary>
-                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">{f.a}</p>
+                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-300">{f.a}</p>
               </details>
             ))}
           </div>

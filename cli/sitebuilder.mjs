@@ -484,6 +484,7 @@ const POPULATE_MAP = [
   ['reviews', 'reviews', 'always'],
   ['awards', 'awards', 'always'],
   ['brands', 'brands', 'always'],
+  ['owner', 'owner', 'always'],
   ['copy.logo', 'logo', 'ifset'],
   ['copy.serviceLabel', 'serviceLabel', 'ifset'],
 ];
@@ -653,6 +654,8 @@ function cmdPopulate(argv) {
   if (!biz.license) biz.license = '';
   if (!biz.social || typeof biz.social !== 'object') biz.social = {};
   for (const k of ['reviews', 'awards', 'brands']) if (!Array.isArray(biz[k])) biz[k] = [];
+  const o = biz.owner && typeof biz.owner === 'object' ? biz.owner : {};
+  biz.owner = Object.fromEntries(['name', 'role', 'photo', 'quote'].map((k) => [k, typeof o[k] === 'string' ? o[k] : '']));
 
   // 2. Required fields — refuse to publish a half-filled lead.
   const missing = [];
