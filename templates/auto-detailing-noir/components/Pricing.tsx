@@ -3,43 +3,15 @@
 import { useState } from 'react';
 import { CtaButton, SectionTitle } from './ui';
 import { Reveal } from './Reveal';
-
-const SIZES = ['Coupe', 'Sedan / SUV', 'Truck / Van'];
-const SIZE_HINT = ['2-door cars', 'Sedans, hatchbacks, 2-row SUVs', '3-row SUVs, trucks, minivans'];
-
-const PACKAGES: { name: string; blurb: string; time: string; prices: [number, number, number]; deposit?: boolean; popular?: boolean }[] = [
-  {
-    name: 'Express Detail',
-    blurb: 'Hand wash, clay bar and sealant outside; vacuum and wipe-down inside.',
-    time: 'About 2 hours',
-    prices: [129, 159, 189],
-  },
-  {
-    name: 'Full Detail',
-    blurb: 'Deep interior shampoo and extraction, leather and trim conditioning, paint decontamination and a six-month sealant.',
-    time: '3–5 hours',
-    prices: [249, 299, 349],
-    popular: true,
-  },
-  {
-    name: 'Ceramic Coating',
-    blurb: 'Single-stage correction plus a professional ceramic coating — gloss and protection that shrugs off road salt.',
-    time: 'Drop-off, next day',
-    prices: [899, 1099, 1299],
-    deposit: true,
-  },
-  {
-    name: 'Paint Protection Film',
-    blurb: 'Self-healing film on the high-impact panels — bumper, hood, mirrors. Clear, glossy, invisible.',
-    time: 'Drop-off, next day',
-    prices: [1199, 1399, 1599],
-    deposit: true,
-  },
-];
+import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
 
 /** Fixed-price packages: one size switch → one big price per card. */
 export function Pricing() {
   const [size, setSize] = useState(1);
+  const book = (packageId: string) => {
+    window.dispatchEvent(new CustomEvent<BookDetail>(BOOK_EVENT, { detail: { packageId, sizeIdx: size } }));
+    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   return (
     <section id="packages" className="relative scroll-mt-20 overflow-hidden bg-black px-4 py-20 sm:py-24">
       <div className="noir-glow absolute inset-0 opacity-60" />
@@ -53,10 +25,11 @@ export function Pricing() {
           />
           {/* Size switch */}
           <div>
-            <div role="radiogroup" aria-label="Vehicle size" className="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1">
+            <p id="size-label" className="mb-2 text-sm font-semibold text-slate-300 lg:text-right">Your vehicle:</p>
+            <div role="radiogroup" aria-labelledby="size-label" className="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1">
               {SIZES.map((s, i) => (
                 <button
-                  key={s}
+                  key={s.id}
                   type="button"
                   role="radio"
                   aria-checked={size === i}
@@ -65,17 +38,17 @@ export function Pricing() {
                     size === i ? 'bg-[var(--accent)] text-black' : 'text-slate-200 hover:text-white'
                   }`}
                 >
-                  {s}
+                  {s.label}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-sm text-slate-300 lg:text-right">{SIZE_HINT[size]}</p>
+            <p className="mt-2 text-sm text-slate-300 lg:text-right">{SIZES[size].hint}</p>
           </div>
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {PACKAGES.map((p, n) => (
-            <Reveal key={p.name} delay={n * 90} className="h-full">
+            <Reveal key={p.id} delay={n * 90} className="h-full">
               <article
                 className={`relative flex h-full flex-col rounded-2xl border p-6 transition motion-safe:hover:-translate-y-1 ${
                   p.popular
@@ -92,13 +65,24 @@ export function Pricing() {
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">{p.blurb}</p>
                 <div className="mt-auto border-t border-white/10 pt-5">
-                  <p className="text-sm text-slate-300">{SIZES[size]}</p>
+                  <p className="text-sm text-slate-300">{SIZES[size].label}</p>
                   <p className="font-display mt-1 text-4xl text-white">
-                    ${p.prices[size].toLocaleString('en-CA')}
+                    {money(p.prices[size])}
                   </p>
                   {p.deposit && (
                     <p className="mt-2 text-sm text-slate-300">20% deposit holds your slot</p>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => book(p.id)}
+                    className={`mt-5 min-h-11 w-full rounded-full px-5 text-sm font-bold transition ${
+                      p.popular
+                        ? 'bg-[var(--accent)] text-black hover:brightness-110'
+                        : 'border border-white/20 text-white hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                    }`}
+                  >
+                    Book {p.name}
+                  </button>
                 </div>
               </article>
             </Reveal>

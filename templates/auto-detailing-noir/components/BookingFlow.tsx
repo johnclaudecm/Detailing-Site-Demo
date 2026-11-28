@@ -1,19 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
 
-const PACKAGES = [
-  { id: 'express', label: 'Express Detail', prices: [129, 159, 189], deposit: false },
-  { id: 'full', label: 'Full Detail', prices: [249, 299, 349], deposit: false },
-  { id: 'ceramic', label: 'Ceramic Coating', prices: [899, 1099, 1299], deposit: true },
-  { id: 'ppf', label: 'Paint Protection Film', prices: [1199, 1399, 1599], deposit: true },
-  { id: 'unsure', label: 'Not sure — recommend one', prices: null, deposit: false },
-];
-
-const SIZES = [
-  { id: 'coupe', label: 'Coupe' },
-  { id: 'suv', label: 'Sedan / 2-Row SUV' },
-  { id: 'large', label: '3-Row / Truck / Minivan' },
+// Shared with Pricing + the 'unsure' option that only booking offers.
+const OPTIONS: { id: string; label: string; prices: readonly number[] | null; deposit?: boolean }[] = [
+  ...PACKAGES.map((p) => ({ id: p.id, label: p.name, prices: p.prices, deposit: p.deposit })),
+  { id: 'unsure', label: 'Not sure — recommend one', prices: null },
 ];
 
 const ADDONS = [
@@ -61,6 +54,18 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
 
+  // Pricing card "Book" -> preselect package + size, jump to add-ons.
+  useEffect(() => {
+    const onBook = (e: Event) => {
+      const { packageId, sizeIdx } = (e as CustomEvent<BookDetail>).detail;
+      setForm((f) => ({ ...f, packageId, sizeId: SIZES[sizeIdx]?.id ?? '' }));
+      setSubmitted(false);
+      setStep(2);
+    };
+    window.addEventListener(BOOK_EVENT, onBook);
+    return () => window.removeEventListener(BOOK_EVENT, onBook);
+  }, []);
+
   const set = (patch: Partial<Form>) => setForm((f) => ({ ...f, ...patch }));
 
   const toggleAddon = (id: string) =>
@@ -71,7 +76,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         : [...f.addons, id],
     }));
 
-  const pkg = PACKAGES.find((p) => p.id === form.packageId);
+  const pkg = OPTIONS.find((p) => p.id === form.packageId);
   const sizeIdx = SIZES.findIndex((s) => s.id === form.sizeId);
   const basePrice = pkg?.prices && sizeIdx >= 0 ? pkg.prices[sizeIdx] : null;
   const addonList = ADDONS.filter((a) => form.addons.includes(a.id));
@@ -94,7 +99,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
     return (
       <div
         id="book"
-        className="rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent)]/[0.06] p-8 text-center"
+        className="scroll-mt-24 rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent)]/[0.06] p-8 text-center"
         role="status"
       >
         <p className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--accent)] text-2xl font-bold text-black" aria-hidden>
@@ -129,7 +134,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   return (
     <div
       id="book"
-      className="rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-5 shadow-2xl sm:p-8"
+      className="scroll-mt-24 rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-5 shadow-2xl sm:p-8"
     >
       {/* Progress */}
       <ol
@@ -173,7 +178,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             you confirm.
           </p>
           <div className="mt-4 grid gap-2.5">
-            {PACKAGES.map((p) => (
+            {OPTIONS.map((p) => (
               <label
                 key={p.id}
                 className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition ${
@@ -201,7 +206,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                   </span>
                 </span>
                 <span className="whitespace-nowrap text-sm font-bold text-slate-300">
-                  {p.prices ? `from $${p.prices[0]}` : 'Free estimate'}
+                  {p.prices ? `${money(p.prices[0])} – ${money(p.prices[2])}` : 'Free estimate'}
                 </span>
               </label>
             ))}
@@ -236,7 +241,15 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                   onChange={() => set({ sizeId: s.id })}
                   className="accent-[var(--accent)]"
                 />
-                <span className="font-semibold text-white">{s.label}</span>
+                <span>
+                  <span className="block font-semibold text-white">{s.label}</span>
+                  <span className="block text-sm text-slate-300">{s.hint}</span>
+                </span>
+                {pkg?.prices && (
+                  <span className="ml-auto whitespace-nowrap text-sm font-bold text-slate-300">
+                    {money(pkg.prices[SIZES.indexOf(s)])}
+                  </span>
+                )}
               </label>
             ))}
           </div>
