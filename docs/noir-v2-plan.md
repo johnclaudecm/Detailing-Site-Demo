@@ -16,8 +16,8 @@ brand names get copied. Decisions (John, 2026-11-28):
 ```
 ✅ S0  Freeze V1 + handoff            ████████████████ 100%
 ✅ S1  HQD recon (Chrome audit)        ████████████████ 100%   → docs/reference/hqd/SPEC.md
-⬜ S2  Scaffold v2 template            ░░░░░░░░░░░░░░░░   0%  ← NEXT
-⬜ S3  Build sections + effects        ░░░░░░░░░░░░░░░░   0%
+✅ S2  Scaffold v2 template            ████████████████ 100%
+⬜ S3  Build sections + effects        ░░░░░░░░░░░░░░░░   0%  ← NEXT: shared pieces first
 ⬜ S4  Mobile, a11y, re-score          ░░░░░░░░░░░░░░░░   0%
 ```
 

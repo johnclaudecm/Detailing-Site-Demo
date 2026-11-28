@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ██████░░░░░░░░░░   40%   ← NOW: S2 scaffold (SPEC: docs/reference/hqd/SPEC.md)
+🔄 —   Noir V2 (HQD finish)      ████████░░░░░░░░   50%   ← NOW: S3 build (SPEC: docs/reference/hqd/SPEC.md)
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

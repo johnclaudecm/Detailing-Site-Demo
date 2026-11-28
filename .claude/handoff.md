@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S1 HQD recon done → S2 scaffold next)
+**Updated:** 2026-11-28 (S2 scaffold done → S3 build next)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -19,9 +19,13 @@ exactly, with OUR words, photos, logo and brand names (HQD is a real business; n
   `templates/README.md` rows (V1 frozen, V2 planned), `docs/noir-v2-plan.md`.
 
 ## The exact next action
-S1 recon is DONE: `docs/reference/hqd/SPEC.md` (17 effects with measured values) + screenshots.
-**Next: S2 scaffold** `templates/auto-detailing-noir-v2/` as a copy of V1 (see `docs/noir-v2-plan.md`),
-then S3 build section by section from SPEC.md. Gallery = 4 s (John chose, over HQD's 3 s).
+S1 recon DONE (`docs/reference/hqd/SPEC.md`). S2 scaffold DONE (dee3436): `templates/auto-detailing-noir-v2/`
+is a straight copy of V1 with its own config + `public/media/auto-detailing-noir-v2/`; webpack build green.
+**Next: S3** — build from SPEC.md, shared pieces first: eyebrow pill (#1), buttons + hex chip (#2-4),
+slanted panel/clip-paths (#11), hex art, shield logo (#14). Then header → hero → … per `docs/noir-v2-plan.md`.
+To preview V2 you must run `sitebuilder demo auto-detailing-noir-v2`, which flips src/ — check first that no
+other session's dev server on :3000 needs V1. Verify builds in a throwaway worktree
+(junction node_modules → use `npx next build --webpack`; Turbopack refuses the junction).
 
 ## Pending decisions (owner must answer)
 - none for S1. Ask John before adding any npm dependency during S3.
