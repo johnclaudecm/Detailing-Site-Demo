@@ -28,9 +28,11 @@
 /* Hex grid background (SVG tile, accent-tinted strokes) */
 .hex-bg {
   background-color: var(--noir-bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64l28 16v17M28 64 0 80v17' fill='none' stroke='%232dd4bf' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='0' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='64' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.17v32.33L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%232dd4bf' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='0' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='97' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='64.67' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3C/svg%3E");
   background-size: 56px 97px;
 }
+/* Tile = one pointy-top hex (side 32.33, so 3 sides = 97 tall) + the vertical
+   edge below it; neighbouring tiles complete the offset row. */
 
 /* ---- Crossed ribbons: each track holds the item list twice and slides
    exactly one copy (-50%), so the loop is seamless. ---- */
