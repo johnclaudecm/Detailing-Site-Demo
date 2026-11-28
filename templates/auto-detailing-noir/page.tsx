@@ -2,6 +2,7 @@ import { site } from '@/site-config';
 import { Hero } from './components/Hero';
 import { ServiceCarousel } from './components/ServiceCarousel';
 import { Ribbons } from './components/Ribbons';
+import { StatsBar } from './components/StatsBar';
 import { ReviewsCard } from './components/ReviewsCard';
 import { Pricing } from './components/Pricing';
 import { BeforeAfter } from './components/BeforeAfter';
@@ -36,9 +37,10 @@ export default function Home() {
   return (
     <main className="bg-black">
       <Hero />
+      <StatsBar />
 
       {/* Services carousel */}
-      <section className="bg-black px-4 pb-6 pt-20 sm:pt-28">
+      <section className="bg-black px-4 pb-6 pt-16 sm:pt-20">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <SectionTitle
