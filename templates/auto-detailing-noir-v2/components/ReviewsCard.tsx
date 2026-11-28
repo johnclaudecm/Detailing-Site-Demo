@@ -23,7 +23,7 @@ export function ReviewsCard() {
   const r = reviews[i];
   return (
     <div
-      className="rounded-2xl border border-white/10 bg-[var(--noir-panel)] p-5 shadow-2xl"
+      className="rounded-2xl border border-white/10 bg-[var(--noir-card)] p-5 shadow-2xl"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

@@ -16,10 +16,12 @@ const CARDS = [
   { label: 'Paint correction', slot: 5 },
 ];
 
-/** Photo service cards on a CSS scroll-snap track with arrow buttons. */
+/** SPEC #8: tall photo cards, caption bottom-left, teal round arrow; side arrows + dots. */
 export function ServiceCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [active, setActive] = useState(0);
+  const cardW = () => (track.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1;
   const scroll = (dir: number) =>
     track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' });
 
@@ -27,8 +29,10 @@ export function ServiceCarousel() {
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const update = () =>
+    const update = () => {
       setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+      setActive(Math.round(el.scrollLeft / (cardW() + 16)));
+    };
     update();
     el.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -51,7 +55,7 @@ export function ServiceCarousel() {
           <Link
             key={c.label}
             href="/services"
-            className="group relative aspect-[3/4] w-[72%] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 sm:w-[44%] lg:w-[calc(25%-12px)]"
+            className="group relative aspect-[3/4] w-[72%] shrink-0 snap-start overflow-hidden rounded-md border border-white/15 transition-colors duration-200 hover:border-[var(--accent)] sm:w-[44%] lg:w-[calc(25%-12px)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -65,25 +69,37 @@ export function ServiceCarousel() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
-              <span className="font-display text-xs text-white sm:text-sm">{c.label}</span>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-black transition group-hover:rotate-45">
+              <span className="font-display text-[11px] text-white sm:text-xs">{c.label}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-black transition-transform duration-200 group-hover:rotate-45">
                 <ArrowIcon />
               </span>
             </div>
           </Link>
         ))}
       </div>
-      <div className="mt-5 flex justify-center gap-3">
-        {[-1, 1].map((d) => (
+      {[-1, 1].map((d) => (
+        <button
+          key={d}
+          type="button"
+          onClick={() => scroll(d)}
+          disabled={d < 0 ? edge.start : edge.end}
+          aria-label={d < 0 ? 'Previous services' : 'Next services'}
+          className={`absolute top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-0 sm:grid ${d < 0 ? 'left-2' : 'right-2'}`}
+        >
+          <ArrowIcon className={`h-4 w-4 ${d < 0 ? '-rotate-[135deg]' : 'rotate-45'}`} />
+        </button>
+      ))}
+      <div className="mt-4 flex justify-center">
+        {CARDS.map((c, n) => (
           <button
-            key={d}
+            key={c.label}
             type="button"
-            onClick={() => scroll(d)}
-            disabled={d < 0 ? edge.start : edge.end}
-            aria-label={d < 0 ? 'Previous services' : 'Next services'}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-white"
+            onClick={() => track.current?.scrollTo({ left: n * (cardW() + 16), behavior: 'smooth' })}
+            aria-label={`Show ${c.label}`}
+            aria-current={n === active ? 'true' : undefined}
+            className="grid h-11 w-7 place-items-center"
           >
-            <ArrowIcon className={`h-4 w-4 ${d < 0 ? '-rotate-[135deg]' : 'rotate-45'}`} />
+            <span className={`block h-1.5 rounded-full transition-all ${n === active ? 'w-5 bg-[var(--accent)]' : 'w-1.5 bg-white/30'}`} />
           </button>
         ))}
       </div>

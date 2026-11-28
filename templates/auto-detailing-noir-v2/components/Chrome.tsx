@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/site-config';
-import { CtaButton, ShieldLogo } from './ui';
+import { CtaButton, ShieldLogo, SocialHexRow } from './ui';
 import { MobileMenu } from './MobileMenu';
 import { MotionToggle } from './motion';
 
@@ -75,52 +75,71 @@ export function Header() {
   );
 }
 
+/** SPEC #17: hex art; logo, blurb + map left; glass card with links, social, areas, contact, CTA right. */
 export function Footer() {
+  const h = 'font-display text-[11px] text-[var(--accent)]';
   return (
-    <footer className="hex-bg border-t border-white/10">
-      <div className="bg-gradient-to-b from-black/90 to-black/70">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative overflow-hidden bg-black">
+      <div className="hex-bg hex-art absolute inset-y-0 left-0 w-1/2 opacity-50 [mask-image:linear-gradient(90deg,#000_30%,transparent)]" aria-hidden />
+      <div className="absolute inset-0 bg-[linear-gradient(120deg,transparent_45%,rgba(29,204,187,.25))]" aria-hidden />
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-[1fr_1.25fr] lg:py-20">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-slate-300">{site.description}</p>
+          <iframe
+            title={`Map to ${site.name}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=14&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-6 h-44 w-full max-w-lg rounded-lg border border-white/10 grayscale-[.3]"
+          />
+        </div>
+        <div className="glass-panel grid gap-8 rounded-2xl border border-white/10 p-6 sm:grid-cols-[1fr_1fr_1.5fr] sm:p-8">
           <div>
-            <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">{site.tagline}</p>
-          </div>
-          <div>
-            <h3 className="font-display text-xs text-[var(--accent)]">Explore</h3>
-            <ul className="mt-3 text-sm text-slate-300">
+            <h3 className={h}>Quick links</h3>
+            <ul className="mt-3 text-sm text-slate-200">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="inline-block py-2.5 hover:text-white">{n.label}</Link>
+                  <Link href={n.href} className="inline-block py-2 font-semibold uppercase tracking-wide hover:text-[var(--accent)]">{n.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="font-display text-xs text-[var(--accent)]">Hours</h3>
-            <dl className="mt-4 space-y-2 text-sm">
-              {site.hours.map((h) => (
-                <div key={h.days} className="flex justify-between gap-4">
-                  <dt className="text-slate-300">{h.days}</dt>
-                  <dd className="font-semibold text-white">{h.time}</dd>
+            <h3 className={h}>Social media</h3>
+            <SocialHexRow className="mt-4" />
+            <h3 className={`${h} mt-7`}>Service areas</h3>
+            <ul className="mt-3 space-y-2 text-xs font-semibold uppercase tracking-wide text-slate-200">
+              {site.neighbourhoods.slice(0, 5).map((n) => <li key={n}>{n}</li>)}
+            </ul>
+          </div>
+          <div className="text-sm text-slate-200">
+            <h3 className={h}>Our location</h3>
+            <p className="mt-3">{site.address}</p>
+            <h3 className={`${h} mt-6`}>Contact us</h3>
+            <p className="mt-3"><a href={tel()} className="font-bold text-white hover:text-[var(--accent)]">{site.phone}</a></p>
+            <p className="mt-1 break-all"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>
+            <h3 className={`${h} mt-6`}>Business hours</h3>
+            <dl className="mt-3 space-y-1">
+              {site.hours.map((x) => (
+                <div key={x.days} className="flex justify-between gap-3">
+                  <dt>{x.days}</dt>
+                  <dd className="font-semibold text-white">{x.time}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div>
-            <h3 className="font-display text-xs text-[var(--accent)]">Contact</h3>
-            <ul className="mt-4 space-y-2 text-sm text-slate-300">
-              <li><a href={tel()} className="font-bold text-white">{site.phone}</a></li>
-              <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
-              <li>{site.address}</li>
-            </ul>
+          <div className="sm:col-span-3 [&>a]:flex [&>a]:w-full">
+            <CtaButton href="/#book">{site.headerCta}</CtaButton>
           </div>
         </div>
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3">
-            <p className="py-2 text-xs text-slate-300">
-              © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
-            </p>
-            <MotionToggle />
-          </div>
+      </div>
+      <div className="relative border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3">
+          <p className="py-2 text-xs text-slate-300">
+            © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
+          </p>
+          <MotionToggle />
         </div>
       </div>
     </footer>

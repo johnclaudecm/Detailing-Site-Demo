@@ -8,7 +8,8 @@ import { Pricing } from './components/Pricing';
 import { BeforeAfter } from './components/BeforeAfter';
 import { BookingFlow } from './components/BookingFlow';
 import { Reveal } from './components/Reveal';
-import { CtaButton, GemIcon, Pill, SectionTitle } from './components/ui';
+import { RotatingGallery } from './components/RotatingGallery';
+import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo, SocialHexRow } from './components/ui';
 
 const FAQ_ITEMS = [
   {
@@ -64,8 +65,10 @@ export default function Home() {
       <Ribbons />
 
       {/* Why us — hex */}
-      <section className="hex-bg relative overflow-hidden px-4 py-20 sm:py-24">
-        <div className="noir-glow absolute inset-0" />
+      <section className="relative overflow-hidden bg-black px-4 py-20 sm:py-24">
+        {/* SPEC #10: hex line art left, teal diagonal glow right */}
+        <div className="hex-bg hex-art absolute inset-y-0 left-0 w-1/2 opacity-60 [mask-image:linear-gradient(90deg,#000_20%,transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,transparent_55%,rgba(29,204,187,.22)_85%,rgba(29,204,187,.05))]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,420px)_1fr]">
           <Reveal>
             <ReviewsCard />
@@ -73,7 +76,7 @@ export default function Home() {
           <Reveal delay={120}>
             <Pill>Education-first service</Pill>
             <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-4xl">
-              <span className="text-accent-grad">Why</span> {site.name}?
+              <span className="text-[var(--accent)]">Why</span> {site.name}?
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200">
               We walk you through every step before we start — what your paint
@@ -92,7 +95,7 @@ export default function Home() {
                 `Serving ${site.area} since ${site.established}`,
               ].map((t) => (
                 <li key={t} className="flex items-center gap-3">
-                  <GemIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <CheckIcon className="h-5 w-5 shrink-0 text-[var(--accent)]" />
                   {t}
                 </li>
               ))}
@@ -188,37 +191,48 @@ export default function Home() {
         </section>
       )}
 
-      {/* Recognition — hex, badge grid */}
+      {/* Recognition — SPEC #11 "window": fixed photo, slanted glass panel + photo card */}
       {site.awards.length > 0 && (
-        <section className="hex-bg relative overflow-hidden border-y border-white/10 px-4 py-20">
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/60" />
-          <div className="relative mx-auto max-w-7xl">
-            <Reveal>
-              <SectionTitle
-                center
-                eyebrow={`Trusted by ${site.area} drivers`}
-                accentWords="Recognized"
-                title={`across ${site.city}`}
-              />
+        <section
+          className="window-bg clip-window px-4 py-24 sm:py-32"
+          style={{ backgroundImage: `url(${site.media.gallery[5] ?? site.media.heroPoster})` }}
+        >
+          <div className="relative mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[1.45fr_1fr]">
+            <Reveal className="glass-panel clip-panel px-6 py-14 sm:px-12 sm:py-16">
+              <Pill>A record you can check</Pill>
+              <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
+                {site.name} is <span className="text-[var(--accent)]">recognized across</span> {site.city}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                Since {site.established} we have set the standard for detailing and protection in {site.area}:
+                certified installers, an insured indoor studio and fixed prices agreed before we start.
+              </p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {site.awards.map((a) => (
+                  <li key={a} className="flex items-start gap-2.5 text-sm text-slate-100">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                    {a.split(' — ')[0]}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+                <CtaButton href="#book">{site.ctaOnline}</CtaButton>
+                <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
+              </div>
             </Reveal>
-            <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {site.awards.map((a, i) => (
-                <li key={a}>
-                  <Reveal delay={i * 80} className="h-full">
-                    <div className="flex h-full flex-col items-center rounded-2xl border border-[var(--accent)]/30 bg-black/60 px-5 py-7 text-center backdrop-blur">
-                      <span className="relative grid h-14 w-14 place-items-center">
-                        <GemIcon className="absolute h-14 w-14 text-[var(--accent)]/20" />
-                        <GemIcon className="relative h-7 w-7 text-[var(--accent)]" />
-                      </span>
-                      <span className="font-display mt-4 text-xs leading-relaxed text-white">{a.split(' — ')[0]}</span>
-                      {a.includes(' — ') && (
-                        <span className="mt-2 text-sm text-slate-300">{a.split(' — ')[1]}</span>
-                      )}
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+            <Reveal delay={120} className="relative hidden lg:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={site.media.gallery[0]}
+                alt={`Finished work at ${site.name}`}
+                width={600}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="clip-card aspect-[3/4] w-full object-cover"
+              />
+              <HexCluster className="absolute -left-12 top-1/2 -translate-y-1/2" />
+            </Reveal>
           </div>
         </section>
       )}
@@ -231,7 +245,7 @@ export default function Home() {
             {[...site.brands, ...site.brands, ...site.brands, ...site.brands].map((b, i) => (
               <span key={i} className="flex items-center">
                 <span className="font-display px-8 text-xl tracking-wider text-white/70 sm:px-10 sm:text-2xl">{b}</span>
-                <GemIcon className="h-4 w-4 text-[var(--accent)]/60" />
+                <ShieldLogo className="h-5 w-4 text-[var(--accent)]/60" />
               </span>
             ))}
           </div>
@@ -239,40 +253,43 @@ export default function Home() {
         </section>
       )}
 
-      {/* Service area — panel card on black */}
-      <section className="bg-black px-4 pb-20 pt-8 sm:pb-24">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-[var(--noir-panel)] lg:grid lg:grid-cols-2">
-          {/* photo fills its column; the text side sets the card height */}
-          <div className="relative h-64 lg:h-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.media.gallery[0] ?? site.media.heroPoster}
-              alt={`${site.name} in ${site.area}`}
-              width={1600}
-              height={1067}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+      {/* Service area — SPEC #13/#14: fixed photo row, rotating gallery card, glass panel, bouncing shield */}
+      <section
+        className="window-bg clip-window px-4 py-24 sm:py-32"
+        style={{ backgroundImage: `url(${site.media.heroPoster})` }}
+      >
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[1fr_1.6fr]">
+          <RotatingGallery
+            photos={site.media.gallery.slice(1, 4)}
+            alt={`Recent work at ${site.name}`}
+            className="clip-card hidden aspect-[3/4] lg:block"
+          />
+          <div className="relative">
+            <Reveal className="glass-panel clip-card px-6 py-14 sm:px-12 sm:py-16">
+              <Pill>Convenient · local · easy to reach</Pill>
+              <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
+                Serving <span className="text-[var(--accent)]">{site.area}</span> and nearby
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                Our studio is at {site.address}. Open {site.hoursShort}. Drivers come to us from across the area, including:
+              </p>
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {site.neighbourhoods.map((n) => (
+                  <li key={n} className="flex items-center gap-2 text-sm text-slate-100">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[var(--accent)]" fill="currentColor" aria-hidden>
+                      <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                    </svg>
+                    {n}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+                <CtaButton href="#book">Book online</CtaButton>
+                <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
+              </div>
+            </Reveal>
+            <ShieldLogo className="bounce-loop pointer-events-none absolute -bottom-16 -right-6 hidden h-48 w-36 text-[var(--accent)] drop-shadow-[0_20px_30px_rgba(0,0,0,.6)] lg:block xl:-right-16 xl:h-60 xl:w-44" />
           </div>
-          <Reveal className="p-8 sm:p-12">
-            <Pill>Convenient · local · easy to reach</Pill>
-            <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
-              Serving <span className="text-accent-grad">{site.area}</span> and nearby
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-200">{site.address}</p>
-            <p className="mt-1 text-sm font-semibold text-white">Open {site.hoursShort}</p>
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {site.neighbourhoods.map((n) => (
-                <li key={n} className="flex items-center gap-2 text-sm text-slate-200">
-                  <span className="text-[var(--accent)]" aria-hidden>⌖</span> {n}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <CtaButton href="#book">Book online</CtaButton>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -298,6 +315,33 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* Social — SPEC #16: title, hex icons, photo tiles; ribbons cross below */}
+      <section className="bg-black px-4 pb-10 pt-8">
+        <div className="mx-auto max-w-7xl text-center">
+          <Pill>Follow along</Pill>
+          <h2 className="font-display mx-auto mt-5 max-w-3xl text-balance text-2xl leading-tight text-white sm:text-3xl">
+            Follow <span className="text-[var(--accent)]">{site.name}</span> on social media
+          </h2>
+          <SocialHexRow className="mt-6 justify-center" />
+          <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 lg:overflow-visible">
+            {site.media.gallery.slice(2, 6).map((src) => (
+              <li key={src} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt=""
+                  width={600}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full rounded-md border border-[var(--accent)]/40 object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Ribbons />
     </main>
   );
 }

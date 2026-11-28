@@ -1,4 +1,4 @@
-import { GemIcon } from './ui';
+import { ShieldLogo } from './ui';
 
 const TOP = ['Ceramic coating', 'Paint correction', 'Premium detailing', 'Paint protection film', 'Interior restoration'];
 const BOTTOM = ['Salt & winter care', 'Headlight restoration', 'Matte PPF', 'Engine bay detail', 'Wheel & caliper coating'];
@@ -13,9 +13,9 @@ function Track({ items, dir, tone }: { items: string[]; dir: 'left' | 'right'; t
       aria-hidden
     >
       {loop.map((t, i) => (
-        <span key={i} className="flex items-center gap-6 px-6 py-3 sm:gap-8 sm:px-8 sm:py-4">
-          <span className="font-display whitespace-nowrap text-lg sm:text-3xl">{t}</span>
-          <GemIcon className={`h-6 w-6 sm:h-8 sm:w-8 ${tone === 'accent' ? 'text-black/70' : 'text-[var(--accent)]'}`} />
+        <span key={i} className="flex h-14 items-center gap-6 px-5 sm:h-[92px] sm:gap-8 sm:px-7">
+          <span className="font-display whitespace-nowrap text-base sm:text-2xl">{t}</span>
+          <ShieldLogo className={`h-6 w-5 sm:h-9 sm:w-7 ${tone === 'accent' ? 'text-black/75' : 'text-[var(--accent)]'}`} />
         </span>
       ))}
     </div>
@@ -23,18 +23,19 @@ function Track({ items, dir, tone }: { items: string[]; dir: 'left' | 'right'; t
 }
 
 /**
- * Two crossed ribbons: accent strip tilts up and scrolls LEFT, light strip
- * crosses it and scrolls RIGHT. Pure CSS (theme.css), static when the user
- * prefers reduced motion.
+ * SPEC #9: two 92px tapes in a -3deg wrapper, teal (on top) scrolls left,
+ * white scrolls right, 28 s per loop. Pure CSS; static under reduced motion.
  */
 export function Ribbons() {
   return (
-    <section className="relative h-40 overflow-hidden bg-black sm:h-64">
-      <div className="absolute left-[-10%] top-[20%] w-[120%] -rotate-[5deg] bg-[var(--accent)] text-black shadow-[0_10px_40px_rgba(45,212,191,0.25)]">
-        <Track items={TOP} dir="left" tone="accent" />
-      </div>
-      <div className="absolute left-[-10%] top-[55%] w-[120%] -rotate-[2deg] bg-white text-black shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
-        <Track items={BOTTOM} dir="right" tone="light" />
+    <section className="relative h-44 overflow-hidden bg-black sm:h-72">
+      <div className="absolute inset-x-[-10%] top-1/2 -translate-y-1/2 -rotate-3 [--marquee-speed:28s]">
+        <div className="relative z-[2] bg-[var(--accent)] text-black">
+          <Track items={TOP} dir="left" tone="accent" />
+        </div>
+        <div className="relative z-[1] -mt-2 rotate-[2.5deg] bg-white text-black sm:-mt-3">
+          <Track items={BOTTOM} dir="right" tone="light" />
+        </div>
       </div>
       <span className="sr-only">
         Services: {[...TOP, ...BOTTOM].join(', ')}

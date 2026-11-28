@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      █████████░░░░░░░   55%   ← NOW: S3 build — services carousel next
+🔄 —   Noir V2 (HQD finish)      ████████████░░░░   75%   ← NOW: S3 extras restyle, then S4
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

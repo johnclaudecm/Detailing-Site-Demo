@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S3 part 1 done: shared pieces + header + hero)
+**Updated:** 2026-11-28 (S3 part 2 done: every SPEC section built)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -25,9 +25,14 @@ S3 part 1 DONE: shared pieces in V2 (`theme.css` bottom block: eyebrow-pill coni
 chip (tel: → phone icon), `ShieldLogo`, `PhoneIcon`). Header = shield logo + float-in + sm CtaButton. Hero = SPEC #5
 (slant bottom, teal wash, slanted video, vertical rating pill, hex scroll btn → `#services`). V2 accent = `#1dccbb`.
 Build green; checked 1440 + 375 (no overflow) in a throwaway worktree.
-**Next: S3 part 2** — services carousel (#8) → ribbons 28 s/-3deg with shield separator (#9) → why-us (#10) →
-window/awards (#11, use the ready CSS classes) → brands 30 s (#12) → service area gallery 4 s + bouncing ShieldLogo (#13-14)
-→ social hex icons (#15-16) → restyled extras → footer (#17).
+S3 part 2 DONE: services carousel (side arrows + dots), ribbons (28 s, -3deg, shield separators), why-us (hex art +
+teal diagonal), awards → "window" (fixed photo, glass panel, photo card, HexCluster), brands (shield separators),
+service area (window row, `RotatingGallery` 4 s crossfade, bouncing ShieldLogo), social section (`SocialHexRow` from
+`site.social`, 4 tiles) + 2nd ribbons, footer (map embed + glass card). Page order: hero, stats, services, ribbons,
+why-us, pricing, booking, before/after, owner, awards window, brands, service area, FAQ, social, ribbons, footer.
+**Next: S3 part 3** — restyle the extras to the V2 look (Pricing, BookingFlow, BeforeAfter, owner, StatsBar, FAQ:
+use `--noir-card`, clip-hex chips, teal-only accents, drop `text-accent-grad`/`GemIcon`), then the 4 stock pages
+(`pages/*.tsx`, `PageHeader`). Then S4 (375px per section, reduced motion, focus, all-template builds, re-score).
 To preview: build in a throwaway worktree (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,
 `npx next build --webpack`), serve `out/` with `python -m http.server 3101 -d out` (4173 is taken; `next start` fails on
 output: export). Hidden Browser pane can't show :hover — check hover rules via JS.
