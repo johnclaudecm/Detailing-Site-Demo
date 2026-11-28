@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: all 11 critique r1 fixes applied, incl. #7/#8)
+**Updated:** 2026-11-28 (Noir V2: r1 all fixed; r2 scored 7.6 / 7.8)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -22,10 +22,11 @@ critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
   ("Book your price"), 3 static reviews, 44px targets, black social icons.
 
 ## The exact next action
-Re-run the 2 Sonnet critics (tell John first: 2 agents, Sonnet) on fresh screenshots to see if sales
-clears V1's 8.7. #7/#8 landed: Pricing sits right after the services carousel; carousel cards show
-"From $X" / "$X add-on" (from `packages.ts`, which now also owns `ADDONS`) and jump to `#packages`;
-social photo tiles dropped; Book+Call pair only on hero + service area; 2nd Ribbons `decorative`.
+Round 2 scored (fresh critics, 22 new shots): **sales 7.6, design 7.8**, lower than r1 (8.4 / 8.4).
+No r1 fix was undone; the critics were fresh and stricter, so treat it as a new baseline.
+Merged, verified list (12 items, mostly quick): `docs/noir-v2-critique-r2.md`. Ask John which to do.
+Items marked ⚑ (drop "Follow along"/brands; stop the spinning pill ring + bouncing shield) clash
+with his earlier choices, so they're his call.
 
 ## How to preview (works)
 Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
@@ -37,7 +38,7 @@ junction FIRST, then `git worktree remove --force`. For critic screenshots injec
 Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
 
 ## Pending decisions (owner must answer)
-- Re-score now (2 Sonnet agents)?
+- Which r2 fixes to do (docs/noir-v2-critique-r2.md)? The ⚑ items need his yes.
 - Ask John before adding any npm dependency.
 
 ## Decisions already made (John, 2026-11-28)
