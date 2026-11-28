@@ -17,6 +17,12 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Already on screen at mount (above the fold): show now, no fade-in flash.
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.style.transition = 'none';
+      el.classList.add('is-visible');
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -24,7 +30,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

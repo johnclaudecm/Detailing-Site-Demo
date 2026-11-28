@@ -72,7 +72,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={120}>
             <Pill>Education-first service</Pill>
-            <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-4xl">
               <span className="text-accent-grad">Why</span> {site.name}?
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
@@ -146,7 +146,7 @@ export default function Home() {
       {/* Meet the owner — black */}
       {site.owner.name && (
         <section className="bg-black px-4 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,380px)_1fr] md:gap-16">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,440px)_1fr] md:gap-14">
             <Reveal>
               <div className="relative">
                 <div className="absolute -inset-3 rounded-3xl border border-[var(--accent)]/30" aria-hidden />
@@ -166,8 +166,8 @@ export default function Home() {
             </Reveal>
             <Reveal delay={120}>
               <Pill>Meet the owner</Pill>
-              <blockquote className="mt-6 text-xl leading-relaxed text-white sm:text-2xl">
-                <span className="font-display mr-1 text-4xl leading-none text-[var(--accent)]" aria-hidden>“</span>
+              <span className="font-display mt-6 block h-10 text-7xl leading-none text-[var(--accent)]" aria-hidden>“</span>
+              <blockquote className="text-xl leading-relaxed text-white sm:text-2xl">
                 {site.owner.quote}
               </blockquote>
               <p className="font-display mt-6 text-base text-white">{site.owner.name}</p>
@@ -207,7 +207,10 @@ export default function Home() {
                         <GemIcon className="absolute h-14 w-14 text-[var(--accent)]/20" />
                         <GemIcon className="relative h-7 w-7 text-[var(--accent)]" />
                       </span>
-                      <span className="font-display mt-4 text-xs leading-relaxed text-white">{a}</span>
+                      <span className="font-display mt-4 text-xs leading-relaxed text-white">{a.split(' — ')[0]}</span>
+                      {a.includes(' — ') && (
+                        <span className="mt-2 text-sm text-slate-300">{a.split(' — ')[1]}</span>
+                      )}
                     </div>
                   </Reveal>
                 </li>
@@ -248,7 +251,7 @@ export default function Home() {
           </div>
           <Reveal className="p-8 sm:p-12">
             <Pill>Convenient · local · easy to reach</Pill>
-            <h2 className="font-display mt-5 break-words text-2xl leading-tight text-white sm:text-3xl">
+            <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
               Serving <span className="text-accent-grad">{site.area}</span> and nearby
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">{site.address}</p>

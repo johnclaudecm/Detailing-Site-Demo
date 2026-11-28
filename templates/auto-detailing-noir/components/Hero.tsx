@@ -30,7 +30,7 @@ export function Hero() {
       <div className="mx-auto flex min-h-[66svh] max-w-7xl items-center px-4 py-14 lg:min-h-[68vh]">
         <div className="max-w-xl">
           <Pill>{site.eyebrow}</Pill>
-          <h1 className="font-display mt-6 break-words text-[1.7rem] leading-[1.15] text-white sm:text-5xl">
+          <h1 className="font-display mt-6 break-words text-balance text-[1.7rem] leading-[1.15] text-white sm:text-5xl">
             <span className="text-accent-grad">{lead}</span> {rest}
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -52,15 +52,13 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Floating vertical rating badge (desktop) */}
+      {/* Floating rating chip (desktop) */}
       {site.reviewCount > 0 && (
-        <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-full border border-[var(--accent)]/50 bg-black/70 px-3 py-6 backdrop-blur lg:flex">
+        <div className="absolute right-6 top-8 hidden items-center gap-3 rounded-full border border-[var(--accent)]/50 bg-black/70 px-5 py-2.5 backdrop-blur lg:flex">
           <span className="text-base text-amber-400" aria-hidden>★</span>
-          <span className="font-display text-sm text-white [writing-mode:vertical-rl]">
-            {site.rating.toFixed(1)} Google
-          </span>
-          <span className="h-8 w-px bg-[var(--accent)]/50" />
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-200 [writing-mode:vertical-rl]">
+          <span className="font-display text-sm text-white">{site.rating.toFixed(1)} Google</span>
+          <span className="h-4 w-px bg-[var(--accent)]/50" aria-hidden />
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-200">
             {site.reviewCount.toLocaleString('en-CA')} reviews
           </span>
         </div>

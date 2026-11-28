@@ -72,10 +72,10 @@ export const site = {
     },
   ] as { name: string; car: string; text: string }[],
   awards: [
-    'Top-rated detailer in Etobicoke 2025',
-    'Certified ceramic coating installer',
-    '600+ Google reviews, 4.9 average',
-    'Fully insured indoor studio',
+    'Top-rated detailer in Etobicoke — Google reviews 2025',
+    'Certified ceramic coating installer — Gtechniq 2024',
+    '600+ reviews, 4.9 average — Google 2025',
+    'Fully insured indoor studio — since 2015',
   ] as string[],
   brands: [
     'Gtechniq',

@@ -12,7 +12,7 @@ export function BeforeAfter() {
   if (!site.media.compareBefore || !site.media.compareAfter) return null;
 
   return (
-    <div className="relative aspect-[4/3] select-none overflow-hidden rounded-2xl border border-white/10">
+    <div className="relative aspect-[4/3] select-none lg:aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={site.media.compareBefore}

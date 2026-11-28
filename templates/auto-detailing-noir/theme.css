@@ -72,8 +72,14 @@
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Brand marquee pauses under the pointer */
-.marquee-pausable:hover { animation-play-state: paused; }
+/* Marquees pause under the pointer / keyboard focus, and everywhere once
+   the hero pause button is pressed (HeroVideo.tsx → html.motion-paused). */
+.marquee-pausable:hover,
+.marquee-pausable:focus-within,
+section:hover > div > .marquee-left,
+section:hover > div > .marquee-right,
+.motion-paused .marquee-left,
+.motion-paused .marquee-right { animation-play-state: paused; }
 
 /* Keyboard focus: visible teal ring on black and on teal */
 .noir a:focus-visible,
