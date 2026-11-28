@@ -1,25 +1,24 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (Noir V2: r3 quick fixes applied)
+**Updated:** 2026-11-28 ~19:00 (Noir V2: r3 quick fixes applied; session closed)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
 ## Where we are
-`templates/auto-detailing-noir-v2` (HQD-finish rebuild of the dark template) is fully built, restyled,
-accessibility-checked and scored once: **sales 8.4 (V1 8.7), design 8.4 (V1 8.3)**. 9 of the 11
-critique fixes are applied, then #7/#8 too — all 11 done. Next: re-score.
+`templates/auto-detailing-noir-v2` is fully built and through 3 critique rounds. Latest scores
+(r3): **sales 7.8, design 7.9** (V1 sales 8.7). r3's 7 quick fixes are applied but not yet re-scored.
+Scores dropped r1→r2 (8.4/8.4 → 7.6/7.8) because fresh, stricter critics. Since r2 the critic brief
+has been kept identical, so r2→r3 compare fairly.
 
-## What just happened (this session)
-- S3 part 3 (c1037a2): pricing, booking, before/after, owner, stats, FAQ + 4 stock pages → V2 look
-  (flat `--noir-card` cards, clip-hex chips, teal only). `CtaButton` takes `onClick` (renders `<button>`).
-  `text-accent-grad`, `GemIcon`, old teal `#2dd4bf` deleted.
-- S4 (7f1f069): focus rings never clipped (hex clip on inner spans; `.focus-inset` on carousel cards);
-  reduced motion also stops scroll-behavior, JS smooth scroll, hover zoom/lift. All 4 templates tsc +
-  build green.
-- Critique round 1 → `docs/noir-v2-critique-r1.md` (11 items, verified against code).
-- John picked "all the quick ones": #1–6, #9–11 applied (983c21f a11y, 460dab3 copy + reviews).
-  One deposit story ("nothing paid online; coating/PPF 20% deposit by phone"), one CTA verb
-  ("Book your price"), 3 static reviews, 44px targets, black social icons.
+## What just happened (this session, 2026-11-28)
+- r1 #7/#8 (0667e98): Pricing right after the services carousel; carousel cards show "From $X" /
+  "$X add-on" from `packages.ts` (now also owns `ADDONS`) → `#packages`; social photo tiles dropped;
+  Book+Call pair only on hero + service area; 2nd `<Ribbons decorative/>` aria-hidden.
+- Round 2 scored 7.6 / 7.8 → `docs/noir-v2-critique-r2.md`. Applied all but ⚑: d869f53 (sales:
+  "I'm flexible" booking time, hero "See prices", one "Book your price" label, deposit copy trimmed,
+  Express card, warranty FAQ), 98891e1 (design: glass .78, size switch aria-pressed, 12px floor,
+  ribbons h-32 on phones). r2 #12 (bigger hero H1) undone: it ran into the slanted video at 1440px.
+- Round 3 scored 7.8 / 7.9 → `docs/noir-v2-critique-r3.md`. Applied the 7 quick ones: 8c23194, 5bc3014.
 
 ## The exact next action
 Round 3 scored sales 7.8 / design 7.9 (V1 sales 8.7). John picked "the 7 quick ones", all applied:
@@ -51,14 +50,14 @@ Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real T
 - Header button labels unified to "Book your price" (critique r1 #2).
 
 ## Last memory (embedded)
-critique-loop: John improves designs in critique rounds: two read-only Sonnet critics (sales +
-design/a11y/mobile) get saved screenshots + source; merge into one ranked list; he picks scope;
-implement in committed groups; re-run critics to re-score. Tell him agent count + model first;
-verify critic claims against code.
-design-taste: John rejects generic "effect" add-ons (liquid metal, pulsing glow = cheesy).
-He wants crisp, restrained, premium effects matched to a real reference site.
+critique-loop: two read-only Sonnet critics (sales + design/a11y/mobile) get fresh screenshots
+(built-in pane, reveals forced visible) + source; merge into one verified, ranked list; John picks
+scope; implement in committed groups; re-run to re-score. Tell him agent count + model first.
+Keep the critic brief word-for-word identical between rounds — a changed brief moved scores
+0.6–0.8 with no regression (r1→r2). The current brief is in this session's r2/r3 prompts
+(score X.X, ≤6 issues with file:line + [Q]/[B], ≤4 working-well, <450 words).
+design-taste: crisp, restrained, reference-matched effects; liquid metal / pulsing glow = cheesy.
 
 ## State of the tree
-Branch `main`, everything committed (last code commit 460dab3). No remote (local only).
-Preview worktree removed. Active demo in src/: `auto-detailing-noir` (V1).
-Dev server on :3000 belongs to another chat session.
+Branch `main`, everything committed (last code commit 5bc3014). No remote (local only).
+Preview worktree removed; no servers running. Active demo in src/: `auto-detailing-noir` (V1).
