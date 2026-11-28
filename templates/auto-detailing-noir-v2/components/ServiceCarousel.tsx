@@ -5,19 +5,20 @@ import { site } from '@/site-config';
 import { ArrowIcon } from './ui';
 import { ADDONS, PACKAGES, money } from './packages';
 
-// Slot order matches site.media.gallery[] (ceramic, interior, headlight, pet,
-// winter, paint). Swap photos via `sitebuilder media`; labels stay stock.
+// Photos: site.media (gallery order: ceramic, interior, headlight, pet,
+// winter, paint). Swap via `sitebuilder media`; labels stay stock.
 const pkgFrom = (id: string) => 'From ' + money(PACKAGES.find((p) => p.id === id)!.prices[0]);
 const addOn = (id: string) => money(ADDONS.find((a) => a.id === id)!.price) + ' add-on';
 
 // Prices come from packages.ts, so cards can't drift from the price table.
 const CARDS = [
+  { label: 'Express detail', src: site.media.compareAfter, price: pkgFrom('express') },
   { label: 'Ceramic coating', slot: 0, price: pkgFrom('ceramic') },
   { label: 'Interior detail', slot: 1, price: pkgFrom('full') },
   { label: 'Headlight restoration', slot: 2, price: addOn('lights') },
   { label: 'Pet hair removal', slot: 3, price: addOn('pet') },
   { label: 'Salt & winter care', slot: 4, price: addOn('salt') },
-  { label: 'Paint correction', slot: 5, price: 'In Ceramic, ' + pkgFrom('ceramic').toLowerCase() },
+  { label: 'Paint correction', slot: 5, price: 'With ceramic, ' + pkgFrom('ceramic').toLowerCase() },
 ];
 
 /** SPEC #8: tall photo cards, caption bottom-left, teal round arrow; side arrows + dots. */
@@ -63,7 +64,7 @@ export function ServiceCarousel() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={site.media.gallery[c.slot]}
+              src={'src' in c ? c.src : site.media.gallery[c.slot]}
               alt={c.label}
               width={600}
               height={800}

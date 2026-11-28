@@ -39,7 +39,7 @@ export const site = {
   ],
   ctaOnline: 'Book your price',
   headerCta: 'Book your price',
-  stickyCta: 'Book your fixed price',
+  stickyCta: 'Book your price',
   social: {
     facebook: '#',
     instagram: '#',

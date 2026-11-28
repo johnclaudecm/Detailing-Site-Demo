@@ -33,7 +33,7 @@ export function Hero() {
             <span className="text-[var(--accent)]">{lead}</span> {rest}
           </h1>
           <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-            <CtaButton href="#packages">{site.ctaOnline}</CtaButton>
+            <CtaButton href="#packages">See prices</CtaButton>
             <CtaButton href={'tel:' + site.phone.replace(/[^0-9+]/g, '')} variant="dark">
               Call {site.phone}
             </CtaButton>

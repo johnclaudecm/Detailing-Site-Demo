@@ -15,6 +15,8 @@ const today = () => new Date().toLocaleDateString('en-CA');
 
 // Drop-off start hours (24h); each day only shows the ones inside its opening hours.
 const SLOT_HOURS = [8, 9, 10, 11, 13, 14, 15, 16];
+// 'Flexible' = no date/time needed; we call with the next opening.
+const FLEX = 'Flexible';
 const slotLabel = (h: number) => `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
 
 const DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -121,7 +123,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         : step === 2
           ? true // add-ons are optional
           : step === 3
-            ? !!form.date && !!form.time
+            ? form.time === FLEX || (!!form.date && !!form.time)
             : !!form.name && !!form.phone;
 
   if (submitted) {
@@ -139,8 +141,8 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </h3>
         <p className="mx-auto mt-2 max-w-md text-slate-300">
           We’ll text {form.phone} within 15 minutes to confirm your{' '}
-          {pkg?.label ?? 'detail'}{sizeIdx >= 0 && form.packageId !== 'unsure' ? ` (${SIZES[sizeIdx].label})` : ''} on {form.date}{' '}
-          at {form.time}.
+          {pkg?.label ?? 'detail'}{sizeIdx >= 0 && form.packageId !== 'unsure' ? ` (${SIZES[sizeIdx].label})` : ''}
+          {form.time === FLEX ? ' and offer you the next opening' : ` on ${form.date} at ${form.time}`}.
         </p>
         {addonList.length > 0 && (
           <p className="mt-2 text-sm font-semibold text-slate-300">
@@ -153,9 +155,6 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             will take it when we call. Applied to your final invoice.
           </p>
         )}
-        <p className="mt-3 text-sm font-semibold text-[var(--accent)]">
-          Nothing paid online — your price is fixed in CAD + HST.
-        </p>
       </div>
     );
   }
@@ -380,6 +379,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                 key={t}
                 type="button"
                 onClick={() => set({ time: t })}
+                aria-pressed={form.time === t}
                 className={`rounded-lg border px-2 py-2.5 text-sm font-semibold transition ${
                   form.time === t
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-black'
@@ -390,6 +390,18 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => { setDateNote(''); set({ date: '', time: FLEX }); }}
+            aria-pressed={form.time === FLEX}
+            className={`mt-3 w-full rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${
+              form.time === FLEX
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-black'
+                : 'border-white/10 text-slate-200 hover:border-white/30'
+            }`}
+          >
+            I’m flexible — call me with the next opening
+          </button>
           <p className="mt-4 text-sm text-slate-300">
             Need it today?{' '}
             <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
@@ -483,7 +495,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </p>
             )}
             <p className="mt-2 text-xs text-slate-300">
-              {form.date} at {form.time || '—'} · nothing paid online
+              {form.time === FLEX ? 'Next opening — we’ll call you' : `${form.date} at ${form.time || '—'}`} · nothing paid online
             </p>
             {basePrice === null && (
               <p className="mt-3">

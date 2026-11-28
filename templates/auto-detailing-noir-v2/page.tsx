@@ -14,7 +14,7 @@ import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo, Socia
 const FAQ_ITEMS = [
   {
     q: 'Do I need an appointment?',
-    a: 'Yes — book online or call. Booking holds your slot and locks in the fixed price; nothing is paid online. Coating and PPF take a 20% deposit by phone, off your final invoice. Express details can often be same-day.',
+    a: 'Yes — book online or call. Booking holds your slot and locks in the fixed price. Express details can often be same-day — call to check.',
   },
   {
     q: 'What does ceramic coating actually do in a Toronto winter?',
@@ -23,6 +23,10 @@ const FAQ_ITEMS = [
   {
     q: 'How much is the deposit on coating or PPF?',
     a: '20% of the package price, taken by phone when we confirm, holds your slot and comes off your final invoice. Everything else is paid at pickup.',
+  },
+  {
+    q: 'Is coating or PPF covered by a warranty?',
+    a: 'Yes. Coatings and film carry the maker’s warranty, registered in your name. We go over the terms before we start and send you home with written aftercare steps.',
   },
   {
     q: 'How long does it take?',
@@ -120,11 +124,11 @@ export default function Home() {
               eyebrow="Book online"
               accentWords="Lock in"
               title="your price"
-              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm — nothing paid online."
+              subtitle="Five quick steps — package, size, add-ons, time, contact. You see your fixed price before you confirm."
             />
           </Reveal>
           <div className="mt-10">
-            <BookingFlow ctaLabel="Book my price" />
+            <BookingFlow ctaLabel={site.ctaOnline} />
           </div>
           <p className="mt-5 text-center text-sm text-slate-200">
             Fully insured · Indoor climate-controlled studio · Certified coating installers

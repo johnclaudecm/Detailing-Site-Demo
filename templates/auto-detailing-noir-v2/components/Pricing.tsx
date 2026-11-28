@@ -87,7 +87,6 @@ export function Pricing() {
         <div className="glass-panel mt-8 flex flex-col gap-5 rounded-md border border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-slate-200">
             All prices in CAD + HST. Add-ons from $39 — pet hair, engine bay, headlights, salt stains.
-            Coating and PPF deposits come off your final invoice.
           </p>
           <CtaButton href="#book">{site.ctaOnline}</CtaButton>
         </div>
