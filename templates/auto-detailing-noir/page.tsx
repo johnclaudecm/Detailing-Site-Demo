@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 // Section rhythm: black → panel → hex alternate so the long scroll changes
-// pace. Order: proof → services → prices → results → people → book → FAQ.
+// pace. Order: proof → services → prices → book → results → people → FAQ.
 export default function Home() {
   return (
     <main className="bg-black">
@@ -106,6 +106,25 @@ export default function Home() {
 
       {/* Pricing — black + glow */}
       <Pricing />
+
+      {/* Booking — hex, straight after the prices */}
+      <section className="hex-bg relative px-4 py-20 sm:py-24">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
+        <div className="relative mx-auto max-w-3xl">
+          <Reveal>
+            <SectionTitle
+              center
+              eyebrow="Book online"
+              accentWords="Lock in"
+              title="your price"
+              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm, no payment today."
+            />
+          </Reveal>
+          <div className="mt-10">
+            <BookingFlow ctaLabel="Lock in my price" />
+          </div>
+        </div>
+      </section>
 
       {/* Before / after — panel */}
       <section className="border-y border-white/10 bg-[var(--noir-panel)] px-4 py-20 sm:py-24">
@@ -204,7 +223,7 @@ export default function Home() {
           <p className="font-display mb-7 text-center text-xs text-slate-300">Products we trust</p>
           <div className="marquee-pausable flex w-max marquee-left [--marquee-speed:30s]" aria-hidden>
             {[...site.brands, ...site.brands, ...site.brands, ...site.brands].map((b, i) => (
-              <span key={i} className="font-display px-10 text-xl text-white/50 sm:text-2xl">{b}</span>
+              <span key={i} className="font-display px-10 text-xl text-white/70 sm:text-2xl">{b}</span>
             ))}
           </div>
           <p className="sr-only">{site.brands.join(', ')}</p>
@@ -242,30 +261,8 @@ export default function Home() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaButton href="#book">Book online</CtaButton>
-              <CtaButton href={tel} variant="ghost">
-                Call {site.phone}
-              </CtaButton>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Booking — hex, last stop before the FAQ */}
-      <section className="hex-bg relative px-4 py-20 sm:py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
-        <div className="relative mx-auto max-w-3xl">
-          <Reveal>
-            <SectionTitle
-              center
-              eyebrow="Book online"
-              accentWords="Lock in"
-              title="your price"
-              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm, no payment today."
-            />
-          </Reveal>
-          <div className="mt-10">
-            <BookingFlow ctaLabel="Lock in my price" />
-          </div>
         </div>
       </section>
 
