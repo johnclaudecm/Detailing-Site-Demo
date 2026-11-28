@@ -161,7 +161,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           </p>
         )}
         <p className="mt-3 text-sm font-semibold text-[var(--accent)]">
-          No payment today — your price is fixed in CAD + HST.
+          Nothing paid online — your price is fixed in CAD + HST.
         </p>
       </div>
     );
@@ -490,7 +490,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </p>
             )}
             <p className="mt-2 text-xs text-slate-300">
-              {form.date} at {form.time || '—'} · no payment today
+              {form.date} at {form.time || '—'} · nothing paid online
             </p>
             {basePrice === null && (
               <p className="mt-3">
@@ -540,6 +540,12 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           </button>
         )}
       </div>
+      <p className="mt-4 text-center text-sm text-slate-300">
+        Rather talk it through?{' '}
+        <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+          Call {site.phone}
+        </a>
+      </p>
     </div>
   );
 }

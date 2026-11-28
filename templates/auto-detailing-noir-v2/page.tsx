@@ -14,7 +14,7 @@ import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo, Socia
 const FAQ_ITEMS = [
   {
     q: 'Do I need an appointment?',
-    a: 'Booking online holds your slot and locks in the fixed price — no payment today. Coating and PPF are drop-off bookings; express details can often be same-day.',
+    a: 'Yes — book online or call. Booking holds your slot and locks in the fixed price; nothing is paid online. Coating and PPF take a 20% deposit by phone, off your final invoice. Express details can often be same-day.',
   },
   {
     q: 'What does ceramic coating actually do in a Toronto winter?',
@@ -22,7 +22,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much is the deposit on coating or PPF?',
-    a: '20% of the package price holds your slot and comes off your final invoice. Everything else is paid at pickup.',
+    a: '20% of the package price, taken by phone when we confirm, holds your slot and comes off your final invoice. Everything else is paid at pickup.',
   },
   {
     q: 'How long does it take?',
@@ -45,7 +45,7 @@ export default function Home() {
       <StatsBar />
 
       {/* Services carousel — black */}
-      <section id="services" className="scroll-mt-20 bg-black px-4 pb-4 pt-16 sm:pt-20">
+      <section id="services" className="scroll-mt-20 bg-black px-4 pb-16 pt-16 sm:pt-20">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <SectionTitle
@@ -92,7 +92,7 @@ export default function Home() {
                 'Fixed prices — approved before we start',
                 'Indoor, climate-controlled curing',
                 'Certified coating installers',
-                `Serving ${site.area} since ${site.established}`,
+                'Express details, often same-day',
               ].map((t) => (
                 <li key={t} className="flex items-center gap-3">
                   <CheckIcon className="h-5 w-5 shrink-0 text-[var(--accent)]" />
@@ -120,11 +120,11 @@ export default function Home() {
               eyebrow="Book online"
               accentWords="Lock in"
               title="your price"
-              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm, no payment today."
+              subtitle="Five quick steps — package, size, add-ons, time, contact. Your fixed price before you confirm — nothing paid online."
             />
           </Reveal>
           <div className="mt-10">
-            <BookingFlow ctaLabel="Lock in my price" />
+            <BookingFlow ctaLabel="Book my price" />
           </div>
           <p className="mt-5 text-center text-sm text-slate-200">
             Fully insured · Indoor climate-controlled studio · Certified coating installers
@@ -220,6 +220,12 @@ export default function Home() {
                 <CtaButton href="#book">{site.ctaOnline}</CtaButton>
                 <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
               </div>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.address}`)}`}
+                className="mt-6 inline-block py-3 text-sm font-semibold text-[var(--accent)] underline underline-offset-4"
+              >
+                Check our Google reviews
+              </a>
             </Reveal>
             <Reveal delay={120} className="relative hidden lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -285,7 +291,7 @@ export default function Home() {
                 ))}
               </ul>
               <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-                <CtaButton href="#book">Book online</CtaButton>
+                <CtaButton href="#book">{site.ctaOnline}</CtaButton>
                 <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
               </div>
             </Reveal>
@@ -295,7 +301,7 @@ export default function Home() {
       </section>
 
       {/* FAQ — black */}
-      <section className="bg-black px-4 pb-24 pt-8">
+      <section className="bg-black px-4 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl">
           <SectionTitle center eyebrow="Good to know" accentWords="Questions," title="answered" />
           <div className="mt-10 space-y-3">
@@ -317,7 +323,7 @@ export default function Home() {
         </div>
       </section>
       {/* Social — SPEC #16: title, hex icons, photo tiles; ribbons cross below */}
-      <section className="bg-black px-4 pb-10 pt-8">
+      <section className="bg-black px-4 pb-16 pt-8">
         <div className="mx-auto max-w-7xl text-center">
           <Pill>Follow along</Pill>
           <h2 className="font-display mx-auto mt-5 max-w-3xl text-balance text-2xl leading-tight text-white sm:text-3xl">

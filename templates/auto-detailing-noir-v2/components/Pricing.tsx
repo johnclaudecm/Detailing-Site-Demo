@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { site } from '@/site-config';
 import { CtaButton, SectionTitle } from './ui';
 import { Reveal } from './Reveal';
 import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
@@ -71,7 +72,7 @@ export function Pricing() {
                   </p>
                   {/* every card gets this line so the price rows line up */}
                   <p className="mt-2 text-sm text-slate-300">
-                    {p.deposit ? '20% deposit holds your slot' : 'Paid at pickup'}
+                    {p.deposit ? '20% deposit by phone holds your slot' : 'Paid at pickup'}
                   </p>
                   <div className="mt-5 [&>button]:w-full">
                     <CtaButton onClick={() => book(p.id)} variant={p.popular ? 'solid' : 'dark'}>
@@ -88,7 +89,7 @@ export function Pricing() {
             All prices in CAD + HST. Add-ons from $39 — pet hair, engine bay, headlights, salt stains.
             Coating and PPF deposits come off your final invoice.
           </p>
-          <CtaButton href="#book">Lock in my price</CtaButton>
+          <CtaButton href="#book">{site.ctaOnline}</CtaButton>
         </div>
       </div>
     </section>

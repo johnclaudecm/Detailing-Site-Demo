@@ -37,9 +37,9 @@ export const site = {
     { days: 'Saturday', time: '9:00 am – 5:00 pm' },
     { days: 'Sunday', time: 'Closed' },
   ],
-  ctaOnline: 'See prices & book',
-  headerCta: 'Get a quote',
-  stickyCta: 'See your price & book',
+  ctaOnline: 'Book your price',
+  headerCta: 'Book your price',
+  stickyCta: 'Book your fixed price',
   social: {
     facebook: '#',
     instagram: '#',

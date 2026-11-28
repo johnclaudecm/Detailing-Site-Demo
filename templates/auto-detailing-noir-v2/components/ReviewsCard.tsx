@@ -1,35 +1,10 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import { site } from '@/site-config';
 
-/**
- * Google rating + rotating review quotes. Rotation pauses while hovered or
- * focused and never runs under reduced motion (WCAG 2.2.2); the dots are the
- * manual control. No aria-live, so screen readers aren't re-interrupted.
- */
+/** Google rating + the first 3 reviews, all visible (skimmers see more than one quote). */
 export function ReviewsCard() {
-  const reviews = site.reviews;
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (reviews.length < 2 || paused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setI((n) => (n + 1) % reviews.length), 7000);
-    return () => clearInterval(t);
-  }, [reviews.length, paused]);
-
-  const r = reviews[i];
   return (
-    <div
-      className="rounded-2xl border border-white/10 bg-[var(--noir-card)] p-5 shadow-2xl"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="rounded-xl bg-white/[0.04] p-5 text-center">
+    <div className="rounded-md border border-white/15 bg-[var(--noir-card)] p-5">
+      <div className="border-b border-white/10 pb-5 text-center">
         <p className="text-lg font-bold text-white">
           <span className="text-[#4285F4]">G</span>
           <span className="text-[#EA4335]">o</span>
@@ -46,41 +21,25 @@ export function ReviewsCard() {
           {site.reviewCount.toLocaleString('en-CA')} reviews
         </p>
       </div>
-      {r && (
-        <figure className="mt-4 min-h-40 rounded-xl bg-white/[0.04] p-5">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent)]/20 font-bold text-[var(--accent)]">
-              {r.name[0]}
-            </span>
-            <figcaption>
-              <span className="block font-bold text-white">{r.name}</span>
-              <span className="block text-xs text-slate-300">{r.service ? `${r.service} · ${r.car}` : r.car}</span>
-            </figcaption>
-          </div>
-          <p className="mt-2 flex items-center justify-between">
-            <span className="text-amber-400" aria-hidden>★★★★★</span>
-            {r.date && <span className="text-xs text-slate-300">{r.date}</span>}
-          </p>
-          <blockquote className="mt-1 text-sm leading-relaxed text-slate-200">“{r.text}”</blockquote>
-        </figure>
-      )}
-      {reviews.length > 1 && (
-        <div className="mt-2 flex justify-center">
-          {reviews.map((_, n) => (
-            // 44px tap target around a small visual dot
-            <button
-              key={n}
-              type="button"
-              onClick={() => setI(n)}
-              aria-label={`Show review ${n + 1} of ${reviews.length}`}
-              aria-current={n === i ? 'true' : undefined}
-              className="grid h-11 w-9 place-items-center"
-            >
-              <span className={`block h-2 rounded-full transition-all ${n === i ? 'w-6 bg-[var(--accent)]' : 'w-2 bg-white/30'}`} />
-            </button>
-          ))}
-        </div>
-      )}
+      <ul className="divide-y divide-white/10">
+        {site.reviews.slice(0, 3).map((r) => (
+          <li key={r.name}>
+            <figure className="py-4 last:pb-0">
+              <div className="flex items-center gap-3">
+                <span className="clip-hex grid h-9 w-10 shrink-0 place-items-center bg-[var(--accent)] text-sm font-bold text-black" aria-hidden>
+                  {r.name[0]}
+                </span>
+                <figcaption className="min-w-0 flex-1">
+                  <span className="block font-bold text-white">{r.name}</span>
+                  <span className="block truncate text-xs text-slate-300">{r.service ? `${r.service} · ${r.car}` : r.car}</span>
+                </figcaption>
+                <span className="text-sm text-amber-400" aria-hidden>★★★★★</span>
+              </div>
+              <blockquote className="mt-2 text-sm leading-relaxed text-slate-200">“{r.text}”</blockquote>
+            </figure>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
