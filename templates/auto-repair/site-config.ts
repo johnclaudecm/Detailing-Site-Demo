@@ -44,7 +44,8 @@ export const site = {
   // stock library yet — `sitebuilder media` fills these when it does.
   media: {
     heroPoster: '',
-    compare: '',
+    compareBefore: '',
+    compareAfter: '',
     gallery: [] as string[],
   },
 };

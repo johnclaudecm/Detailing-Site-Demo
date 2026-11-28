@@ -4,11 +4,10 @@ import { useState } from 'react';
 import { site } from '@/site-config';
 
 /**
- * Before/after comparison slider. Same stock photo in both layers — the
- * "before" side is the identical frame with a CSS salt-haze filter, so the
- * halves always match (P4: `sitebuilder media` swaps in the lead's own
- * before/after pair when they have one). Range input keeps it
- * keyboard-accessible.
+ * Before/after comparison slider: two photos of the same framing
+ * (`site.media.compareBefore` / `compareAfter`). An invisible range input
+ * covers the whole photo, so drag/tap anywhere moves the handle and the
+ * arrow keys still work.
  */
 export function BeforeAfter() {
   const [position, setPosition] = useState(50);
@@ -23,70 +22,68 @@ export function BeforeAfter() {
           Before &amp; after
         </h2>
         <p className="mt-3 max-w-2xl text-base text-slate-300 sm:text-lg">
-          Drag the slider — winter salt haze on the left, gloss restored on
+          Drag across the photo — winter salt on the left, gloss restored on
           the right.
         </p>
 
-        <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[16/10]">
-          {/* Before layer (base): same photo, dulled + salt haze */}
-          <div aria-hidden className="absolute inset-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.media.compare}
-              alt=""
-              className="h-full w-full object-cover [filter:saturate(0.35)_brightness(0.9)_contrast(0.82)]"
-            />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_65%,rgba(226,232,240,0.55),transparent_55%),linear-gradient(rgba(148,163,184,0.35),rgba(100,116,139,0.45))]" />
-            <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wide">
-              Before · winter salt haze
-            </span>
-          </div>
+        <div className="relative mt-8 aspect-[4/3] select-none overflow-hidden rounded-2xl border border-white/10">
+          {/* Before layer (base) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={site.media.compareBefore}
+            alt="Before: car covered in winter road salt"
+            draggable={false}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wide">
+            Before
+          </span>
 
-          {/* After layer (clipped to the right of the handle): clean photo */}
+          {/* After layer, clipped to the right of the handle */}
           <div
-            aria-hidden
             className="absolute inset-0"
             style={{ clipPath: `inset(0 0 0 ${position}%)` }}
           >
-            <div className="h-full w-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={site.media.compare}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.16)_48%,transparent_56%)]" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={site.media.compareAfter}
+              alt="After: same car detailed to a gloss finish"
+              draggable={false}
+              className="h-full w-full object-cover"
+            />
             <span className="absolute right-3 top-3 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide backdrop-blur">
-              After · gloss restored
+              After
             </span>
           </div>
 
-          {/* Handle */}
-          <div
-            aria-hidden
-            className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
-            style={{ left: `${position}%` }}
-          >
-            <span className="absolute top-1/2 left-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-black/40 text-sm font-bold backdrop-blur">
-              ⇄
-            </span>
-          </div>
-        </div>
-
-        <label className="mt-4 block">
-          <span className="sr-only">Compare before and after</span>
+          {/* Invisible full-area range input: drag, tap and keyboard */}
           <input
             type="range"
             min={0}
             max={100}
             value={position}
             onChange={(e) => setPosition(Number(e.target.value))}
-            className="w-full accent-[var(--accent)]"
+            aria-label="Compare before and after"
+            className="peer absolute inset-0 z-10 h-full w-full cursor-ew-resize appearance-none bg-transparent opacity-0"
           />
-        </label>
-        <p className="mt-2 text-center text-xs text-slate-400 sm:hidden">
-          Drag to compare
+
+          {/* Handle (visual only) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
+            style={{ left: `${position}%` }}
+          >
+            <span className="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-black/50 text-base font-bold backdrop-blur">
+              ⇄
+            </span>
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-2xl ring-[var(--accent)] peer-focus-visible:ring-4"
+          />
+        </div>
+        <p className="mt-3 text-center text-xs text-slate-400">
+          Drag the handle to compare
         </p>
       </div>
     </section>

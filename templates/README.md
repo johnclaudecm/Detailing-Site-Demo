@@ -93,7 +93,7 @@ Manual fallback, if you ever edit by hand:
 - Stock library: `public/media/<niche>/` (served at `/media/<niche>/…`),
   with per-file attribution in `CREDITS.md` beside it.
 - Templates read media from `site.media` in `site-config.ts`
-  (`heroPoster`, `compare`, `gallery[]` in gallery-slot order).
+  (`heroPoster`, `compareBefore`/`compareAfter`, `gallery[]` in gallery-slot order).
 - `node cli/sitebuilder media <lead-id> --niche <niche>` copies the library
   to `public/media/<lead-id>/`, sets `heroPoster` in
   `leads/<lead-id>/business.yaml`, and rewrites `/media/<niche>/` →

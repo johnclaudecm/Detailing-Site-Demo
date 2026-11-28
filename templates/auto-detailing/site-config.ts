@@ -43,7 +43,8 @@ export const site = {
   // PHOTOS slot list in pages/gallery.tsx.
   media: {
     heroPoster: '/media/auto-detailing/hero.jpg',
-    compare: '/media/auto-detailing/compare.jpg',
+    compareBefore: '/media/auto-detailing/compare-before.jpg',
+    compareAfter: '/media/auto-detailing/compare-after.jpg',
     gallery: [
       '/media/auto-detailing/gallery-ceramic.jpg',
       '/media/auto-detailing/gallery-interior.jpg',
