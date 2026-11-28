@@ -34,7 +34,7 @@ export default function ServicesPage() {
                   <h2 className="font-display flex items-center gap-3 text-sm text-white">
                     <GemIcon className="h-4 w-4 text-[var(--accent)]" /> {s.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{s.body}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{s.body}</p>
                 </div>
               </article>
             </Reveal>

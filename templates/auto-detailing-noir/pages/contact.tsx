@@ -36,7 +36,7 @@ export default function ContactPage() {
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
             {site.hours.map((h) => (
               <div key={h.days}>
-                <dt className="text-sm text-slate-400">{h.days}</dt>
+                <dt className="text-sm text-slate-300">{h.days}</dt>
                 <dd className="font-bold text-white">{h.time}</dd>
               </div>
             ))}

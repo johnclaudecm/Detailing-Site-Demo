@@ -69,7 +69,7 @@ export function StatsBar() {
             <dd className="font-display text-3xl text-[var(--accent)] sm:text-4xl">
               <Counter {...s} run={run} />
             </dd>
-            <dt className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">{s.label}</dt>
+            <dt className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-300">{s.label}</dt>
           </div>
         ))}
       </dl>

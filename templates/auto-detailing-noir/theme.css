@@ -49,14 +49,16 @@
   animation: noir-marquee-right var(--marquee-speed, 38s) linear infinite;
 }
 
-/* ---- Scroll reveal (toggled by components/Reveal.tsx) ---- */
-.reveal {
+/* ---- Scroll reveal (toggled by components/Reveal.tsx) ----
+   Only hidden once JS is running (layout.tsx adds .js to <html>), so a slow
+   or failed hydration never leaves sections invisible. */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -70,12 +72,32 @@
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Brand marquee pauses under the pointer */
+.marquee-pausable:hover { animation-play-state: paused; }
+
+/* Keyboard focus: visible teal ring on black and on teal */
+.noir a:focus-visible,
+.noir button:focus-visible,
+.noir summary:focus-visible,
+.noir input:focus-visible,
+.noir textarea:focus-visible,
+.noir [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.noir .bg-\[var\(--accent\)\]:focus-visible { outline-color: #fff; }
+
+/* Windows high-contrast: gradient text would vanish */
+@media (forced-colors: active) {
+  .text-accent-grad { color: CanvasText; background: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-left,
   .marquee-right {
     animation: none;
   }
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;

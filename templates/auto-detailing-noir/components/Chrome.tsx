@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { site } from '@/site-config';
 import { ArrowIcon } from './ui';
+import { MobileMenu } from './MobileMenu';
 
 const NAV = [
   { href: '/services', label: 'Services' },
@@ -14,13 +15,13 @@ const tel = () => 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3">
-      <span className="font-display grid h-10 w-10 place-items-center rounded-lg border border-[var(--accent)]/60 bg-[var(--accent)]/10 text-sm text-[var(--accent)]">
+    <Link href="/" className="flex min-w-0 items-center gap-3">
+      <span className="font-display grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[var(--accent)]/60 bg-[var(--accent)]/10 text-sm text-[var(--accent)]">
         {site.logo}
       </span>
-      <span className="leading-tight">
-        <span className="font-display block text-sm text-white sm:text-base">{site.name}</span>
-        <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
+      <span className="min-w-0 leading-tight">
+        <span className="font-display block max-w-[11rem] truncate text-sm text-white sm:max-w-none sm:text-base">{site.name}</span>
+        <span className="block text-xs font-bold uppercase tracking-[0.25em] text-slate-300">
           {site.serviceLabel}
         </span>
       </span>
@@ -46,7 +47,7 @@ export function Header() {
             </span>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/#book"
             className="group hidden items-center gap-3 rounded-full bg-[var(--accent)] py-1.5 pl-5 pr-1.5 text-xs font-bold uppercase tracking-wide text-black sm:inline-flex"
@@ -56,15 +57,7 @@ export function Header() {
               <ArrowIcon />
             </span>
           </Link>
-          {/* Mobile menu — <details>, no JS */}
-          <details className="relative lg:hidden">
-            <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-lg border border-white/15 text-white [&::-webkit-details-marker]:hidden">
-              <span className="sr-only">Menu</span>
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              </svg>
-            </summary>
-            <nav className="absolute right-0 mt-2 w-56 rounded-xl border border-white/10 bg-[var(--noir-panel)] p-2 shadow-2xl" aria-label="Mobile">
+          <MobileMenu>
               {NAV.map((n) => (
                 <Link
                   key={n.href}
@@ -77,8 +70,7 @@ export function Header() {
               <a href={tel()} className="mt-1 block rounded-lg bg-[var(--accent)] px-3 py-3 text-center text-sm font-bold text-black">
                 Call {site.phone}
               </a>
-            </nav>
-          </details>
+          </MobileMenu>
         </div>
       </div>
     </header>
@@ -92,14 +84,14 @@ export function Footer() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">{site.tagline}</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">{site.tagline}</p>
           </div>
           <div>
             <h3 className="font-display text-xs text-[var(--accent)]">Explore</h3>
-            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+            <ul className="mt-3 text-sm text-slate-300">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="hover:text-white">{n.label}</Link>
+                  <Link href={n.href} className="inline-block py-1.5 hover:text-white">{n.label}</Link>
                 </li>
               ))}
             </ul>
@@ -109,7 +101,7 @@ export function Footer() {
             <dl className="mt-4 space-y-2 text-sm">
               {site.hours.map((h) => (
                 <div key={h.days} className="flex justify-between gap-4">
-                  <dt className="text-slate-400">{h.days}</dt>
+                  <dt className="text-slate-300">{h.days}</dt>
                   <dd className="font-semibold text-white">{h.time}</dd>
                 </div>
               ))}
@@ -125,7 +117,7 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-white/10">
-          <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-slate-500">
+          <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-slate-400">
             © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
           </p>
         </div>
@@ -137,7 +129,7 @@ export function Footer() {
 /** Fixed bottom bar on phones: call + book (mobile-first hard rule). */
 export function StickyCallBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/10 bg-black/90 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/10 bg-black/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <a href={tel()} className="flex-1 py-3.5 text-center text-base font-semibold text-white">
         📞 {site.phone}
       </a>

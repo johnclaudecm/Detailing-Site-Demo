@@ -139,8 +139,8 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         {STEPS.map((label, i) => (
           <li
             key={label}
-            className={`flex flex-1 flex-col items-center gap-1 text-center text-[11px] font-bold sm:text-xs ${
-              i <= step ? 'text-[var(--accent)]' : 'text-slate-500'
+            className={`flex flex-1 flex-col items-center gap-1 text-center text-xs font-bold sm:text-xs ${
+              i <= step ? 'text-[var(--accent)]' : 'text-slate-400'
             }`}
             aria-current={i === step ? 'step' : undefined}
           >
@@ -148,7 +148,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               className={`grid h-8 w-8 place-items-center rounded-full text-sm ${
                 i <= step
                   ? 'bg-[var(--accent)] text-black'
-                  : 'bg-white/10 text-slate-500'
+                  : 'bg-white/10 text-slate-400'
               }`}
             >
               {i < step ? '✓' : i + 1}
@@ -158,7 +158,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         ))}
       </ol>
 
-      <p className="mt-2 text-center text-xs font-semibold text-slate-400 sm:hidden">
+      <p className="mt-2 text-center text-xs font-semibold text-slate-300 sm:hidden">
         Step {step + 1} of {STEPS.length} · {STEPS[step]}
       </p>
 
@@ -168,7 +168,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <legend className="text-lg font-bold text-white">
             Pick your package
           </legend>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-300">
             Fixed prices in CAD + HST — you will see your exact price before
             you confirm.
           </p>
@@ -194,13 +194,13 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                   <span className="font-semibold text-white">
                     {p.label}
                     {p.deposit && (
-                      <span className="ml-2 rounded-full bg-amber-400/15 px-2 py-0.5 text-[11px] font-bold uppercase text-amber-300">
+                      <span className="ml-2 rounded-full border border-white/20 px-2 py-0.5 text-xs font-semibold text-slate-200">
                         20% deposit
                       </span>
                     )}
                   </span>
                 </span>
-                <span className="whitespace-nowrap text-sm font-bold text-slate-400">
+                <span className="whitespace-nowrap text-sm font-bold text-slate-300">
                   {p.prices ? `from $${p.prices[0]}` : 'Free estimate'}
                 </span>
               </label>
@@ -215,7 +215,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <legend className="text-lg font-bold text-white">
             What do you drive?
           </legend>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-300">
             Size sets your fixed price — no inspection needed to quote.
           </p>
           <div className="mt-4 grid gap-2.5">
@@ -249,7 +249,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <legend className="text-lg font-bold text-white">
             Any add-ons?
           </legend>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-300">
             Optional — all fixed price. Skip it if you are good.
           </p>
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -275,7 +275,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                       {a.label}
                     </span>
                   </span>
-                  <span className="whitespace-nowrap text-sm font-bold text-slate-400">
+                  <span className="whitespace-nowrap text-sm font-bold text-slate-300">
                     ${a.price}
                   </span>
                 </label>
@@ -291,7 +291,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           <legend className="text-lg font-bold text-white">
             Pick a day &amp; time
           </legend>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-300">
             We confirm every booking by phone within 15 minutes during shop
             hours.
           </p>
@@ -411,7 +411,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                 final invoice.
               </p>
             )}
-            <p className="mt-2 text-xs text-slate-400">
+            <p className="mt-2 text-xs text-slate-300">
               {form.date} at {form.time || '—'} · no payment today
             </p>
           </div>
@@ -429,7 +429,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           Back
         </button>
         {!canAdvance && (
-          <span className="ml-auto text-right text-xs text-slate-400">
+          <span className="ml-auto text-right text-xs text-slate-300">
             {step === 3 ? 'Pick a date and time' : step === 4 ? 'Add your name and phone' : 'Choose an option to continue'}
           </span>
         )}

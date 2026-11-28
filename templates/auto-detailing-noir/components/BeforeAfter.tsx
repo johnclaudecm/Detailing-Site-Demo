@@ -20,7 +20,7 @@ export function BeforeAfter() {
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <span className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+      <span className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
         Before
       </span>
       <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
@@ -31,7 +31,7 @@ export function BeforeAfter() {
           draggable={false}
           className="h-full w-full object-cover"
         />
-        <span className="absolute right-3 top-3 rounded-full bg-[var(--accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black">
+        <span className="absolute right-3 top-3 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-bold uppercase tracking-widest text-black">
           After
         </span>
       </div>

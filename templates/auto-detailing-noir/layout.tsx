@@ -22,14 +22,19 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#050607',
+  viewportFit: 'cover', // lets the call bar pad for the iPhone home indicator
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-CA" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* marks JS as running before paint → enables the reveal fade-ins */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="noir flex min-h-screen flex-col">
         <Header />
-        <div className="flex-1 pb-14 md:pb-0">{children}</div>
+        <div className="flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</div>
         <Footer />
         <StickyCallBar />
       </body>

@@ -21,7 +21,7 @@ export function GemIcon({ className = 'h-7 w-7' }: { className?: string }) {
 
 export function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-200">
+    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-200">
       <span className="text-[var(--accent)]">✦</span>
       {children}
     </span>
@@ -82,7 +82,7 @@ export function SectionTitle({
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">{subtitle}</p>
+        <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>
       )}
     </div>
   );
