@@ -1,6 +1,7 @@
 import { site } from '@/site-config';
 import { CtaButton, Pill } from './ui';
 import { HeroVideo } from './HeroVideo';
+import { PACKAGES, money } from './packages';
 
 /**
  * Split hero: copy on a dark panel (left), looping video full-bleed behind
@@ -36,19 +37,26 @@ export function Hero() {
           <p className="mt-5 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
             {site.tagline}
           </p>
-          {site.reviewCount > 0 && (
-            <p className="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-slate-200">
-              <span className="text-amber-400" aria-hidden>★★★★★</span>
-              <strong className="text-white">{site.rating.toFixed(1)}</strong>
-              from {site.reviewCount.toLocaleString('en-CA')} Google reviews
-            </p>
-          )}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-200">
+            <span>
+              <strong className="text-white">From {money(PACKAGES[0].prices[0])}</strong> · fixed price
+            </span>
+            {/* desktop shows the rating chip instead */}
+            {site.reviewCount > 0 && (
+              <span className="flex items-center gap-x-2 lg:hidden">
+                <span className="text-amber-400" aria-hidden>★★★★★</span>
+                <strong className="text-white">{site.rating.toFixed(1)}</strong>
+                from {site.reviewCount.toLocaleString('en-CA')} Google reviews
+              </span>
+            )}
+          </p>
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
             <CtaButton href="#packages">{site.ctaOnline}</CtaButton>
             <CtaButton href={'tel:' + site.phone.replace(/[^0-9+]/g, '')} variant="ghost">
               Call {site.phone}
             </CtaButton>
           </div>
+          <p className="mt-4 text-sm text-slate-300">Open {site.hoursShort}</p>
         </div>
       </div>
 

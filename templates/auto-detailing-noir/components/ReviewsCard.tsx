@@ -54,10 +54,13 @@ export function ReviewsCard() {
             </span>
             <figcaption>
               <span className="block font-bold text-white">{r.name}</span>
-              <span className="block text-xs text-slate-300">{r.car}</span>
+              <span className="block text-xs text-slate-300">{r.service ? `${r.service} · ${r.car}` : r.car}</span>
             </figcaption>
           </div>
-          <p className="mt-2 text-amber-400" aria-hidden>★★★★★</p>
+          <p className="mt-2 flex items-center justify-between">
+            <span className="text-amber-400" aria-hidden>★★★★★</span>
+            {r.date && <span className="text-xs text-slate-300">{r.date}</span>}
+          </p>
           <blockquote className="mt-1 text-sm leading-relaxed text-slate-200">“{r.text}”</blockquote>
         </figure>
       )}

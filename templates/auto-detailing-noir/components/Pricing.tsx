@@ -42,7 +42,7 @@ export function Pricing() {
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-sm text-slate-300 lg:text-right">{SIZES[size].hint}</p>
+            <p className="mt-2 text-sm text-slate-200 lg:text-right">{SIZES[size].hint}</p>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export function Pricing() {
           ))}
         </div>
         <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-200">
             All prices in CAD + HST. Add-ons from $39 — pet hair, engine bay, headlights, salt stains.
             Coating and PPF deposits come off your final invoice.
           </p>

@@ -29,7 +29,7 @@ established: 0
 neighbourhoods: []
 # Proof → site.reviews / awards / brands. ONLY real, verifiable items —
 # blank clears the template's demo proof and hides the section.
-# reviews: [{ name: 'Priya S.', car: 'Tesla Model Y', text: '…' }]
+# reviews: [{ name: 'Priya S.', car: 'Tesla Model Y', text: '…', service: 'Ceramic Coating', date: 'Oct 2026' }]  (service/date optional)
 # owner → site.owner ("Meet the owner" strip; blank name hides it)
 owner:
   name: ''

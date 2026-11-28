@@ -42,7 +42,7 @@ export function CtaButton({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-bold uppercase tracking-wide transition ${
+      className={`group inline-flex items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-bold uppercase tracking-wide transition ${
         solid
           ? 'bg-[var(--accent)] text-black hover:brightness-110'
           : 'border border-[var(--accent)]/70 text-white hover:bg-[var(--accent)]/10'
@@ -82,7 +82,7 @@ export function SectionTitle({
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>
+        <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">{subtitle}</p>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { site } from '@/site-config';
 import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages';
 
 // Shared with Pricing + the 'unsure' option that only booking offers.
@@ -40,6 +41,11 @@ const EMPTY: Form = {
   name: '', phone: '', email: '', notes: '',
 };
 
+const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
+const closedSunday = site.hours.some((h) => /sun/i.test(h.days) && /closed/i.test(h.time));
+// local date as YYYY-MM-DD (toISOString would be UTC → wrong day at night)
+const today = () => new Date().toLocaleDateString('en-CA');
+
 const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-3 text-base text-white [color-scheme:dark] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30';
 
@@ -53,6 +59,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
+  const [dateNote, setDateNote] = useState('');
 
   // Pricing card "Book" -> preselect package + size, jump to add-ons.
   useEffect(() => {
@@ -181,7 +188,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             {OPTIONS.map((p) => (
               <label
                 key={p.id}
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition ${
+                className={`flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap rounded-xl border p-3.5 transition ${
                   form.packageId === p.id
                     ? 'border-[var(--accent)] bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]'
                     : 'border-white/10 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
@@ -199,13 +206,13 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
                   <span className="font-semibold text-white">
                     {p.label}
                     {p.deposit && (
-                      <span className="ml-2 rounded-full border border-white/20 px-2 py-0.5 text-xs font-semibold text-slate-200">
+                      <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-white/20 px-2 py-0.5 text-xs font-semibold text-slate-200">
                         20% deposit
                       </span>
                     )}
                   </span>
                 </span>
-                <span className="whitespace-nowrap text-sm font-bold text-slate-300">
+                <span className="basis-full whitespace-nowrap pl-7 text-sm font-bold text-slate-300 sm:basis-auto sm:pl-0">
                   {p.prices ? `${money(p.prices[0])} – ${money(p.prices[2])}` : 'Free estimate'}
                 </span>
               </label>
@@ -315,12 +322,22 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             <input
               type="date"
               value={form.date}
-              onChange={(e) => set({ date: e.target.value })}
+              min={today()}
+              onChange={(e) => {
+                const d = e.target.value;
+                if (d && closedSunday && new Date(d + 'T12:00').getDay() === 0) {
+                  setDateNote('We’re closed Sundays — pick another day.');
+                  return set({ date: '' });
+                }
+                setDateNote('');
+                set({ date: d });
+              }}
               className={field}
             />
           </label>
+          {dateNote && <p className="mt-2 text-sm font-semibold text-amber-200" role="alert">{dateNote}</p>}
           <p className="mt-4 text-sm font-semibold text-slate-300">
-            Available slots
+            Preferred time
           </p>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
             {SLOTS.map((t) => (
@@ -427,6 +444,15 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             <p className="mt-2 text-xs text-slate-300">
               {form.date} at {form.time || '—'} · no payment today
             </p>
+            {basePrice === null && (
+              <p className="mt-3">
+                Not sure what you need?{' '}
+                <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
+                  Call {site.phone}
+                </a>{' '}
+                and we’ll recommend one in two minutes.
+              </p>
+            )}
           </div>
         </fieldset>
       )}
@@ -451,7 +477,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             type="button"
             onClick={() => canAdvance && setStep((s) => s + 1)}
             disabled={!canAdvance}
-            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-60"
           >
             Next
           </button>
@@ -460,7 +486,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             type="button"
             onClick={() => canAdvance && setSubmitted(true)}
             disabled={!canAdvance}
-            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-[var(--accent)] px-7 py-3 font-bold text-black disabled:cursor-not-allowed disabled:opacity-60"
           >
             {ctaLabel}
           </button>

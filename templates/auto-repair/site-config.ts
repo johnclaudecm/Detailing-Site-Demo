@@ -43,7 +43,7 @@ export const site = {
   owner: { name: '', role: '', photo: '', quote: '' },
   // Proof (noir-style templates show these; light templates ignore them).
   // `populate` fills them from business.yaml — empty = section hidden.
-  reviews: [] as { name: string; car: string; text: string }[],
+  reviews: [] as { name: string; car: string; text: string; service?: string; date?: string }[],
   awards: [] as string[],
   brands: [] as string[],
   // Media (P4): shape must match every niche's site-config (the build

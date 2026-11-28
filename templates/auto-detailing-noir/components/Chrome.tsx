@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { site } from '@/site-config';
 import { ArrowIcon } from './ui';
 import { MobileMenu } from './MobileMenu';
+import { MotionToggle } from './motion';
 
 const NAV = [
   { href: '/services', label: 'Services' },
@@ -20,7 +21,7 @@ function Logo() {
         {site.logo}
       </span>
       <span className="min-w-0 leading-tight">
-        <span className="font-display block max-w-[11rem] truncate text-sm text-white sm:max-w-none sm:overflow-visible sm:whitespace-normal sm:text-base">{site.name}</span>
+        <span className="font-display block max-w-[12rem] text-sm text-white line-clamp-2 sm:max-w-none sm:line-clamp-none sm:text-base">{site.name}</span>
         <span className="block text-xs font-bold uppercase tracking-[0.25em] text-slate-300">
           {site.serviceLabel}
         </span>
@@ -117,9 +118,12 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-white/10">
-          <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-slate-400">
-            © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
-          </p>
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3">
+            <p className="py-2 text-xs text-slate-400">
+              © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
+            </p>
+            <MotionToggle />
+          </div>
         </div>
       </div>
     </footer>

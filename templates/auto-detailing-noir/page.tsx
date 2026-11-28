@@ -75,7 +75,7 @@ export default function Home() {
             <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-4xl">
               <span className="text-accent-grad">Why</span> {site.name}?
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200">
               We walk you through every step before we start — what your paint
               needs, which products we use and why. You approve a fixed price up
               front, and your car stays in our climate-controlled indoor studio
@@ -254,7 +254,8 @@ export default function Home() {
             <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
               Serving <span className="text-accent-grad">{site.area}</span> and nearby
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">{site.address}</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-200">{site.address}</p>
+            <p className="mt-1 text-sm font-semibold text-white">Open {site.hoursShort}</p>
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {site.neighbourhoods.map((n) => (
                 <li key={n} className="flex items-center gap-2 text-sm text-slate-200">
@@ -277,6 +278,7 @@ export default function Home() {
             {FAQ_ITEMS.map((f, i) => (
               <details
                 key={f.q}
+                name="faq"
                 open={i === 0}
                 className="group rounded-xl border border-white/10 bg-[var(--noir-panel)] open:border-[var(--accent)]/50"
               >
