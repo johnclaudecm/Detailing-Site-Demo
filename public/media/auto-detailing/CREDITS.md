@@ -18,3 +18,9 @@ Downloaded 2026-11-22. Per-lead sites replace these via `sitebuilder media`.
 
 Before/after slider: `compare-before.jpg` (salted) and `compare-after.jpg`
 (detailed) are the same framing, so the two halves line up.
+
+Hero video: `hero.mp4` is Pexels video 6159205 (supplied by John 2026-11-28),
+re-encoded to 720p / no audio / faststart, baked as a ping-pong loop
+(forward 0→414, then reversed 413→1, so `loop` has no jump; ~2.4 MB). `hero-video-poster.jpg`
+is its 5s frame — shown until the video starts. `hero.jpg` (old still) is
+kept as a spare.

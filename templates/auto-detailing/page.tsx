@@ -84,6 +84,7 @@ export default function Home() {
         ctaLabel={site.ctaOnline}
         ctaHref="#book"
         secondaryCtaLabel={`Call ${site.phone}`}
+        videoSrc={site.media.heroVideo}
         posterSrc={site.media.heroPoster}
       />
       <ProductLogos />

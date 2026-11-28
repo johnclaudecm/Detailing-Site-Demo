@@ -42,7 +42,8 @@ export const site = {
   // media` swaps in the lead's own photos. gallery[] order matches the
   // PHOTOS slot list in pages/gallery.tsx.
   media: {
-    heroPoster: '/media/auto-detailing/hero.jpg',
+    heroVideo: '/media/auto-detailing/hero.mp4',
+    heroPoster: '/media/auto-detailing/hero-video-poster.jpg',
     compareBefore: '/media/auto-detailing/compare-before.jpg',
     compareAfter: '/media/auto-detailing/compare-after.jpg',
     gallery: [

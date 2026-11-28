@@ -43,6 +43,7 @@ export const site = {
   // type-checks ALL templates against the ACTIVE config). auto-repair has no
   // stock library yet — `sitebuilder media` fills these when it does.
   media: {
+    heroVideo: '',
     heroPoster: '',
     compareBefore: '',
     compareAfter: '',
