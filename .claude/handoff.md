@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (round 4 done)
+**Updated:** 2026-11-28 (round 6 done)
 **Resume mode:** pickup
 **Engine:** none (freeform build — noir template critique rounds)
 
@@ -38,16 +38,14 @@ Verified in browser: Sunday refused, min=today, unsure→call link, motion persi
 NEXT: optional round-5 re-score (2 Sonnet critics), or move on (light templates / P8 / first lead).
 Still parked: real lead delivery (booking backend) — owner decision.
 
-## Round 6 list (round 5 scores: sales 8.5 → 8.7, design 7.8 → 8.3) — awaiting John's pick
-E. Real slots (BookingFlow.tsx SLOTS): filter by weekday from site.hours (Sat opens 9 → no 8 AM),
-   hide past slots when date = today; "Preferred drop-off time" for deposit packages; running
-   "Your price: $X + HST" line from step 2 on (deposit when it applies); "Need it today? Call" in step 4.
-F. Desktop scale: hero h1 lg:text-6xl, tagline lg:text-xl, price/hours lg:text-base, lg:max-w-2xl;
-   pricing titles min-h so PPF's 2-line title doesn't drop its price row.
-G. Polish: sticky-bar 📞 → SVG; pause button inline with the hours line on phones; inactive
-   booking step circles slate-400 → bg-white/15 text-slate-200; footer © slate-300; marquee ⬢
-   separators; "Not sure" skips the size step; insured/warranty line beside pricing/booking CTA.
-Stale: radios already accent-coloured; sticky-bar number "clipped" = Next dev badge overlap.
+## Round 6 DONE (commit c92a9f9; scores before it: sales 8.7, design 8.3)
+E slots from site.hours per weekday + past times hidden today, drop-off wording, running price,
+'Need it today? Call'; F hero 56px + aligned pricing rows ('Paid at pickup' line); G SVG phone icon,
+pause level with hours on phones, step-circle contrast, marquee gems, 'Not sure' skips size, trust line.
+Verified in browser (Tue 8 slots, Sat from 9, Sun refused, today 3–4 PM at 2 PM; prices aligned;
+375px no overflow). Build green ×3.
+NEXT: optional round-7 re-score, or move on: light-template critique fixes / P8 / first real lead.
+Real lead delivery (booking backend) still parked — owner decision.
 
 ## Pending decisions (owner must answer)
 - Real owner portrait + own before/after photos come per lead (stock owner shot reads as "team").
