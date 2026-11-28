@@ -29,7 +29,7 @@ function Track({ items, dir, tone }: { items: string[]; dir: 'left' | 'right'; t
 /** `decorative`: a repeat copy — hidden from screen readers so the list isn't read twice. */
 export function Ribbons({ decorative = false }: { decorative?: boolean }) {
   return (
-    <section aria-hidden={decorative || undefined} className="relative h-32 overflow-hidden bg-black sm:h-72">
+    <section aria-hidden={decorative || undefined} className="relative h-32 overflow-hidden bg-black sm:h-64">
       <div className="absolute inset-x-[-10%] top-1/2 -translate-y-1/2 -rotate-3 [--marquee-speed:28s]">
         <div className="relative z-[2] bg-[var(--accent)] text-black">
           <Track items={TOP} dir="left" tone="accent" />

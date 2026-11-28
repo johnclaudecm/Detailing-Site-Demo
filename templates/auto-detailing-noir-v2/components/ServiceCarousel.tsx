@@ -72,10 +72,10 @@ export function ServiceCarousel() {
               decoding="async"
               className="h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
               <span>
-                <span className="font-display block text-xs text-white">{c.label}</span>
+                <span className="font-display block text-sm text-white">{c.label}</span>
                 <span className="mt-1.5 block text-sm font-semibold text-[var(--accent)]">{c.price}</span>
               </span>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-black transition-transform duration-200 group-hover:rotate-45">
