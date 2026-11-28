@@ -1,2 +1,2 @@
 // Active template homepage — see templates/README.md to switch niches.
-export { default } from '@template/auto-detailing/page';
+export { default } from '@template/auto-detailing-noir/page';

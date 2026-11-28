@@ -1,0 +1,83 @@
+/* auto-detailing-noir — template-only styles (imported by ./layout.tsx).
+   Tailwind utilities do most of the work; this file holds what utilities
+   can't: fonts, keyframes, the hex pattern and the reveal states. */
+
+.noir {
+  --noir-bg: #050607;
+  --noir-panel: #0d1012;
+  --noir-line: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background: var(--noir-bg);
+  color: #e5e7eb;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Two-tone headline accent */
+.text-accent-grad {
+  background: linear-gradient(90deg, var(--accent), #a7f3d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hex grid background (SVG tile, accent-tinted strokes) */
+.hex-bg {
+  background-color: var(--noir-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64l28 16v17M28 64 0 80v17' fill='none' stroke='%232dd4bf' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='0' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='64' r='2.2' fill='%232dd4bf' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+
+/* ---- Crossed ribbons: each track holds the item list twice and slides
+   exactly one copy (-50%), so the loop is seamless. ---- */
+@keyframes noir-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes noir-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-left {
+  animation: noir-marquee-left var(--marquee-speed, 38s) linear infinite;
+}
+.marquee-right {
+  animation: noir-marquee-right var(--marquee-speed, 38s) linear infinite;
+}
+
+/* ---- Scroll reveal (toggled by components/Reveal.tsx) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Soft accent glow used behind panels */
+.noir-glow {
+  background: radial-gradient(60% 60% at 80% 100%, rgba(45, 212, 191, 0.28), transparent 70%);
+}
+
+/* Hide native scrollbar on snap carousels */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-left,
+  .marquee-right {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

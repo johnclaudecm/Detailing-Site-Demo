@@ -38,6 +38,11 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Proof (noir-style templates show these; light templates ignore them).
+  // `populate` fills them from business.yaml — empty = section hidden.
+  reviews: [] as { name: string; car: string; text: string }[],
+  awards: [] as string[],
+  brands: [] as string[],
   // Media (P4): stock fallback from public/media/<niche>/ — P6 / `sitebuilder
   // media` swaps in the lead's own photos. gallery[] order matches the
   // PHOTOS slot list in pages/gallery.tsx.

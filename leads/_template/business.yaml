@@ -7,6 +7,9 @@ phone: ''
 address: ''
 area: ''
 city: ''
+# template = design folder in templates/ (`sitebuilder templates`);
+# niche comes from that template's config (exclusivity key).
+template: ''
 niche: ''
 rating: 0
 reviewCount: 0
@@ -24,6 +27,12 @@ license: ''
 # opening year → site.established
 established: 0
 neighbourhoods: []
+# Proof → site.reviews / awards / brands. ONLY real, verifiable items —
+# blank clears the template's demo proof and hides the section.
+# reviews: [{ name: 'Priya S.', car: 'Tesla Model Y', text: '…' }]
+reviews: []
+awards: []
+brands: []
 # Marketing copy → site.tagline / description / eyebrow / headline / ...
 copy:
   logo: '' # emoji → site.logo (niche default if empty)

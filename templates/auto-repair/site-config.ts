@@ -39,6 +39,11 @@ export const site = {
     facebook: '#',
     instagram: '#',
   },
+  // Proof (noir-style templates show these; light templates ignore them).
+  // `populate` fills them from business.yaml — empty = section hidden.
+  reviews: [] as { name: string; car: string; text: string }[],
+  awards: [] as string[],
+  brands: [] as string[],
   // Media (P4): shape must match every niche's site-config (the build
   // type-checks ALL templates against the ACTIVE config). auto-repair has no
   // stock library yet — `sitebuilder media` fills these when it does.

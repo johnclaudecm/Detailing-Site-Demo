@@ -3,7 +3,8 @@
 //   new       (P5) create lead folder from niche template + exclusivity check
 //   list      (P5) show all leads + claimed niche/city/area
 //   deploy    (P5) point src/ at the lead → build → one Vercel project per lead
-//   demo      (P5) point src/ back at the template demo (no lead active)
+//   demo      (P5) point src/ back at a template demo: `demo <template>` (no lead active)
+//   templates      list template names (folder = name; config `niche` = exclusivity)
 //   media     (P4) stock fallback → fills media fields (social fetch next)
 //   populate  (P6) sync business.yaml (filled by Claude) → lead site-config VALUES
 //   import    (P8) TeamLeadHub CSV/Excel import (deferred)
@@ -23,7 +24,7 @@ import { parse as parseYaml, parseDocument } from 'yaml';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const COMMANDS = ['new', 'list', 'deploy', 'demo', 'media', 'populate', 'import'];
+const COMMANDS = ['new', 'list', 'deploy', 'demo', 'templates', 'media', 'populate', 'import'];
 const WIN = process.platform === 'win32';
 
 // ---------- helpers -----------------------------------------------------
@@ -88,6 +89,16 @@ function templateConfig(niche) {
 
 // spawnSync + shell:true + args array = DEP0190 warning on Windows; join the
 // command ourselves instead. Args we pass are fixed strings or regex-validated.
+// Template FOLDER = template name (e.g. auto-detailing-noir); its config's
+// `niche` (e.g. auto-detailing) drives exclusivity. Old templates without a
+// `niche:` field use their folder name.
+function nicheOf(template) {
+  return templateConfig(template)?.niche || template;
+}
+
+// business.yaml / registry claims predating templates only carry `niche`.
+const templateOfBiz = (biz) => biz?.template || biz?.niche;
+
 function run(cmd, args) {
   const opts = { cwd: root, stdio: 'inherit' };
   if (WIN) {
@@ -107,18 +118,20 @@ function availableNiches() {
 function cmdNew(argv) {
   const f = flags(argv);
   const [leadId] = f._;
-  const { niche, city } = f;
+  const template = f.template || f.niche;
+  const { city } = f;
   const area = f.area || city;
-  if (!leadId || !niche || !city) {
-    fail('usage: sitebuilder new <lead-id> --niche <niche> --city <city> [--area <area>]');
+  if (!leadId || !template || !city) {
+    fail('usage: sitebuilder new <lead-id> --template <name> --city <city> [--area <area>]');
   }
   if (!/^[a-z0-9][a-z0-9-]*$/.test(leadId)) {
     fail('lead-id must be kebab-case: a-z, 0-9, dashes');
   }
-  const tplSite = resolve(root, 'templates', niche, 'site-config.ts');
+  const tplSite = resolve(root, 'templates', template, 'site-config.ts');
   if (!existsSync(tplSite)) {
-    fail(`no template at templates/${niche}/ — available: ${availableNiches().join(', ')}`);
+    fail(`no template at templates/${template}/ — available: ${availableNiches().join(', ')}`);
   }
+  const niche = nicheOf(template);
   const leadDir = resolve(root, 'leads', leadId);
   if (existsSync(leadDir)) fail(`leads/${leadId}/ already exists`);
 
@@ -141,6 +154,7 @@ function cmdNew(argv) {
   if (!existsSync(businessSrc)) fail('leads/_template/business.yaml is missing');
   let business = readText(businessSrc);
   business = business
+    .replace(/^template:.*$/m, `template: ${template}`)
     .replace(/^niche:.*$/m, `niche: ${niche}`)
     .replace(/^city:.*$/m, `city: ${city}`)
     .replace(/^area:.*$/m, `area: ${area}`);
@@ -149,12 +163,13 @@ function cmdNew(argv) {
   // Lead site-config: copy of the niche template's. The template file stays
   // the demo + SHAPE source of truth; P6 rewrites the lead copy's values.
   const header =
-    `// Lead ${leadId} — copied from templates/${niche}/site-config.ts by \`sitebuilder new\`.\n` +
+    `// Lead ${leadId} — copied from templates/${template}/site-config.ts by \`sitebuilder new\`.\n` +
     '// P6 (populate) rewrites the VALUES; keep the SHAPE identical to the template.\n';
   writeFileSync(join(leadDir, 'site-config.ts'), header + readText(tplSite));
 
   claims.push({
     niche: norm(niche),
+    template,
     city: norm(city),
     area: norm(area),
     lead: leadId,
@@ -162,12 +177,12 @@ function cmdNew(argv) {
   });
   writeClaims(claims);
 
-  console.log(`created leads/${leadId}/ (business.yaml + site-config.ts from ${niche})`);
+  console.log(`created leads/${leadId}/ (business.yaml + site-config.ts from template ${template})`);
   console.log(`registry: claimed ${niche} / ${area} for '${leadId}'`);
   console.log('next:');
   console.log(`  1. fill leads/${leadId}/business.yaml (facts + copy — Claude does this from your list)`);
   console.log(`  2. sitebuilder populate ${leadId}    # sync business.yaml → site-config values`);
-  console.log(`  3. sitebuilder media ${leadId} --niche ${niche}   # stock photos`);
+  console.log(`  3. sitebuilder media ${leadId}   # stock photos from public/media/${template}/`);
   console.log(`  4. sitebuilder deploy ${leadId} --no-vercel        # build gate`);
 }
 
@@ -177,16 +192,17 @@ function cmdList() {
   const claims = readClaims();
   if (!claims.length) {
     console.log('no leads yet.');
-    console.log('usage: sitebuilder new <lead-id> --niche <niche> --city <city>');
+    console.log('usage: sitebuilder new <lead-id> --template <name> --city <city>');
     return;
   }
-  const header = ['LEAD', 'NICHE', 'AREA', 'CITY', 'NAME', 'DEPLOYED', 'DIR'];
+  const header = ['LEAD', 'NICHE', 'TEMPLATE', 'AREA', 'CITY', 'NAME', 'DEPLOYED', 'DIR'];
   const rows = claims.map((c) => {
     const dir = existsSync(resolve(root, 'leads', c.lead));
     const biz = readYaml(resolve(root, 'leads', c.lead, 'business.yaml'));
     return [
       String(c.lead ?? ''),
       String(c.niche ?? ''),
+      String(c.template ?? c.niche ?? ''),
       String(c.area ?? ''),
       String(c.city ?? ''),
       String(biz?.name || ''),
@@ -205,10 +221,14 @@ function cmdList() {
 
 // ---------- deploy ------------------------------------------------------
 
-// Keep the 5 switch spots (templates/README.md) on the target niche.
+// Keep the 6 switch spots (templates/README.md) on the target TEMPLATE.
 function switchNiche(niche, accent) {
   const c = '// Active template';
   const shims = [
+    ['src/app/layout.tsx', `// Active template layout — see templates/README.md to switch templates.
+import './globals.css';
+export { default, metadata, viewport } from '@template/${niche}/layout';
+`],
     ['src/app/page.tsx', `${c} homepage — see templates/README.md to switch niches.\nexport { default } from '@template/${niche}/page';\n`],
     ['src/app/services/page.tsx', `${c} stock page — see templates/README.md to switch niches.\nexport { default, metadata } from '@template/${niche}/pages/services';\n`],
     ['src/app/gallery/page.tsx', `${c} stock page — see templates/README.md to switch niches.\nexport { default, metadata } from '@template/${niche}/pages/gallery';\n`],
@@ -256,11 +276,12 @@ function cmdDeploy(argv) {
   }
 
   const biz = readYaml(join(leadDir, 'business.yaml')) || {};
-  const niche = biz.niche;
-  if (!niche) fail(`leads/${leadId}/business.yaml has no 'niche' field`);
-  const cfg = templateConfig(niche);
-  if (!cfg) fail(`templates/${niche}/template.config.yaml not found`);
-  if (!cfg.accent) fail(`templates/${niche}/template.config.yaml has no accent`);
+  const template = templateOfBiz(biz);
+  if (!template) fail(`leads/${leadId}/business.yaml has no 'template' (or 'niche') field`);
+  const cfg = templateConfig(template);
+  if (!cfg) fail(`templates/${template}/template.config.yaml not found`);
+  if (!cfg.accent) fail(`templates/${template}/template.config.yaml has no accent`);
+  const niche = cfg.niche || template;
 
   // Registry: make sure this lead's claim exists (be forgiving if edited out).
   let claims = readClaims();
@@ -275,6 +296,7 @@ function cmdDeploy(argv) {
     }
     claims.push({
       niche: norm(niche),
+      template,
       city: norm(biz.city),
       area: norm(area),
       lead: leadId,
@@ -284,8 +306,8 @@ function cmdDeploy(argv) {
     console.log(`registry: added missing claim for ${leadId}`);
   }
 
-  console.log(`[1/4] src/ → ${niche} (accent ${cfg.accent})`);
-  switchNiche(niche, cfg.accent);
+  console.log(`[1/4] src/ → ${template} (accent ${cfg.accent})`);
+  switchNiche(template, cfg.accent);
 
   console.log(`[2/4] src/site-config.ts → @lead/${leadId}/site-config`);
   writeFileSync(
@@ -341,10 +363,16 @@ function cmdDeploy(argv) {
 
 // ---------- demo --------------------------------------------------------
 
-function cmdDemo() {
+function cmdDemo(argv) {
+  const [wanted] = flags(argv)._;
+  if (wanted) {
+    const cfg = templateConfig(wanted);
+    if (!cfg) fail(`no template '${wanted}' — available: ${availableNiches().join(', ')}`);
+    switchNiche(wanted, cfg.accent);
+  }
   const m = readText(resolve(root, 'src/app/page.tsx')).match(/@template\/([\w-]+)\//);
   const niche = m?.[1];
-  if (!niche) fail('could not detect the active niche from src/app/page.tsx');
+  if (!niche) fail('could not detect the active template from src/app/page.tsx');
   writeFileSync(
     resolve(root, 'src/site-config.ts'),
     `// ACTIVE TEMPLATE DEMO — ${niche}.\n` +
@@ -356,15 +384,29 @@ function cmdDemo() {
   console.log(`src/site-config.ts → @template/${niche}/site-config (demo, no lead active)`);
 }
 
+// ---------- templates ----------------------------------------------------
+
+function cmdTemplates() {
+  const active = readText(resolve(root, 'src/app/page.tsx')).match(/@template\/([\w-]+)\//)?.[1];
+  for (const t of availableNiches()) {
+    const cfg = templateConfig(t) || {};
+    const demo = readText(resolve(root, 'templates', t, 'site-config.ts')).match(/^\s*name:\s*'([^']*)'/m)?.[1] ?? '';
+    console.log(`${t === active ? '*' : ' '} ${t.padEnd(22)} niche: ${String(cfg.niche || t).padEnd(16)} demo: ${demo}`);
+    if (cfg.name) console.log(`    ${cfg.name}`);
+  }
+  console.log('');
+  console.log('* = active in src/. Switch: sitebuilder demo <template>');
+}
+
 // ---------- media (P4) --------------------------------------------------
 
 function cmdMedia(argv) {
   const f = flags(argv);
   const [leadId] = f._;
-  const niche = f.niche;
-  if (!leadId || !niche) {
-    fail('usage: sitebuilder media <lead-id> --niche <niche>');
-  }
+  if (!leadId) fail('usage: sitebuilder media <lead-id> [--template <name>]');
+  const niche =
+    f.template || f.niche || templateOfBiz(readYaml(resolve(root, 'leads', leadId, 'business.yaml')));
+  if (!niche) fail(`leads/${leadId}/business.yaml has no 'template' — pass --template <name>`);
   const stockDir = resolve(root, 'public/media', niche);
   const outDir = resolve(root, 'public/media', leadId);
   const yamlPath = resolve(root, 'leads', leadId, 'business.yaml');
@@ -437,6 +479,11 @@ const POPULATE_MAP = [
   ['email', 'email', 'always'],
   ['license', 'licence', 'always'],
   ['social', 'social', 'always'],
+  // Proof — 'always': blank in business.yaml clears the template's DEMO
+  // reviews/awards/brands, so a real lead never ships fake proof.
+  ['reviews', 'reviews', 'always'],
+  ['awards', 'awards', 'always'],
+  ['brands', 'brands', 'always'],
   ['copy.logo', 'logo', 'ifset'],
   ['copy.serviceLabel', 'serviceLabel', 'ifset'],
 ];
@@ -590,8 +637,8 @@ function cmdPopulate(argv) {
       );
     }
   }
-  const niche = biz.niche;
-  if (!niche) fail(`leads/${leadId}/business.yaml has no 'niche' field`);
+  const niche = templateOfBiz(biz); // template folder (name kept for messages)
+  if (!niche) fail(`leads/${leadId}/business.yaml has no 'template' (or 'niche') field`);
   const tplPath = resolve(root, 'templates', niche, 'site-config.ts');
   if (!existsSync(tplPath)) fail(`templates/${niche}/site-config.ts not found`);
   let tplSrc = readText(tplPath);
@@ -605,6 +652,7 @@ function cmdPopulate(argv) {
   if (!biz.email) biz.email = '';
   if (!biz.license) biz.license = '';
   if (!biz.social || typeof biz.social !== 'object') biz.social = {};
+  for (const k of ['reviews', 'awards', 'brands']) if (!Array.isArray(biz[k])) biz[k] = [];
 
   // 2. Required fields — refuse to publish a half-filled lead.
   const missing = [];
@@ -624,6 +672,14 @@ function cmdPopulate(argv) {
     if (!h || typeof h.days !== 'string' || typeof h.time !== 'string') {
       fail(`hoursDetailed entries must be { days, time } strings — got ${JSON.stringify(h)}`);
     }
+  }
+  for (const r of biz.reviews) {
+    if (!r || ['name', 'car', 'text'].some((x) => typeof r[x] !== 'string')) {
+      fail(`reviews entries must be { name, car, text } strings — got ${JSON.stringify(r)}`);
+    }
+  }
+  for (const k of ['awards', 'brands']) {
+    for (const x of biz[k]) if (typeof x !== 'string') fail(`${k} entries must be strings — got ${JSON.stringify(x)}`);
   }
   if (!Array.isArray(biz.neighbourhoods)) fail('neighbourhoods must be a list of strings');
   for (const n of biz.neighbourhoods) {
@@ -672,8 +728,11 @@ function cmdPopulate(argv) {
     }
     const span = findValueSpan(src, k);
     if (!span) fail(`leads/${leadId}/site-config.ts has no '${k}' key after healing — unexpected file layout`);
-    const lit = tsLiteral(v, 2);
-    if (src.slice(span.start, span.end) === lit) continue;
+    const old = src.slice(span.start, span.end);
+    // keep a trailing `as Type[]` cast (reviews/awards/brands stay typed when empty)
+    const castAt = old.lastIndexOf('] as ');
+    const lit = tsLiteral(v, 2) + (castAt >= 0 ? old.slice(castAt + 1) : '');
+    if (old === lit) continue;
     reps.push({ k, y, span, lit, old: src.slice(span.start, span.end) });
   }
   reps.sort((a, b) => b.span.start - a.span.start);
@@ -701,7 +760,7 @@ function cmdPopulate(argv) {
   for (const n of notes) console.log(`note: ${n}`);
   for (const w of warns) console.log(`warn: ${w}`);
   if (!existsSync(resolve(root, 'public/media', leadId))) {
-    console.log(`next: sitebuilder media ${leadId} --niche ${niche}   # stock photos`);
+    console.log(`next: sitebuilder media ${leadId}   # stock photos`);
   }
   console.log(`then: sitebuilder deploy ${leadId} --no-vercel       # build gate`);
 }
@@ -713,10 +772,11 @@ const [, , cmd, ...argv] = process.argv;
 if (!cmd || !COMMANDS.includes(cmd)) {
   console.log('usage: sitebuilder <command> [args]');
   console.log('commands:', COMMANDS.join(', '));
-  console.log('  new <lead-id> --niche <n> --city <c> [--area <a>]   create lead + claim');
+  console.log('  new <lead-id> --template <t> --city <c> [--area <a>] create lead + claim (one per niche/area)');
+  console.log('  templates                                           list template names + niche');
   console.log('  list                                                show leads + claims');
   console.log('  deploy <lead-id> [--no-vercel] [--no-build]         build + Vercel');
-  console.log('  demo                                                back to template demo');
+  console.log('  demo [template]                                     switch src/ to a template demo');
   console.log('  populate <lead-id>                                  business.yaml → site-config values');
   process.exit(cmd ? 1 : 0);
 }
@@ -728,7 +788,9 @@ if (cmd === 'new') {
 } else if (cmd === 'deploy') {
   cmdDeploy(argv);
 } else if (cmd === 'demo') {
-  cmdDemo();
+  cmdDemo(argv);
+} else if (cmd === 'templates') {
+  cmdTemplates();
 } else if (cmd === 'media') {
   cmdMedia(argv);
 } else if (cmd === 'populate') {
