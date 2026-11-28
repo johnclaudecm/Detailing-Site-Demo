@@ -1,4 +1,4 @@
-# HANDOFF — Noir V2 S3 done; S4 finish NEXT
+# HANDOFF — Noir V2 scored 8.4/8.4; critique fixes NEXT
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ██████████████░░   85%   ← NOW: S4 (motion, focus, builds, re-score)
+🔄 —   Noir V2 (HQD finish)      ███████████████░   92%   ← NOW: pick + apply fixes from docs/noir-v2-critique-r1.md
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

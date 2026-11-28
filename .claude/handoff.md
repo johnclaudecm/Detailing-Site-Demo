@@ -1,6 +1,6 @@
 # Session handoff
 
-**Updated:** 2026-11-28 (S3 done: extras + stock pages restyled)
+**Updated:** 2026-11-28 (S4 checks done; V2 scored 8.4/8.4; fixes pending John's pick)
 **Resume mode:** pickup
 **Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
 
@@ -36,8 +36,13 @@ no glow), clip-hex chips (stats markers, booking steps, FAQ +, slider handle, Mo
 old teal `#2dd4bf` gone from theme.css (hex tile + `.noir-glow` follow V2 teal), owner photo = `clip-card` + HexCluster,
 `PageHeader` = hex + slant bottom. Verified: tsc + build green, 375px no overflow on all 5 pages, Pricing → booking add-ons
 at $299.
-**Next: S4** — `prefers-reduced-motion` check in a real browser, keyboard focus on every control, `npm run build` for all
-4 templates, then re-score with the 2 Sonnet critics (tell John first: 2 agents, Sonnet).
+S4 DONE except fixes (7f1f069): focus rings never clipped (hex clip moved to inner spans, inset ring on carousel
+cards), reduced motion also stops scroll-behavior/JS smooth scroll/hover zoom; all 4 templates tsc + build green.
+Re-scored with 2 Sonnet critics: **sales 8.4 (V1 8.7), design 8.4 (V1 8.3)**. Merged, code-verified list:
+`docs/noir-v2-critique-r1.md` (11 items, Q/B tagged).
+**Next:** John picks which items to fix → implement in grouped commits → re-run critics.
+Throwaway preview worktree `../_noirv2-preview` may still exist (node_modules is a junction: `cmd /c rmdir` it before
+`git worktree remove --force`).
 To preview: build in a throwaway worktree (copy the uncommitted template folder in) (junction node_modules, `node cli/sitebuilder.mjs demo auto-detailing-noir-v2`,
 `npx next build --webpack`), serve `out/` (sub-pages are `/services.html` etc.) with `python -m http.server 3101 -d out` (4173 is taken; `next start` fails on
 output: export). Hidden Browser pane can't show :hover — check hover rules via JS.
