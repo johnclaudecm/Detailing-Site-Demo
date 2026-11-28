@@ -21,13 +21,13 @@ exactly, with OUR words, photos, logo and brand names (HQD is a real business; n
 ## The exact next action
 S1 recon is DONE: `docs/reference/hqd/SPEC.md` (17 effects with measured values) + screenshots.
 **Next: S2 scaffold** `templates/auto-detailing-noir-v2/` as a copy of V1 (see `docs/noir-v2-plan.md`),
-then S3 build section by section from SPEC.md. Open question for John: HQD's gallery swaps every
-3 s (he remembered 4 s); SPEC defaults to 3 s.
+then S3 build section by section from SPEC.md. Gallery = 4 s (John chose, over HQD's 3 s).
 
 ## Pending decisions (owner must answer)
 - none for S1. Ask John before adding any npm dependency during S3.
 
 ## Decisions already made (John, 2026-11-28)
+- Gallery rotates every 4 s (HQD is 3 s; John kept 4).
 - Bouncing logo → our own faceted **shield** in accent teal (not HQD's logo).
 - Keep fixed prices, booking, FAQ, before/after slider, stats bar, restyled to HQD's look.
 - Photos → dark Pexels stock (lead photos later, same filenames).
