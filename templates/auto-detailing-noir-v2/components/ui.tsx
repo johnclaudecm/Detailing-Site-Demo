@@ -53,9 +53,9 @@ export function ShieldLogo({ className = 'h-10 w-10' }: { className?: string }) 
 }
 
 /** Eyebrow pill with the travelling teal border arc (SPEC #1; CSS in theme.css). */
-export function Pill({ children }: { children: React.ReactNode }) {
+export function Pill({ children, spin = false }: { children: React.ReactNode; spin?: boolean }) {
   return (
-    <span className="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-100">
+    <span className={`eyebrow-pill${spin ? ' spin' : ''} inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-100`}>
       <span className="text-[var(--accent)]" aria-hidden>✦</span>
       {children}
     </span>

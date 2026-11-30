@@ -105,7 +105,8 @@ section:hover .marquee-right,
 
 .noir { --noir-card: #1a1a1a; --noir-glass: rgba(30, 30, 30, 0.78); /* dark enough for slate text over any lead photo */ }
 
-/* #1 Eyebrow pill: crisp teal arc travels around the border (conic ring, no glow). */
+/* #1 Eyebrow pill: crisp teal arc on the border (conic ring, no glow). Static by default;
+   only `.eyebrow-pill.spin` (the hero pill) travels — critique r4 #7. */
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes noir-rotate-border { to { --angle: 360deg; } }
 .eyebrow-pill {
@@ -125,9 +126,10 @@ section:hover .marquee-right,
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  animation: noir-rotate-border 3s linear infinite;
   pointer-events: none;
 }
+.eyebrow-pill:not(.spin) { --angle: 45deg; }
+.eyebrow-pill.spin::before { animation: noir-rotate-border 3s linear infinite; }
 
 /* #2-4, #15 Flat-top hexagon (button chips, social icons, scroll button). */
 .clip-hex { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
@@ -159,7 +161,8 @@ section:hover .marquee-right,
   80% { transform: translateY(0); }
   90% { transform: translateY(-4px); }
 }
-.bounce-loop { animation: noir-bounce 3s ease infinite; transform-origin: center bottom; }
+/* Plays once when its Reveal wrapper scrolls in (critique r4 #7: no endless bounce). */
+.is-visible > .bounce-once { animation: noir-bounce 1.6s ease 0.5s 1 both; transform-origin: center bottom; }
 
 /* #6 Header float-in, played once on load. */
 @keyframes noir-float-in { from { opacity: 0; transform: translateY(var(--float-from, -30px)); } }
@@ -169,10 +172,10 @@ section:hover .marquee-right,
 .hero-wash { background: linear-gradient(180deg, #000 75%, var(--accent) 100%); }
 
 .motion-paused .eyebrow-pill::before,
-.motion-paused .bounce-loop { animation-play-state: paused; }
+.motion-paused .bounce-once { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }   /* globals.css sets smooth for every template */
   .eyebrow-pill::before { animation: none; --angle: 45deg; }
-  .bounce-loop, .float-in { animation: none; }
+  .is-visible > .bounce-once, .float-in { animation: none; }
 }

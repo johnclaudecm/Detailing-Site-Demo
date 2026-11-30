@@ -9,7 +9,8 @@ import { BeforeAfter } from './components/BeforeAfter';
 import { BookingFlow } from './components/BookingFlow';
 import { Reveal } from './components/Reveal';
 import { RotatingGallery } from './components/RotatingGallery';
-import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo, SocialHexRow } from './components/ui';
+import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo } from './components/ui';
+import { PACKAGES, money } from './components/packages';
 
 const FAQ_ITEMS = [
   {
@@ -41,7 +42,7 @@ const FAQ_ITEMS = [
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 // Section rhythm: black → panel → hex alternate so the long scroll changes
-// pace. Order: proof → services → prices → why us → book → results → people → FAQ.
+// pace. Order: proof → services → prices → why us (+ awards) → book → results → people → area → FAQ → Book/Call.
 export default function Home() {
   return (
     <main className="bg-black">
@@ -94,21 +95,31 @@ export default function Home() {
             <h3 className="font-display mt-8 text-sm text-white sm:text-base">
               {site.area}’s ceramic & PPF destination
             </h3>
+            {/* r4 #8: the lead's awards live here (no separate recognition section); generic points when blank */}
             <ul className="mt-4 grid gap-3 text-sm text-slate-200 sm:grid-cols-2">
-              {[
-                'Fixed prices — approved before we start',
-                'Indoor, climate-controlled curing',
-                'Certified coating installers',
-                'Express details, often same-day',
-              ].map((t) => (
+              {(site.awards.length > 0
+                ? site.awards.map((a) => a.split(' — ')[0])
+                : [
+                    'Fixed prices — approved before we start',
+                    'Indoor, climate-controlled curing',
+                    'Certified coating installers',
+                    'Express details, often same-day',
+                  ]
+              ).map((t) => (
                 <li key={t} className="flex items-center gap-3">
                   <CheckIcon className="h-5 w-5 shrink-0 text-[var(--accent)]" />
                   {t}
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <CtaButton href="#book">{site.ctaOnline}</CtaButton>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.address}`)}`}
+                className="inline-block py-3 text-sm font-semibold text-[var(--accent)] underline underline-offset-4"
+              >
+                Check our Google reviews
+              </a>
             </div>
           </Reveal>
         </div>
@@ -190,69 +201,6 @@ export default function Home() {
         </section>
       )}
 
-      {/* Recognition — SPEC #11 "window": fixed photo, slanted glass panel + photo card */}
-      {site.awards.length > 0 && (
-        <section
-          className="window-bg clip-window px-4 py-24 sm:py-32"
-          style={{ backgroundImage: `url(${site.media.gallery[5] ?? site.media.heroPoster})` }}
-        >
-          <div className="relative mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[1.45fr_1fr]">
-            <Reveal className="glass-panel clip-panel px-6 py-14 sm:px-12 sm:py-16">
-              <Pill>A record you can check</Pill>
-              <h2 className="font-display mt-5 break-words text-balance text-2xl leading-tight text-white sm:text-3xl">
-                {site.name} is <span className="text-[var(--accent)]">recognized across</span> {site.city}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-200">
-                Since {site.established} we have set the standard for detailing and protection in {site.area}.
-              </p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {site.awards.map((a) => (
-                  <li key={a} className="flex items-start gap-2.5 text-sm text-slate-100">
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                    {a.split(' — ')[0]}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.address}`)}`}
-                className="mt-6 inline-block py-3 text-sm font-semibold text-[var(--accent)] underline underline-offset-4"
-              >
-                Check our Google reviews
-              </a>
-            </Reveal>
-            <Reveal delay={120} className="relative hidden lg:block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={site.media.gallery[0]}
-                alt={`Finished work at ${site.name}`}
-                width={600}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="clip-card aspect-[3/4] w-full object-cover"
-              />
-              <HexCluster className="absolute -left-12 top-1/2 -translate-y-1/2" />
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* Brands — black */}
-      {site.brands.length > 0 && (
-        <section className="overflow-hidden bg-black py-12" aria-label="Products we use">
-          <p className="font-display mb-7 text-center text-xs text-slate-300">Products we trust</p>
-          <div className="marquee-pausable flex w-max marquee-left [--marquee-speed:30s]" aria-hidden>
-            {[...site.brands, ...site.brands, ...site.brands, ...site.brands].map((b, i) => (
-              <span key={i} className="flex items-center">
-                <span className="font-display px-8 text-xl tracking-wider text-white/70 sm:px-10 sm:text-2xl">{b}</span>
-                <ShieldLogo className="h-5 w-4 text-[var(--accent)]/60" />
-              </span>
-            ))}
-          </div>
-          <p className="sr-only">{site.brands.join(', ')}</p>
-        </section>
-      )}
-
       {/* Service area — SPEC #13/#14: fixed photo row, rotating gallery card, glass panel, bouncing shield */}
       <section
         className="window-bg clip-window px-4 py-24 sm:py-32"
@@ -288,7 +236,9 @@ export default function Home() {
                 <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
               </div>
             </Reveal>
-            <ShieldLogo className="bounce-loop pointer-events-none absolute -bottom-16 -right-6 hidden h-48 w-36 text-[var(--accent)] drop-shadow-[0_20px_30px_rgba(0,0,0,.6)] lg:block xl:-right-16 xl:h-60 xl:w-44" />
+            <Reveal className="pointer-events-none absolute -bottom-16 -right-6 hidden h-48 w-36 lg:block xl:-right-16 xl:h-60 xl:w-44">
+              <ShieldLogo className="bounce-once h-full w-full text-[var(--accent)] drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -315,17 +265,22 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Social — SPEC #16: title + hex icons (photo tiles dropped: they repeated the carousel); ribbons cross below */}
-      <section className="bg-black px-4 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl text-center">
-          <Pill>Follow along</Pill>
-          <h2 className="font-display mx-auto mt-5 max-w-3xl text-balance text-2xl leading-tight text-white sm:text-3xl">
-            Follow <span className="text-[var(--accent)]">{site.name}</span> on social media
+      {/* Closing CTA — r4 #6: the page ends on Book/Call, not social (icons live in the footer) */}
+      <section className="hex-bg relative overflow-hidden px-4 py-20 sm:py-24">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black" />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-balance text-2xl leading-tight text-white sm:text-4xl">
+            <span className="text-[var(--accent)]">Ready</span> when you are
           </h2>
-          <SocialHexRow className="mt-6 justify-center" />
+          <p className="mt-4 text-base text-slate-200">
+            Fixed price from {money(PACKAGES[0].prices[0])} · open {site.hoursShort}
+          </p>
+          <div className="mt-8 grid gap-3 sm:flex sm:justify-center">
+            <CtaButton href="#book">{site.ctaOnline}</CtaButton>
+            <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
+          </div>
         </div>
       </section>
-      <Ribbons decorative />
     </main>
   );
 }

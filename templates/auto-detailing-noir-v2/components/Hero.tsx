@@ -28,7 +28,7 @@ export function Hero() {
 
       <div className="mx-auto flex min-h-[70svh] max-w-7xl items-center px-4 pb-20 pt-14 lg:min-h-[78vh] lg:pb-24">
         <div className="max-w-xl lg:max-w-[46%]">
-          <Pill>{site.eyebrow}</Pill>
+          <Pill spin>{site.eyebrow}</Pill>
           <h1 className="font-display mt-6 break-words text-balance text-[1.7rem] leading-[1.15] text-white sm:text-5xl lg:text-[2.75rem]">
             <span className="text-[var(--accent)]">{lead}</span> {rest}
           </h1>
