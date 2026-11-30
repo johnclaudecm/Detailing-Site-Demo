@@ -49,7 +49,8 @@ function slotsFor(date: string): number[] {
 }
 
 
-const STEPS = ['Package', 'Size', 'Add-ons', 'Time', 'Contact'];
+// Quick path (critique r3 #9): name + phone right after the price; add-ons + time are optional extras.
+const STEPS = ['Package', 'Size', 'Contact', 'Add-ons', 'Time'];
 
 type Form = {
   packageId: string;
@@ -74,8 +75,8 @@ const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-3 text-base text-white [color-scheme:dark] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30';
 
 /**
- * (auto-detailing-noir-v2 copy, dark-styled.) Detailing booking: package → vehicle size → add-ons (fixed price) →
- * date/time → contact LAST. Shows the fixed price as you go and the
+ * (auto-detailing-noir-v2 copy, dark-styled.) Detailing booking: package → vehicle size → name + phone
+ * (can send here) → optional add-ons → optional date/time. Shows the fixed price as you go and the
  * 20% coating/PPF deposit in the summary. Static export: submit shows
  * an in-page confirmation (no backend).
  */
@@ -85,7 +86,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [dateNote, setDateNote] = useState('');
 
-  // Pricing card "Book" -> preselect package + size, jump to add-ons.
+  // Pricing card "Book" -> preselect package + size, jump straight to name + phone.
   useEffect(() => {
     const onBook = (e: Event) => {
       const { packageId, sizeIdx } = (e as CustomEvent<BookDetail>).detail;
@@ -121,10 +122,15 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
       : step === 1
         ? !!form.sizeId
         : step === 2
-          ? true // add-ons are optional
-          : step === 3
-            ? form.time === FLEX || (!!form.date && !!form.time)
-            : !!form.name && !!form.phone;
+          ? !!form.name && !!form.phone
+          : true; // add-ons + time are optional
+
+  // No full date + slot picked → 'next opening' (we text to agree a time).
+  const submit = () => {
+    if (!form.name || !form.phone) return;
+    setForm((f) => ({ ...f, time: f.date && f.time && f.time !== FLEX ? f.time : FLEX }));
+    setSubmitted(true);
+  };
 
   if (submitted) {
     return (
@@ -195,8 +201,8 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         Step {step + 1} of {STEPS.length} · {STEPS[step]}
       </p>
 
-      {/* Running price from step 2 on (step 5 has the full summary) */}
-      {step >= 1 && step <= 3 && total !== null && (
+      {/* Running price (the contact step has the full summary) */}
+      {step >= 1 && step !== 2 && total !== null && (
         <p className="mt-4 rounded-lg bg-white/[0.04] px-4 py-2.5 text-center text-sm text-slate-200">
           Your price: <strong className="text-white">{money(total)} + HST</strong>
           {deposit > 0 && <span> · 20% deposit {money(deposit)}</span>}
@@ -292,8 +298,8 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </fieldset>
       )}
 
-      {/* Step 3: add-ons (optional, fixed price) */}
-      {step === 2 && (
+      {/* Step 4: add-ons (optional, fixed price) */}
+      {step === 3 && (
         <fieldset className="mt-6">
           <legend className="text-lg font-bold text-white">
             Any add-ons?
@@ -334,15 +340,14 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </fieldset>
       )}
 
-      {/* Step 4: date + time slot */}
-      {step === 3 && (
+      {/* Step 5: date + time slot (optional) */}
+      {step === 4 && (
         <fieldset className="mt-6">
           <legend className="text-lg font-bold text-white">
             Pick a day &amp; time
           </legend>
           <p className="mt-1 text-sm text-slate-300">
-            We confirm every booking by phone within 15 minutes during shop
-            hours.
+            Optional — skip it and we’ll text you the next opening.
           </p>
           <label className="mt-4 block max-w-xs">
             <span className="mb-1 block text-sm font-semibold text-slate-300">
@@ -411,12 +416,15 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </fieldset>
       )}
 
-      {/* Step 5: contact info LAST */}
-      {step === 4 && (
+      {/* Step 3: name + phone — can send from here */}
+      {step === 2 && (
         <fieldset className="mt-6">
           <legend className="text-lg font-bold text-white">
-            How do we reach you?
+            Where do we text your confirmation?
           </legend>
+          <p className="mt-1 text-sm text-slate-300">
+            That’s all we need — we text within 15 minutes to agree a time.
+          </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-sm font-semibold text-slate-300">
@@ -495,7 +503,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
               </p>
             )}
             <p className="mt-2 text-xs text-slate-300">
-              {form.time === FLEX ? 'Next opening — we’ll call you' : `${form.date} at ${form.time || '—'}`} · nothing paid online
+              {form.date && form.time && form.time !== FLEX ? `${form.date} at ${form.time}` : 'Time: we’ll text you the next opening'} · nothing paid online
             </p>
             {basePrice === null && (
               <p className="mt-3">
@@ -522,10 +530,10 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         </button>
         {!canAdvance && (
           <span className="ml-auto text-right text-xs text-slate-300">
-            {step === 3 ? 'Pick a date and time' : step === 4 ? 'Add your name and phone' : 'Choose an option to continue'}
+            {step === 2 ? 'Add your name and phone' : 'Choose an option to continue'}
           </span>
         )}
-        {step < STEPS.length - 1 ? (
+        {step !== 2 && step < STEPS.length - 1 ? (
           <button
             type="button"
             onClick={() => canAdvance && setStep((s) => (s === 0 && form.packageId === 'unsure' ? 2 : s + 1))}
@@ -537,7 +545,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         ) : (
           <button
             type="button"
-            onClick={() => canAdvance && setSubmitted(true)}
+            onClick={submit}
             disabled={!canAdvance}
             className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition-colors duration-200 enabled:hover:bg-[var(--noir-card)] enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
@@ -545,6 +553,16 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           </button>
         )}
       </div>
+      {step === 2 && (
+        <button
+          type="button"
+          onClick={() => canAdvance && setStep(3)}
+          disabled={!canAdvance}
+          className="mt-3 w-full rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors duration-200 enabled:hover:border-[var(--accent)] enabled:hover:text-white disabled:opacity-50"
+        >
+          Optional: add extras or pick a time first
+        </button>
+      )}
       <p className="mt-4 text-center text-sm text-slate-300">
         Rather talk it through?{' '}
         <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">

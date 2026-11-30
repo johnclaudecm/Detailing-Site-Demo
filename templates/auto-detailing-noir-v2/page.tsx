@@ -124,7 +124,7 @@ export default function Home() {
               eyebrow="Book online"
               accentWords="Lock in"
               title="your price"
-              subtitle="Five quick steps — package, size, add-ons, time, contact. You see your fixed price before you confirm."
+              subtitle="Package, size, name and phone — that’s it. Your fixed price shows before you send; extras and a time slot are optional."
             />
           </Reveal>
           <div className="mt-10">

@@ -47,11 +47,11 @@ export function Pricing() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
           {PACKAGES.map((p, n) => (
             <Reveal key={p.id} delay={n * 90} className="h-full">
               <article
-                className={`relative flex h-full flex-col rounded-md border bg-[var(--noir-card)] p-6 transition-colors duration-200 ${
+                className={`relative flex h-full flex-col rounded-md border bg-[var(--noir-card)] p-5 transition-colors sm:p-6 duration-200 ${
                   p.popular ? 'border-[var(--accent)]' : 'border-white/15 hover:border-[var(--accent)]'
                 }`}
               >
@@ -63,17 +63,18 @@ export function Pricing() {
                 )}
                 <h3 className="font-display text-base text-white xl:min-h-12">{p.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">{p.blurb}</p>
-                <div className="mt-auto border-t border-white/10 pt-5">
+                {/* blurb hidden on phones: 4 stacked cards were too tall (critique r3 #8) */}
+                <p className="mt-3 hidden text-sm leading-relaxed text-slate-300 sm:block">{p.blurb}</p>
+                <div className="mt-4 border-t border-white/10 pt-4 sm:mt-auto sm:pt-5">
                   <p className="text-sm text-slate-300">{SIZES[size].label}</p>
-                  <p className="font-display mt-1 text-4xl text-white">
+                  <p className="font-display mt-1 text-3xl text-white sm:text-4xl">
                     {money(p.prices[size])}
                   </p>
                   {/* every card gets this line so the price rows line up */}
                   <p className="mt-2 text-sm text-slate-300">
                     {p.deposit ? '20% deposit, refundable 48 h ahead' : 'Paid at pickup'}
                   </p>
-                  <div className="mt-5 [&>button]:w-full">
+                  <div className="mt-4 sm:mt-5 [&>button]:w-full">
                     <CtaButton onClick={() => book(p.id)} variant={p.popular ? 'solid' : 'dark'}>
                       Book {p.name}
                     </CtaButton>

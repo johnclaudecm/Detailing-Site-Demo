@@ -22,7 +22,7 @@ earlier John decision, so it's his call. ✱ = needs a real business fact from e
 
 **Applied 2026-11-28 (8c23194 sales, 5bc3014 design):** #1–#7 (all quick ones). #3 uses a default rule
 ("refundable if moved/cancelled 48 h before drop-off") on the cards + FAQ. Swap it for each lead's real policy.
-**Open:** #8, #9 [B]; ⚑ #10, #11.
+**Applied 2026-11-30:** #8 (blurb hidden <sm, tighter card) + #9 (steps Package → Size → Contact (send here) → optional Add-ons → optional Time; price-card Book jumps to Contact). **Open:** ⚑ #10, #11.
 
 Checked and partly wrong: "motion pause only reachable from the hero". The footer also has a
 "Pause page motion" button. A control near the ribbons would still help, but it's minor.

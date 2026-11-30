@@ -9,12 +9,12 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← NOW: r3 quick fixes in; open: #8/#9 [B], ⚑ #10/#11; re-score when ready
+🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r3 #8/#9 done + live; open: ⚑ #10/#11, re-score
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-11-28)
-- Active demo in src/: **auto-detailing-noir** (V1) (`sitebuilder demo <template>` to switch).
+- Active demo in src/: **auto-detailing-noir-v2** (the live flagship) (`sitebuilder demo <template>` to switch).
 - 2026-11-30: GitHub remote = private github.com/johnclaudecm/sitebuilder-for-cold-calls. Noir V2 demo uploaded to Vercel project `detailing-demo` (static `out/`, deployed from a scratch dir via `vercel link --project detailing-demo` + `vercel deploy --prod`) LIVE at https://apexdetail-demo.vercel.app (detailing-demo.vercel.app is someone else's project, not ours). Static deploys need `vercel.json {"cleanUrls": true}` in the out dir or /services etc. 404. Registry still empty (no real lead).
 
 ## DONE this session
