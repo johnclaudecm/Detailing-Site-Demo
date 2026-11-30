@@ -17,6 +17,11 @@
 - Active demo in src/: **auto-detailing-noir-v2** (the live flagship) (`sitebuilder demo <template>` to switch).
 - 2026-11-30: GitHub remote = private github.com/johnclaudecm/Detailing-Site-Demo. Noir V2 demo uploaded to Vercel project `detailing-demo` (static `out/`, deployed from a scratch dir via `vercel link --project detailing-demo` + `vercel deploy --prod`) LIVE at https://apexdetail-demo.vercel.app (detailing-demo.vercel.app is someone else's project, not ours). Static deploys need `vercel.json {"cleanUrls": true}` in the out dir or /services etc. 404. Registry still empty (no real lead).
 
+## GHL export (2026-11-30)
+- PUBLIC repo https://github.com/johnclaudecm/apex-detail-ghl = 5 HTML pages + styles.css + images/ + fonts/, all via jsDelivr URLs, no JS.
+- Built by `scripts/ghl-export.mjs` from out/ into `ghl-site/` (own repo, in .git/info/exclude).
+- Private repo branch `site-html` = raw out/ export.
+
 ## DONE this session
 - Light detailing: before/after slider = John's real BMW pair, drag anywhere
   (`templates/auto-detailing/components/BeforeAfter.tsx`); ping-pong hero video
