@@ -18,7 +18,7 @@ brand names get copied. Decisions (John, 2026-11-28):
 ✅ S1  HQD recon (Chrome audit)        ████████████████ 100%   → docs/reference/hqd/SPEC.md
 ✅ S2  Scaffold v2 template            ████████████████ 100%
 ✅ S3  Build sections + effects        ████████████████ 100%
-🔄 S4  Mobile, a11y, re-score          ███████████████░  95%  ← r4 8.0/8.0; NOW: r4 fix list
+✅ S4  Mobile, a11y, re-score          ████████████████ 100%  (r7: sales 8.0 / design 8.2, shipped 2026-11-30)
 ```
 
 ## S0 — Freeze V1, save the reference, hand off (this session, then stop)

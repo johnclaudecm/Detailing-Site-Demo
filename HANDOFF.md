@@ -9,8 +9,8 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r4 scored sales 8.0 / design 8.0; r5 scored sales 7.8 / design 8.3 (local, NOT deployed — ship only when John says done); r6 scored sales 8.1 / design 8.3 (local only); r7 scored sales 8.0 / design 8.2 — plateau since r4 (docs/noir-v2-critique-r7.md); local only; r7 polish done; SHIPPED 2026-11-30 (pushed + live)
-⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
+✅ —   Noir V2 (HQD finish)      ████████████████  100%
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← NEXT: first real lead, or P8
 ```
 
 ## Current state (2026-11-28)
