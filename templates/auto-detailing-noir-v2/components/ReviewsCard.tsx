@@ -1,6 +1,6 @@
 import { site } from '@/site-config';
 
-/** Google rating + the first 3 reviews, all visible (skimmers see more than one quote). */
+/** Google rating + 3 reviews, all visible. Skips reviews[0] when it can: Pricing quotes that one (critique r6 #2). */
 export function ReviewsCard() {
   return (
     <div className="rounded-md border border-white/15 bg-[var(--noir-card)] p-5">
@@ -22,7 +22,7 @@ export function ReviewsCard() {
         </p>
       </div>
       <ul className="divide-y divide-white/10">
-        {site.reviews.slice(0, 3).map((r) => (
+        {(site.reviews.length > 3 ? site.reviews.slice(1, 4) : site.reviews.slice(0, 3)).map((r) => (
           <li key={r.name}>
             <figure className="py-4 last:pb-0">
               <div className="flex items-center gap-3">

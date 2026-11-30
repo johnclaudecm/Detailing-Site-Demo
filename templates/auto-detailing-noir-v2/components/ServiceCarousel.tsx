@@ -78,8 +78,8 @@ export function ServiceCarousel() {
                 <span className="font-display block text-sm text-white">{c.label}</span>
                 <span className="mt-1.5 block text-sm font-semibold text-[var(--accent)]">{c.price}</span>
               </span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-black transition-transform duration-200 group-hover:rotate-45">
-                <ArrowIcon />
+              <span className="clip-hex grid h-9 w-10 shrink-0 place-items-center bg-[var(--accent)] text-black">
+                <ArrowIcon className="transition-transform duration-200 group-hover:rotate-45" />
               </span>
             </div>
           </a>
@@ -92,9 +92,12 @@ export function ServiceCarousel() {
           onClick={() => scroll(d)}
           disabled={d < 0 ? edge.start : edge.end}
           aria-label={d < 0 ? 'Previous services' : 'Next services'}
-          className={`absolute top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-0 sm:grid ${d < 0 ? 'left-2' : 'right-2'}`}
+          className={`group absolute top-[calc(50%-1.5rem)] z-10 hidden -translate-y-1/2 transition disabled:opacity-0 sm:block ${d < 0 ? 'left-2' : 'right-2'}`}
         >
-          <ArrowIcon className={`h-4 w-4 ${d < 0 ? '-rotate-[135deg]' : 'rotate-45'}`} />
+          {/* hex on the inner span: clip-path on the button would clip its focus ring */}
+          <span className="clip-hex grid h-11 w-12 place-items-center bg-black/70 text-white transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-black">
+            <ArrowIcon className={`h-4 w-4 ${d < 0 ? '-rotate-[135deg]' : 'rotate-45'}`} />
+          </span>
         </button>
       ))}
       <div className="mt-4 flex justify-center">

@@ -9,7 +9,7 @@ import { BeforeAfter } from './components/BeforeAfter';
 import { BookingFlow } from './components/BookingFlow';
 import { Reveal } from './components/Reveal';
 import { RotatingGallery } from './components/RotatingGallery';
-import { CheckIcon, CtaButton, HexCluster, Pill, SectionTitle, ShieldLogo } from './components/ui';
+import { CheckIcon, CtaButton, Pill, SectionTitle, ShieldLogo } from './components/ui';
 import { PACKAGES, money } from './components/packages';
 
 const FAQ_ITEMS = [
@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 // Section rhythm: black → panel → hex alternate so the long scroll changes
-// pace. Order: proof → services → prices → why us (+ awards) → results → owner → book → area → FAQ → Book/Call (r5 #11).
+// pace. Order: proof → services → prices → why us (+ awards, owner) → results → book → area → FAQ → Book/Call.
 export default function Home() {
   return (
     <main className="bg-black">
@@ -112,6 +112,27 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {/* r6 #11: the owner's word lives in Why us (no separate owner section) */}
+            {site.owner.name && (
+              <figure className="mt-8 flex items-start gap-4 border-l-2 border-[var(--accent)] pl-4">
+                {site.owner.photo && (
+                  // Face crop of the wide owner photo. ponytail: zoom/position tuned to the demo photo
+                  // (face ≈ 37% / 41%); a lead's own photo may need --face-x/--face-y adjusted.
+                  <span
+                    role="img"
+                    aria-label={`${site.owner.name}, ${site.owner.role}`}
+                    className="clip-hex block h-16 w-[72px] shrink-0 bg-[length:450%_auto] bg-no-repeat [background-position:var(--face-x,34%)_var(--face-y,37%)]"
+                    style={{ backgroundImage: `url(${site.owner.photo})` }}
+                  />
+                )}
+                <div>
+                  <blockquote className="text-base leading-relaxed text-white">“{site.owner.quote}”</blockquote>
+                  <figcaption className="mt-2 text-sm font-semibold text-slate-200">
+                    {site.owner.name} · {site.owner.role}
+                  </figcaption>
+                </div>
+              </figure>
+            )}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <CtaButton href="#book">{site.ctaOnline}</CtaButton>
               <a
@@ -142,45 +163,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-
-      {/* Meet the owner — black */}
-      {site.owner.name && (
-        <section className="bg-black px-4 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,440px)_1fr] md:gap-14">
-            <Reveal>
-              <div className="relative">
-                <HexCluster className="absolute -right-8 bottom-10 z-10 hidden md:flex" />
-                {site.owner.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={site.owner.photo}
-                    alt={`${site.owner.name}, ${site.owner.role}`}
-                    width={760}
-                    height={950}
-                    loading="lazy"
-                    decoding="async"
-                    className="clip-card relative aspect-[4/5] w-full object-cover"
-                  />
-                )}
-              </div>
-            </Reveal>
-            <Reveal delay={120}>
-              <Pill>Meet the owner</Pill>
-              <span className="font-display mt-6 block h-10 text-7xl leading-none text-[var(--accent)]" aria-hidden>“</span>
-              <blockquote className="text-xl leading-relaxed text-white sm:text-2xl">
-                {site.owner.quote}
-              </blockquote>
-              <p className="font-display mt-6 text-base text-white">{site.owner.name}</p>
-              <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-slate-300">
-                {site.owner.role} · {site.name}
-              </p>
-              <div className="mt-8">
-                <CtaButton href="#book">Book with {site.owner.name.split(' ')[0]}</CtaButton>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
 
       {/* Booking — hex; every price button jumps here */}
       <section className="hex-bg relative px-4 py-20 sm:py-24">

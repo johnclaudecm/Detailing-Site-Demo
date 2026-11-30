@@ -20,6 +20,13 @@ Checked against the code. [Q] quick, [B] bigger, ⚑ conflicts with an earlier J
 | 10 | Hero pill ring still spins forever | ⚑ r4 #7 kept the hero pill spinning on purpose — one revolution, or static | theme.css:132 | Q |
 | 11 | Scrollers pass Ribbons → Why us → Before/after → Owner before the form | ⚑ Just reordered in r5 #11 — fold Owner into Why us | page.tsx | B |
 
+**Applied 2026-11-30 (local only):** #1–#11 (⚑ #8–#11 John OK'd). Body carries the sticky-bar padding (footer
+clears the bar); Pricing quotes reviews[0], ReviewsCard shows 1–3; demo award "600+ reviews" → "Written aftercare +
+warranty registration"; phone needs ≥10 digits + inputMode tel; nav links py-3 (40px); "or text us" sms: links;
+vertical rating pill removed; hex chips on carousel cards + arrows, footer/map rounded-md; phone price cards show
+2 lines of inclusions; CTA label "Book a time" (ctaOnline/headerCta/stickyCta); hero pill spins one lap; owner
+section folded into Why us as a quote with a hex face crop (bg-size 450%, --face-x/--face-y to tune per lead photo).
+
 Still open: r5 #12 (carousel dot counter, photo offset) [B]; r4 #10 section-opening variety [B]; r4 #11 fixed-bg scroll test [B].
 
 Working well (both critics): price + fixed-price promise + Call above the fold; sticky Call/Book bar; Day & time

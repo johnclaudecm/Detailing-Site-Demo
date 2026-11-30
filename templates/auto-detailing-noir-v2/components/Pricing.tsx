@@ -63,8 +63,8 @@ export function Pricing() {
                 )}
                 <h3 className="font-display text-base text-white xl:min-h-12">{p.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
-                {/* blurb hidden on phones: 4 stacked cards were too tall (critique r3 #8) */}
-                <p className="mt-3 hidden text-sm leading-relaxed text-slate-200 sm:block">{p.blurb}</p>
+                {/* phones: 2 lines of what's included (r6 #8; r3 #8 had hidden it to shorten the cards) */}
+                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-200 sm:line-clamp-none">{p.blurb}</p>
                 <div className="mt-4 border-t border-white/10 pt-4 sm:mt-auto sm:pt-5">
                   <p className="text-sm text-slate-200">{SIZES[size].label}</p>
                   <p className="font-display mt-1 text-3xl text-white sm:text-4xl">

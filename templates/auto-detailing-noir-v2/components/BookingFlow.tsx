@@ -71,6 +71,7 @@ const EMPTY: Form = {
 };
 
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
+const sms = 'sms:' + site.phone.replace(/[^0-9+]/g, '');
 
 const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-3 text-base text-white [color-scheme:dark] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30';
@@ -118,6 +119,7 @@ export function BookingFlow() {
   const total = basePrice !== null ? basePrice + addonTotal : null;
   const deposit = pkg?.deposit && total !== null ? Math.round(total * 0.2) : 0;
 
+  const phoneOk = form.phone.replace(/\D/g, '').length >= 10; // critique r6 #3
   const canAdvance =
     step === 0
       ? !!form.packageId
@@ -126,12 +128,12 @@ export function BookingFlow() {
         : step === 2
           ? form.time === FLEX || (!!form.date && !!form.time)
           : step === 3
-            ? !!form.name && !!form.phone
+            ? !!form.name && phoneOk
             : true; // add-ons are optional
 
   // No full date + slot picked → 'next opening' (we text to agree a time).
   const submit = () => {
-    if (!form.name || !form.phone) return;
+    if (!form.name || !phoneOk) return;
     setForm((f) => ({ ...f, time: f.date && f.time && f.time !== FLEX ? f.time : FLEX }));
     setSubmitted(true);
   };
@@ -415,7 +417,8 @@ export function BookingFlow() {
             Need it today?{' '}
             <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
               Call {site.phone}
-            </a>
+            </a>{' '}or{' '}
+            <a href={sms} className="font-bold text-[var(--accent)] underline underline-offset-4">text us</a>
           </p>
         </fieldset>
       )}
@@ -448,6 +451,7 @@ export function BookingFlow() {
               </span>
               <input
                 type="tel"
+                inputMode="tel"
                 value={form.phone}
                 onChange={(e) => set({ phone: e.target.value })}
                 className={field}
@@ -544,7 +548,7 @@ export function BookingFlow() {
         </button>
         {!canAdvance && (
           <span className="ml-auto text-right text-xs text-slate-300">
-            {step === 2 ? 'Pick a date and time, or “I’m flexible”' : step === 3 ? 'Add your name and phone' : 'Choose an option to continue'}
+            {step === 2 ? 'Pick a date and time, or “I’m flexible”' : step === 3 ? 'Add your name and a 10-digit phone' : 'Choose an option to continue'}
           </span>
         )}
         {step !== 3 && step < STEPS.length - 1 ? (
@@ -581,7 +585,8 @@ export function BookingFlow() {
         Rather talk it through?{' '}
         <a href={tel} className="font-bold text-[var(--accent)] underline underline-offset-4">
           Call {site.phone}
-        </a>
+        </a>{' '}or{' '}
+        <a href={sms} className="font-bold text-[var(--accent)] underline underline-offset-4">text us</a>
       </p>
     </div>
   );

@@ -37,9 +37,9 @@ export const site = {
     { days: 'Saturday', time: '9:00 am – 5:00 pm' },
     { days: 'Sunday', time: 'Closed' },
   ],
-  ctaOnline: 'Book your price',
-  headerCta: 'Book your price',
-  stickyCta: 'Book your price',
+  ctaOnline: 'Book a time',
+  headerCta: 'Book a time',
+  stickyCta: 'Book a time',
   social: {
     facebook: '#',
     instagram: '#',
@@ -101,7 +101,7 @@ export const site = {
   awards: [
     'Top-rated detailer in Etobicoke — Google reviews 2025',
     'Certified ceramic coating installer — Gtechniq 2024',
-    '600+ reviews, 4.9 average — Google 2025',
+    'Written aftercare + warranty registration — every coating',
     'Fully insured indoor studio — since 2015',
   ] as string[],
   brands: [

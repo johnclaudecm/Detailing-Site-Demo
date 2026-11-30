@@ -44,7 +44,7 @@ export function Header() {
               {i > 0 && <span className="px-2 text-[var(--accent)]/60">/</span>}
               <Link
                 href={n.href}
-                className="text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:text-[var(--accent)]"
+                className="inline-block py-3 text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:text-[var(--accent)]"
               >
                 {n.label}
               </Link>
@@ -91,10 +91,10 @@ export function Footer() {
             src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=14&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="mt-6 h-44 w-full max-w-lg rounded-lg border border-white/10 grayscale-[.3]"
+            className="mt-6 h-44 w-full max-w-lg rounded-md border border-white/10 grayscale-[.3]"
           />
         </div>
-        <div className="glass-panel grid gap-8 rounded-2xl border border-white/10 p-6 sm:grid-cols-[1fr_1fr_1.5fr] sm:p-8">
+        <div className="glass-panel grid gap-8 rounded-md border border-white/10 p-6 sm:grid-cols-[1fr_1fr_1.5fr] sm:p-8">
           <div>
             <h3 className={h}>Quick links</h3>
             <ul className="mt-3 text-sm text-slate-200">

@@ -57,21 +57,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Vertical rating pill + hex scroll button (desktop) */}
+      {/* Hex scroll button (desktop). Vertical rating pill dropped: rating is in the hero line + stats (critique r6 #6) */}
       <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex">
-        {site.reviewCount > 0 && (
-          <div
-            className="flex items-center gap-3 rounded-full border border-white/10 bg-black/60 px-3 py-5 backdrop-blur [writing-mode:vertical-rl] rotate-180"
-            role="img"
-            aria-label={`Rated ${site.rating.toFixed(1)} out of 5 from ${site.reviewCount} Google reviews`}
-          >
-            <span className="font-display text-base text-white">{site.rating.toFixed(1)}</span>
-            <span className="text-amber-400" aria-hidden>★★★★★</span>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-100">
-              {site.reviewCount.toLocaleString('en-CA')} Google reviews
-            </span>
-          </div>
-        )}
         <a
           href="#services"
           aria-label="Scroll to services"

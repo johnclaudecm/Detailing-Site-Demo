@@ -129,7 +129,7 @@ section:hover .marquee-right,
   pointer-events: none;
 }
 .eyebrow-pill:not(.spin) { --angle: 45deg; }
-.eyebrow-pill.spin::before { animation: noir-rotate-border 3s linear infinite; }
+.eyebrow-pill.spin::before { animation: noir-rotate-border 3s linear 1; } /* one lap on load (critique r6 #10) */
 
 /* #2-4, #15 Flat-top hexagon (button chips, social icons, scroll button). */
 .clip-hex { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }

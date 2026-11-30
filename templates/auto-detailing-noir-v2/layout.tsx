@@ -32,9 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* marks JS as running before paint → enables the reveal fade-ins */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="noir flex min-h-screen flex-col">
+      <body className="noir flex min-h-screen flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <Header />
-        <div className="flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</div>
+        <div className="flex-1">{children}</div>
         <Footer />
         <StickyCallBar />
       </body>
