@@ -1,63 +1,42 @@
 # Session handoff
 
-**Updated:** 2026-11-28 ~19:00 (Noir V2: r3 quick fixes applied; session closed)
+**Updated:** 2026-11-30 (Noir V2 shipped; partner brief updated for today's meeting)
 **Resume mode:** pickup
-**Engine:** none (freeform build — Noir V2, plan in `docs/noir-v2-plan.md`)
+**Engine:** none (freeform build). Next: repair-niche rebuild at Noir V2 quality
+
+## Links
+- Live demo (Noir V2 detailing): https://apexdetail-demo.vercel.app
+- GitHub (private): https://github.com/johnclaudecm/Detailing-Site-Demo
+- Partner brief (Claude Docs): https://claude.ai/artifact/4HWKmy2YU1R8fC7mJWkeof
 
 ## Where we are
-`templates/auto-detailing-noir-v2` is fully built and through 3 critique rounds. Latest scores
-(r3): **sales 7.8, design 7.9** (V1 sales 8.7). r3's 7 quick fixes are applied but not yet re-scored.
-Scores dropped r1→r2 (8.4/8.4 → 7.6/7.8) because fresh, stricter critics. Since r2 the critic brief
-has been kept identical, so r2→r3 compare fairly.
+`templates/auto-detailing-noir-v2` is done and shipped. Critique r4–r7 plateaued at sales ~8.0 / design ~8.2
+(noise ±0.2). It's live on Vercel and pushed to GitHub. The partner brief (rev 13) lists what's settled
+(pricing; first niches = auto detailing + auto repair) and what's being decided at the meeting (calls vs. build
+split, money split, booking form backend, hosting, next niches).
 
-## What just happened (this session, 2026-11-28)
-- r1 #7/#8 (0667e98): Pricing right after the services carousel; carousel cards show "From $X" /
-  "$X add-on" from `packages.ts` (now also owns `ADDONS`) → `#packages`; social photo tiles dropped;
-  Book+Call pair only on hero + service area; 2nd `<Ribbons decorative/>` aria-hidden.
-- Round 2 scored 7.6 / 7.8 → `docs/noir-v2-critique-r2.md`. Applied all but ⚑: d869f53 (sales:
-  "I'm flexible" booking time, hero "See prices", one "Book your price" label, deposit copy trimmed,
-  Express card, warranty FAQ), 98891e1 (design: glass .78, size switch aria-pressed, 12px floor,
-  ribbons h-32 on phones). r2 #12 (bigger hero H1) undone: it ran into the slanted video at 1440px.
-- Round 3 scored 7.8 / 7.9 → `docs/noir-v2-critique-r3.md`. Applied the 7 quick ones: 8c23194, 5bc3014.
+## What just happened (this session)
+- r4–r7 critique rounds applied (docs/noir-v2-critique-r4..r7.md). Day & time is now a required booking step.
+- Deployed to apexdetail-demo.vercel.app (scripts/demo-vercel.json = cleanUrls + Next 16 prefetch rewrite).
+  Redeploy steps are in HANDOFF.md under "Shipped demo".
+- Renamed the GitHub repo to Detailing-Site-Demo and pushed.
+- Partner brief updated with the meeting status and a "Repair ← NEXT" tracker row.
 
 ## The exact next action
-Round 3 scored sales 7.8 / design 7.9 (V1 sales 8.7). John picked "the 7 quick ones", all applied:
-8c23194 (hero price line under the H1, first review under the pricing grid, deposit "refundable 48 h
-ahead" on cards + FAQ, repeated trust line cut) and 5bc3014 (12px hero rating, ribbons sm:h-64,
-text-sm carousel labels + stronger gradient).
-Open in `docs/noir-v2-critique-r3.md`: #8 shorter price cards on phones [B], #9 quick booking path
-(phone earlier) [B], ⚑ #10 always-on motion, ⚑ #11 drop social/brands. Ask John: those, or re-score.
-Default deposit-refund rule is template copy, NOT per lead. Make it a populate field before a real deploy.
-
-## How to preview (works)
-Throwaway worktree: `git worktree add --detach ../_noirv2-preview HEAD`, copy any uncommitted template
-folder in, `cmd /c "mklink /J ..\_noirv2-preview\node_modules node_modules"`, then in it
-`node cli/sitebuilder.mjs demo auto-detailing-noir-v2` + `npx next build --webpack`, serve with
-`python -m http.server 3101 -d out` (sub-pages are `/services.html` etc.). Remove: `cmd /c rmdir` the
-junction FIRST, then `git worktree remove --force`. For critic screenshots inject CSS that forces
-`.js .reveal` visible and wait ~2 s for the stats counter, or shots come out half-faded.
-Scripted `.focus()` does not trigger `:focus-visible` in the pane — use real Tab key presses.
+Rebuild `templates/auto-repair` to Noir V2 quality as a new template (e.g. `auto-repair-v2`). Mirror
+noir-v2's structure, components and motion rules, and keep site-config shape parity. Use the plan →
+build → critique loop (2 Sonnet critics, r3 briefs) the way Noir V2 did. Read `docs/noir-v2-plan.md` and
+`templates/auto-detailing-noir-v2/` first.
 
 ## Pending decisions (owner must answer)
-- r3 #8/#9 (bigger), ⚑ #10/#11, or re-score? Deposit rule per lead: populate field?
-- Ask John before adding any npm dependency.
-
-## Decisions already made (John, 2026-11-28)
-- Gallery rotates every 4 s. Bouncing logo = our own faceted teal shield.
-- Keep fixed prices, booking, FAQ, before/after slider, stats bar (restyled).
-- Photos = dark Pexels stock (lead photos later, same filenames).
-- V2 = separate template folder; V1 frozen, never imported or edited.
-- Header button labels unified to "Book your price" (critique r1 #2).
+- Meeting outcomes (calls/build split, money split, booking form backend, hosting account, next niches).
+  When John reports them, update the partner brief and HANDOFF.md.
+- Repair V2 direction: same dark Noir look re-skinned, or its own palette and look? Ask before building.
 
 ## Last memory (embedded)
-critique-loop: two read-only Sonnet critics (sales + design/a11y/mobile) get fresh screenshots
-(built-in pane, reveals forced visible) + source; merge into one verified, ranked list; John picks
-scope; implement in committed groups; re-run to re-score. Tell him agent count + model first.
-Keep the critic brief word-for-word identical between rounds — a changed brief moved scores
-0.6–0.8 with no regression (r1→r2). The current brief is in this session's r2/r3 prompts
-(score X.X, ≤6 issues with file:line + [Q]/[B], ≤4 working-well, <450 words).
-design-taste: crisp, restrained, reference-matched effects; liquid metal / pulsing glow = cheesy.
+no-deploy-until-confirmed: Do NOT git push or vercel deploy after each fix round. Commit locally only.
+Push + redeploy only when John explicitly says it's done / time to ship. Why: "a waste of usage".
 
 ## State of the tree
-Branch `main`, pushed to origin (private GitHub). Vercel project `detailing-demo` = Noir V2 demo.
-Preview worktree removed; no servers running. Active demo in src/: `auto-detailing-noir` (V1).
+main, clean, in sync with origin except this handoff commit (local only).
+Optional leftovers: r7 ⚑ #8–#10, #11, [B] #12; r5 #12; r4 #10/#11.
