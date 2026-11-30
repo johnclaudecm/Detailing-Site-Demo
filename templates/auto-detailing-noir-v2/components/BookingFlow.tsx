@@ -81,7 +81,7 @@ const field =
  * 20% coating/PPF deposit in the summary. Static export: submit shows
  * an in-page confirmation (no backend).
  */
-export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
+export function BookingFlow() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
@@ -563,7 +563,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
             disabled={!canAdvance}
             className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-7 py-3 text-sm font-bold uppercase tracking-wide text-black transition-colors duration-200 enabled:hover:bg-[var(--noir-card)] enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {ctaLabel}
+            Send my request
           </button>
         )}
       </div>

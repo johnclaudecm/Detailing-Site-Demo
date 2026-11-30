@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
 const tel = 'tel:' + site.phone.replace(/[^0-9+]/g, '');
 
 // Section rhythm: black → panel → hex alternate so the long scroll changes
-// pace. Order: proof → services → prices → why us (+ awards) → book → results → people → area → FAQ → Book/Call.
+// pace. Order: proof → services → prices → why us (+ awards) → results → owner → book → area → FAQ → Book/Call (r5 #11).
 export default function Home() {
   return (
     <main className="bg-black">
@@ -125,25 +125,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Booking — hex; every price button jumps here */}
-      <section className="hex-bg relative px-4 py-20 sm:py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
-        <div className="relative mx-auto max-w-3xl">
-          <Reveal>
-            <SectionTitle
-              center
-              eyebrow="Book online"
-              accentWords="Lock in"
-              title="your price"
-              subtitle="Package, size, a day and your phone number. Your fixed price shows before you send; extras are optional."
-            />
-          </Reveal>
-          <div className="mt-10">
-            <BookingFlow ctaLabel={site.ctaOnline} />
-          </div>
-        </div>
-      </section>
-
       {/* Before / after — panel */}
       <section className="relative overflow-hidden bg-black px-4 py-20 sm:py-24">
         <div className="hex-bg hex-art absolute inset-y-0 left-0 w-1/2 opacity-50 [mask-image:linear-gradient(90deg,#000_20%,transparent)]" />
@@ -201,6 +182,25 @@ export default function Home() {
         </section>
       )}
 
+      {/* Booking — hex; every price button jumps here */}
+      <section className="hex-bg relative px-4 py-20 sm:py-24">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
+        <div className="relative mx-auto max-w-3xl">
+          <Reveal>
+            <SectionTitle
+              center
+              eyebrow="Book online"
+              accentWords="Lock in"
+              title="your price"
+              subtitle="Package, size, a day and your phone number. Your fixed price shows before you send; extras are optional."
+            />
+          </Reveal>
+          <div className="mt-10">
+            <BookingFlow />
+          </div>
+        </div>
+      </section>
+
       {/* Service area — SPEC #13/#14: fixed photo row, rotating gallery card, glass panel, bouncing shield */}
       <section
         className="window-bg clip-window px-4 py-24 sm:py-32"
@@ -231,10 +231,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-                <CtaButton href="#book">{site.ctaOnline}</CtaButton>
-                <CtaButton href={tel} variant="dark">Call {site.phone}</CtaButton>
-              </div>
             </Reveal>
             <Reveal className="pointer-events-none absolute -bottom-16 -right-6 hidden h-48 w-36 lg:block xl:-right-16 xl:h-60 xl:w-44">
               <ShieldLogo className="bounce-once h-full w-full text-[var(--accent)] drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" />
