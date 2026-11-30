@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/:page/__next.:seg.__PAGE__.txt", "destination": "/:page/__next.:seg/__PAGE__.txt" }
+  ]
+}

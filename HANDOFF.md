@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r4 scored sales 8.0 / design 8.0; r5 scored sales 7.8 / design 8.3 (local, NOT deployed — ship only when John says done); r6 scored sales 8.1 / design 8.3 (local only); r7 scored sales 8.0 / design 8.2 — plateau since r4 (docs/noir-v2-critique-r7.md); local only; r7 #1–#7 polish done locally; next: ship when John says done (push + redeploy apexdetail-demo)
+🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r4 scored sales 8.0 / design 8.0; r5 scored sales 7.8 / design 8.3 (local, NOT deployed — ship only when John says done); r6 scored sales 8.1 / design 8.3 (local only); r7 scored sales 8.0 / design 8.2 — plateau since r4 (docs/noir-v2-critique-r7.md); local only; r7 polish done; SHIPPED 2026-11-30 (pushed + live)
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
@@ -59,6 +59,15 @@
 - V2 = new `auto-detailing-noir-v2`: HQD layouts/motion/hover copied exactly; our own
   words, photos, shield logo. Keep prices/booking/FAQ/slider/stats, restyled.
 - S1–S3 done (every SPEC section + extras + stock pages restyled). Next: S4 per `.claude/handoff.md`.
+
+## Shipped demo (2026-11-30)
+- Live: https://apexdetail-demo.vercel.app (Vercel project `detailing-demo`, alias added with `vercel domains add`).
+  `detailing-demo.vercel.app` belongs to someone else — never use it.
+- Redeploy: `node cli/sitebuilder.mjs demo auto-detailing-noir-v2` → `npx next build --webpack` → copy `out/` into a
+  folder with `scripts/demo-vercel.json` saved as `vercel.json` (cleanUrls + rewrite for Next 16's
+  `__next.<page>.__PAGE__.txt` prefetch, which the export writes as `__next.<page>/__PAGE__.txt`) →
+  `vercel link --project detailing-demo --yes` → `vercel deploy --prod --yes`.
+- John's rule: push/deploy only when he says "ship it"; otherwise commit locally.
 
 ## Next 3 steps
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
