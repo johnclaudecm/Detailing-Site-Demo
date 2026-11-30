@@ -9,7 +9,7 @@
 ✅ P6  Populate (per-lead data)  ████████████████ 100%
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
-🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r4 scored sales 8.0 / design 8.0; r5 scored sales 7.8 / design 8.3 (local, NOT deployed — ship only when John says done); NOW: pick from docs/noir-v2-critique-r5.md
+🔄 —   Noir V2 (HQD finish)      ███████████████░   97%   ← r4 scored sales 8.0 / design 8.0; r5 scored sales 7.8 / design 8.3 (local, NOT deployed — ship only when John says done); r5 #1–#9 + required Day & time step done locally; open: ⚑ r5 #10/#11, [B] #12
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 

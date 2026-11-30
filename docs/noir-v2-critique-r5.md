@@ -25,6 +25,8 @@ Checked against the code. [Q] quick, [B] bigger, ⚑ conflicts with an earlier J
 Critic claim corrected: "motion toggle only in the footer" — the hero pause button also pauses all page motion
 (theme.css:69, HeroVideo.tsx). Touch users still can't hover-pause the ribbons (#8 stands).
 
+**Applied 2026-11-30 (local only):** #1–#9. Plus John: Day & time is a REQUIRED step again — Package → Size → Day & time ("I'm flexible" counts) → Contact (send) → optional Add-ons; price-card Book jumps to Day & time. Footer logo monogram left at 10px (inside the 36px shield, decorative). **Open:** ⚑ #10, #11; [B] #12.
+
 Still open from r4: #10 section-opening variety [B], #11 fixed-bg scroll test [B].
 
 Working well (both critics): price + call + rating above the fold; one size switch, one big price, per-card

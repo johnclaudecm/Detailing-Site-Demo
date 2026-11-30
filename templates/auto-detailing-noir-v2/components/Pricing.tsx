@@ -35,7 +35,7 @@ export function Pricing() {
                   type="button"
                   aria-pressed={size === i}
                   onClick={() => setSize(i)}
-                  className={`min-h-11 rounded-full px-4 text-xs font-bold uppercase tracking-wide transition sm:px-5 sm:text-sm ${
+                  className={`min-h-11 rounded-full px-4 text-[13px] font-bold uppercase tracking-wide transition sm:px-5 sm:text-sm ${
                     size === i ? 'bg-[var(--accent)] text-black' : 'text-slate-200 hover:text-white'
                   }`}
                 >
@@ -64,14 +64,14 @@ export function Pricing() {
                 <h3 className="font-display text-base text-white xl:min-h-12">{p.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
                 {/* blurb hidden on phones: 4 stacked cards were too tall (critique r3 #8) */}
-                <p className="mt-3 hidden text-sm leading-relaxed text-slate-300 sm:block">{p.blurb}</p>
+                <p className="mt-3 hidden text-sm leading-relaxed text-slate-200 sm:block">{p.blurb}</p>
                 <div className="mt-4 border-t border-white/10 pt-4 sm:mt-auto sm:pt-5">
-                  <p className="text-sm text-slate-300">{SIZES[size].label}</p>
+                  <p className="text-sm text-slate-200">{SIZES[size].label}</p>
                   <p className="font-display mt-1 text-3xl text-white sm:text-4xl">
                     {money(p.prices[size])}
                   </p>
                   {/* every card gets this line so the price rows line up */}
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-200">
                     {p.deposit ? '20% deposit, refundable 48 h ahead' : 'Paid at pickup'}
                   </p>
                   <div className="mt-4 sm:mt-5 [&>button]:w-full">
@@ -84,6 +84,18 @@ export function Pricing() {
             </Reveal>
           ))}
         </div>
+        {/* r5 #5: proof right under the prices (blank lead → hidden) */}
+        {site.rating > 0 && (
+          <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-semibold text-slate-200">
+            <span><span className="text-amber-400" aria-hidden>★</span> {site.rating} Google rating · {site.reviewCount} reviews</span>
+            {site.established > 0 && (<>
+              <span aria-hidden className="hidden text-white/30 sm:inline">|</span>
+              <span>{new Date().getFullYear() - site.established}+ years in {site.area}</span>
+            </>)}
+            <span aria-hidden className="hidden text-white/30 sm:inline">|</span>
+            <span>Indoor studio</span>
+          </p>
+        )}
         {site.reviews[0] && (
           <figure className="mx-auto mt-10 max-w-2xl text-center">
             <blockquote className="text-base leading-relaxed text-white sm:text-lg">“{site.reviews[0].text}”</blockquote>

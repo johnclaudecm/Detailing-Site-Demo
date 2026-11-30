@@ -83,7 +83,7 @@ export function CtaButton({
   const solid = variant === 'solid';
   const sm = size === 'sm';
   const className = `group inline-flex items-center justify-between gap-4 rounded-full border border-[var(--accent)] font-bold uppercase tracking-wide transition-colors duration-200 ${
-        sm ? 'py-1 pl-5 pr-1.5 text-xs' : 'py-1.5 pl-6 pr-2 text-xs sm:text-[13px]'
+        sm ? 'py-1 pl-5 pr-1.5 text-xs' : 'py-1.5 pl-6 pr-2 text-[13px]'
       } ${
         solid
           ? 'bg-[var(--accent)] text-black hover:bg-[var(--noir-card)] hover:text-white'

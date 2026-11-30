@@ -23,7 +23,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much is the deposit on coating or PPF?',
-    a: '20% of the package price, taken by phone when we confirm, holds your slot and comes off your final invoice. Need to move or cancel? Tell us 48 hours before drop-off and it’s refunded in full. Everything else is paid at pickup.',
+    a: '20% of the package price, paid by a secure link we text you when we confirm, holds your slot and comes off your final invoice. Need to move or cancel? Tell us 48 hours before drop-off and it’s refunded in full. Everything else is paid at pickup.',
   },
   {
     q: 'Is coating or PPF covered by a warranty?',
@@ -35,7 +35,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which areas do you serve?',
-    a: `Our studio is at ${site.address}. Most clients come from ${site.neighbourhoods.slice(0, 4).join(', ')} and nearby.`,
+    a: `Our studio is at ${site.address}. Most clients come from ${site.neighbourhoods.slice(0, 4).join(', ')} and nearby. Every job is done in the studio — we don’t offer mobile detailing.`,
   },
 ];
 
@@ -135,7 +135,7 @@ export default function Home() {
               eyebrow="Book online"
               accentWords="Lock in"
               title="your price"
-              subtitle="Package, size, name and phone — that’s it. Your fixed price shows before you send; extras and a time slot are optional."
+              subtitle="Package, size, a day and your phone number. Your fixed price shows before you send; extras are optional."
             />
           </Reveal>
           <div className="mt-10">
@@ -219,7 +219,7 @@ export default function Home() {
                 Serving <span className="text-[var(--accent)]">{site.area}</span> and nearby
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-200">
-                Our studio is at {site.address}. Open {site.hoursShort}. Drivers come to us from across the area, including:
+                Our studio is at {site.address}. Open {site.hoursShort}. Studio only, no mobile service — drivers come to us from across the area, including:
               </p>
               <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {site.neighbourhoods.map((n) => (
@@ -259,7 +259,7 @@ export default function Home() {
                   {f.q}
                   <span className="clip-hex grid h-8 w-9 shrink-0 place-items-center bg-[var(--accent)] text-lg font-bold text-black" aria-hidden><span className="transition-transform duration-200 group-open:rotate-45">+</span></span>
                 </summary>
-                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-300">{f.a}</p>
+                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-200">{f.a}</p>
               </details>
             ))}
           </div>
