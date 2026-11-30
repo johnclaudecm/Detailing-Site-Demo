@@ -51,6 +51,7 @@ function slotsFor(date: string): number[] {
 
 // Quick path (critique r3 #9): name + phone right after the price; add-ons + time are optional extras.
 const STEPS = ['Package', 'Size', 'Contact', 'Add-ons', 'Time'];
+const REQUIRED = 3; // progress dots show only these; Add-ons + Time are optional extras (critique r4 #4)
 
 type Form = {
   packageId: string;
@@ -175,7 +176,7 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         className="flex items-center justify-between gap-1"
         aria-label="Booking progress"
       >
-        {STEPS.map((label, i) => (
+        {STEPS.slice(0, REQUIRED).map((label, i) => (
           <li
             key={label}
             className={`flex flex-1 flex-col items-center gap-1 text-center text-xs font-bold sm:text-xs ${
@@ -197,8 +198,8 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
         ))}
       </ol>
 
-      <p className="mt-2 text-center text-xs font-semibold text-slate-300 sm:hidden">
-        Step {step + 1} of {STEPS.length} · {STEPS[step]}
+      <p className={`mt-2 text-center text-xs font-semibold text-slate-300 ${step < REQUIRED ? 'sm:hidden' : ''}`}>
+        {step < REQUIRED ? `Step ${step + 1} of ${REQUIRED} · ${STEPS[step]}` : `Optional · ${STEPS[step]}`}
       </p>
 
       {/* Running price (the contact step has the full summary) */}
@@ -558,9 +559,9 @@ export function BookingFlow({ ctaLabel }: { ctaLabel: string }) {
           type="button"
           onClick={() => canAdvance && setStep(3)}
           disabled={!canAdvance}
-          className="mt-3 w-full rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors duration-200 enabled:hover:border-[var(--accent)] enabled:hover:text-white disabled:opacity-50"
+          className="mt-3 w-full rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 enabled:hover:border-[var(--accent)] disabled:opacity-50"
         >
-          Optional: add extras or pick a time first
+          + Add extras or pick a time
         </button>
       )}
       <p className="mt-4 text-center text-sm text-slate-300">

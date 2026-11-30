@@ -8,7 +8,7 @@ import { BOOK_EVENT, PACKAGES, SIZES, money, type BookDetail } from './packages'
 
 /** Fixed-price packages: one size switch → one big price per card. */
 export function Pricing() {
-  const [size, setSize] = useState(1);
+  const [size, setSize] = useState(0); // entry size = hero "From $X" (critique r4 #1)
   const book = (packageId: string) => {
     window.dispatchEvent(new CustomEvent<BookDetail>(BOOK_EVENT, { detail: { packageId, sizeIdx: size } }));
     document.getElementById('book')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

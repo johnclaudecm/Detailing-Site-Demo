@@ -22,6 +22,8 @@ decision (his call). ✱ = needs a real business fact from each lead.
 | 11 | `background-attachment: fixed` under clip-path + backdrop-filter may jank on scroll | Test on a mid-range laptop; sticky pseudo-element if it stutters | theme.css:141 | B |
 | 12 | 12px pill text and mobile footer meta are at the floor | 13px | ui.tsx:58, Chrome.tsx:139 | Q |
 
+**Applied 2026-11-30:** #1–#5 (entry size default, ribbon hover-pause, carousel alt="", 3 progress dots + "Optional ·" label, clearer extras button). **Open:** ⚑ #6–#8, ✱ #9, [B] #10–#12.
+
 Working well (both critics): offer + price + call + rating in the first phone screen; sticky call/book bar;
 one big price per size, deposit line on every card, prices from one source; booking running price + deposit
 summary + "nothing paid online"; focus-visible system, 44px targets, reduced-motion coverage; distinctive

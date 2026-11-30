@@ -70,8 +70,8 @@
    the hero pause button is pressed (HeroVideo.tsx → html.motion-paused). */
 .marquee-pausable:hover,
 .marquee-pausable:focus-within,
-section:hover > div > .marquee-left,
-section:hover > div > .marquee-right,
+section:hover .marquee-left,
+section:hover .marquee-right,
 .motion-paused .marquee-left,
 .motion-paused .marquee-right { animation-play-state: paused; }
 

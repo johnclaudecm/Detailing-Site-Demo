@@ -65,7 +65,7 @@ export function ServiceCarousel() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={'src' in c ? c.src : site.media.gallery[c.slot]}
-              alt={c.label}
+              alt=""
               width={600}
               height={800}
               loading="lazy"
