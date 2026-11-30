@@ -59,5 +59,5 @@ Keep the critic brief word-for-word identical between rounds — a changed brief
 design-taste: crisp, restrained, reference-matched effects; liquid metal / pulsing glow = cheesy.
 
 ## State of the tree
-Branch `main`, everything committed (last code commit 5bc3014). No remote (local only).
+Branch `main`, pushed to origin (private GitHub). Vercel project `detailing-demo` = Noir V2 demo.
 Preview worktree removed; no servers running. Active demo in src/: `auto-detailing-noir` (V1).
