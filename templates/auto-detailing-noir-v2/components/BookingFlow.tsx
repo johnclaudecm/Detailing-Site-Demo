@@ -184,7 +184,7 @@ export function BookingFlow() {
         {STEPS.slice(0, REQUIRED).map((label, i) => (
           <li
             key={label}
-            className={`flex flex-1 flex-col items-center gap-1 text-center text-xs font-bold sm:text-xs ${
+            className={`flex flex-1 flex-col items-center gap-1 text-center text-[13px] font-bold ${
               i <= step ? 'text-[var(--accent)]' : 'text-slate-300'
             }`}
             aria-current={i === step ? 'step' : undefined}
@@ -203,7 +203,7 @@ export function BookingFlow() {
         ))}
       </ol>
 
-      <p className={`mt-2 text-center text-xs font-semibold text-slate-300 ${step < REQUIRED ? 'sm:hidden' : ''}`}>
+      <p className={`mt-2 text-center text-[13px] font-semibold text-slate-300 ${step < REQUIRED ? 'sm:hidden' : ''}`}>
         {step < REQUIRED ? `Step ${step + 1} of ${REQUIRED} · ${STEPS[step]}` : `Optional · ${STEPS[step]}`}
       </p>
 
@@ -520,7 +520,7 @@ export function BookingFlow() {
                 final invoice.
               </p>
             )}
-            <p className="mt-2 text-xs text-slate-300">
+            <p className="mt-2 text-[13px] text-slate-300">
               {form.date && form.time && form.time !== FLEX ? `${form.date} at ${form.time}` : 'Time: we’ll text you the next opening'} · nothing paid online
             </p>
             {basePrice === null && (
@@ -547,7 +547,7 @@ export function BookingFlow() {
           Back
         </button>
         {!canAdvance && (
-          <span className="ml-auto text-right text-xs text-slate-300">
+          <span className="ml-auto text-right text-[13px] text-slate-300">
             {step === 2 ? 'Pick a date and time, or “I’m flexible”' : step === 3 ? 'Add your name and a 10-digit phone' : 'Choose an option to continue'}
           </span>
         )}

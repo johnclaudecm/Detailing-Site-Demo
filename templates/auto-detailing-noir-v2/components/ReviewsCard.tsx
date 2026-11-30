@@ -17,7 +17,7 @@ export function ReviewsCard() {
           {site.rating.toFixed(1)}{' '}
           <span className="text-xl text-amber-400" aria-hidden>★★★★★</span>
         </p>
-        <p className="text-xs text-slate-300">
+        <p className="text-sm text-slate-300">
           {site.reviewCount.toLocaleString('en-CA')} reviews
         </p>
       </div>
@@ -31,7 +31,7 @@ export function ReviewsCard() {
                 </span>
                 <figcaption className="min-w-0 flex-1">
                   <span className="block font-bold text-white">{r.name}</span>
-                  <span className="block truncate text-xs text-slate-300">{r.service ? `${r.service} · ${r.car}` : r.car}</span>
+                  <span className="block truncate text-sm text-slate-300">{r.service ? `${r.service} · ${r.car}` : r.car}</span>
                 </figcaption>
                 <span className="text-sm text-amber-400" aria-hidden>★★★★★</span>
               </div>

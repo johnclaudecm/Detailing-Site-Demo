@@ -63,6 +63,8 @@ export function Pricing() {
                 )}
                 <h3 className="font-display text-base text-white xl:min-h-12">{p.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{p.time}</p>
+                {/* r7 #5: warranty cue where the money is (template copy; per-lead policy may differ) */}
+                {p.deposit && <p className="mt-1 text-sm text-slate-200">Maker’s warranty, registered in your name</p>}
                 {/* phones: 2 lines of what's included (r6 #8; r3 #8 had hidden it to shorten the cards) */}
                 <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-200 sm:line-clamp-none">{p.blurb}</p>
                 <div className="mt-4 border-t border-white/10 pt-4 sm:mt-auto sm:pt-5">
@@ -84,18 +86,16 @@ export function Pricing() {
             </Reveal>
           ))}
         </div>
-        {/* r5 #5: proof right under the prices (blank lead → hidden) */}
-        {site.rating > 0 && (
-          <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-semibold text-slate-200">
-            <span><span className="text-amber-400" aria-hidden>★</span> {site.rating} Google rating · {site.reviewCount} reviews</span>
-            {site.established > 0 && (<>
-              <span aria-hidden className="hidden text-white/30 sm:inline">|</span>
-              <span>{new Date().getFullYear() - site.established}+ years in {site.area}</span>
-            </>)}
-            <span aria-hidden className="hidden text-white/30 sm:inline">|</span>
-            <span>Indoor studio</span>
-          </p>
-        )}
+        {/* r5 #5 trust row under the prices; rating dropped here (r7 #6: hero, stats + reviews card carry it) */}
+        <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-semibold text-slate-200">
+          {site.established > 0 && (<>
+            <span>{new Date().getFullYear() - site.established}+ years in {site.area}</span>
+            <span aria-hidden className="text-white/30">|</span>
+          </>)}
+          <span>Indoor studio</span>
+          <span aria-hidden className="text-white/30">|</span>
+          <span>Price fixed before we start</span>
+        </p>
         {site.reviews[0] && (
           <figure className="mx-auto mt-10 max-w-2xl text-center">
             <blockquote className="text-base leading-relaxed text-white sm:text-lg">“{site.reviews[0].text}”</blockquote>

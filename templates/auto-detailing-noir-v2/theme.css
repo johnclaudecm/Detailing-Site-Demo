@@ -68,12 +68,15 @@
 
 /* Marquees pause under the pointer / keyboard focus, and everywhere once
    the hero pause button is pressed (HeroVideo.tsx → html.motion-paused). */
-.marquee-pausable:hover,
 .marquee-pausable:focus-within,
-section:hover .marquee-left,
-section:hover .marquee-right,
 .motion-paused .marquee-left,
 .motion-paused .marquee-right { animation-play-state: paused; }
+/* hover-pause only on real pointers: a tap can leave :hover latched on touch (critique r7 #2) */
+@media (hover: hover) {
+  .marquee-pausable:hover,
+  section:hover .marquee-left,
+  section:hover .marquee-right { animation-play-state: paused; }
+}
 
 /* Keyboard focus: visible teal ring on black and on teal */
 .noir a:focus-visible,
@@ -93,6 +96,8 @@ section:hover .marquee-right,
   .marquee-left,
   .marquee-right {
     animation: none;
+    /* ribbons sit in an inset-x-[-10%] wrapper: start the frozen track on-screen (critique r7 #3) */
+    margin-left: calc(10vw + 1rem);
   }
   .js .reveal {
     opacity: 1;

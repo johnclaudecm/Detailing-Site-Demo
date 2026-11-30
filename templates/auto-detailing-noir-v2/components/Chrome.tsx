@@ -109,7 +109,7 @@ export function Footer() {
             <h3 className={h}>Social media</h3>
             <SocialHexRow className="mt-4" />
             <h3 className={`${h} mt-7`}>Service areas</h3>
-            <ul className="mt-3 space-y-2 text-xs font-semibold uppercase tracking-wide text-slate-200">
+            <ul className="mt-3 space-y-2 text-[13px] font-semibold uppercase tracking-wide text-slate-200">
               {site.neighbourhoods.slice(0, 5).map((n) => <li key={n}>{n}</li>)}
             </ul>
           </div>
@@ -117,8 +117,8 @@ export function Footer() {
             <h3 className={h}>Our location</h3>
             <p className="mt-3">{site.address}</p>
             <h3 className={`${h} mt-6`}>Contact us</h3>
-            <p className="mt-3"><a href={tel()} className="font-bold text-white hover:text-[var(--accent)]">{site.phone}</a></p>
-            <p className="mt-1 break-all"><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></p>
+            <p className="mt-1"><a href={tel()} className="inline-block py-2.5 font-bold text-white hover:text-[var(--accent)]">{site.phone}</a></p>
+            <p className="break-all"><a href={`mailto:${site.email}`} className="inline-block py-2.5 underline decoration-white/30 underline-offset-4 hover:text-white">{site.email}</a></p>
             <h3 className={`${h} mt-6`}>Business hours</h3>
             <dl className="mt-3 space-y-1">
               {site.hours.map((x) => (
@@ -136,7 +136,7 @@ export function Footer() {
       </div>
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3">
-          <p className="py-2 text-xs text-slate-300">
+          <p className="py-2 text-[13px] text-slate-300">
             © {new Date().getFullYear()} {site.name}. All prices in CAD + HST.
           </p>
           <MotionToggle />

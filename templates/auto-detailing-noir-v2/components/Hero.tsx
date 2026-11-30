@@ -5,10 +5,11 @@ import { PACKAGES, money } from './packages';
 
 /**
  * SPEC #5: slanted-bottom row. Left = black→teal wash + hex line art with the
- * copy; right (desktop) = video clipped with a slanted left edge, a vertical
- * rating pill and a hex "scroll down" button. Phones: video under a scrim.
+ * copy; right (desktop) = video clipped with a slanted left edge and a hex
+ * "scroll down" button. Phones: video under a scrim.
  */
 export function Hero() {
+  const ceramic = PACKAGES.find((p) => p.id === 'ceramic'); // r7 #7: name both ends of the menu
   const words = site.headline.split(' ');
   const lead = words.slice(0, 2).join(' ');
   const rest = words.slice(2).join(' ');
@@ -33,7 +34,8 @@ export function Hero() {
             <span className="text-[var(--accent)]">{lead}</span> {rest}
           </h1>
           <p className="mt-5 text-lg text-white sm:text-xl">
-            <span className="font-display text-[var(--accent)]">From {money(PACKAGES[0].prices[0])}</span> · fixed price, set before we start
+            <span className="font-display text-[var(--accent)]">Detailing from {money(PACKAGES[0].prices[0])}</span>
+            {ceramic && <> · ceramic from {money(ceramic.prices[0])}</>} · fixed prices
           </p>
           <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
             <CtaButton href="#packages">See prices</CtaButton>

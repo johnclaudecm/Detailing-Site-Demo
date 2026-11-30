@@ -23,6 +23,12 @@ Checked against the code. [Q] quick, [B] bigger, ⚑ conflicts with a John decis
 | 11 | Two-tone mobile headings compete; steep heading/lede jump | One step smaller on mobile | ui.tsx SectionTitle | Q |
 | 12 | Clip-path panels can clip focus rings — audit `.focus-inset` | Audit | theme.css:135 | B |
 
+**Applied 2026-11-30 (local only):** #1–#7. Footer phone/email 40px tall + email underlined; hover-pause rules inside
+`@media (hover:hover)`; reduced-motion ribbons start on-screen (margin-left 10vw+1rem); 13px floor (stats, progress,
+hints, footer meta) and 14px review meta; "Maker's warranty, registered in your name" on Ceramic/PPF cards (template
+copy ✱); pricing trust row = years · indoor studio · price fixed (no rating); hero line "Detailing from $129 · ceramic
+from $899 · fixed prices". **Open:** ⚑ #8–#10, #11, [B] #12.
+
 Still open: r5 #12 (carousel dot counter, photo offset); r4 #10/#11.
 
 Working well (both critics): price + Call + rating in the first phone screen; sticky Call/Book bar; one big price
