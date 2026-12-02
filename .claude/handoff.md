@@ -28,9 +28,22 @@ with plain HTML pages + one styles.css + images/fonts, all linked by full jsDeli
   Re-run: `node scripts/ghl-export.mjs out ghl-site https://cdn.jsdelivr.net/gh/johnclaudecm/apex-detail-ghl@main`
   then commit + push inside ghl-site/. jsDelivr caches @main up to ~12h after updates.
 
-## The exact next action
-Wait for John. Likely: help his buddy paste into GHL (CSS → page Custom CSS; body → Custom HTML element),
-or swap booking to a GHL form/calendar.
+## The exact next action (2026-12-02): FIRST /premium-site TEST BUILD
+John wants a 2nd premium detailing design, built with monokern's "$10k website" workflow
+(x.com/monokern/status/2071246711222055363). Plan: `~/.claude/plans/i-actually-wanna-make-composed-sedgewick-*.md`.
+- **Global skill** `/premium-site` is at `C:\Users\JohnClaudeDev\.claude\skills\premium-site\SKILL.md`, with
+  `ledger.md` next to it (sites used / liked / disliked).
+- **Isolated worktree:** `.worktrees/premium-site` on branch `test/premium-site`, excluded via `.git/info/exclude`.
+  It needs `npm install` inside it before the first build. ALL test work happens there; main, noir-v2 and the live demo stay untouched.
+  Merge only if John likes the result.
+- **uipro-cli 2.2.3 (UI/UX Pro Max) vetted:** clean. No install scripts. Default `init` copies bundled
+  templates (no network). Python scripts are stdlib-only and only write a design-system .md. Install ONLY in the
+  worktree, ONLY after John's OK: `npx --yes uipro-cli@2.2.3 init --ai claude` (no `--global`, no `--legacy`).
+  `--legacy` would download the latest GitHub release zip, which is unvetted.
+- **Steps:** `cd .worktrees/premium-site` → `npm install` → (uipro install if OK'd) → `/premium-site`. Niche = auto detailing.
+  Intake → 2 Sonnet research agents → top 10 → John picks → capture → build prompt → hero effect → review → polish → ledger.
+
+Older, still pending: help John's buddy paste the site into GHL, or swap booking to a GHL form/calendar.
 
 ## Pending decisions (owner must answer)
 - Meeting outcomes (calls/build split, money split, booking backend, hosting, next niches) → then update partner brief + HANDOFF.md.
