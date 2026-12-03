@@ -75,7 +75,7 @@ export function Process() {
               <article key={s.word} className={`process-step grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20 ${i === active ? 'is-active' : ''}`}>
                 <div className="step-photo mx-auto aspect-square w-full max-w-md overflow-hidden rounded-sm bg-white p-2.5 shadow-[0_30px_60px_-20px_rgba(23,22,19,.35)] sm:p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt={`${s.word} — step ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  <img src={s.src} alt={`${s.word} — step ${i + 1}`} loading="lazy" decoding="async" className="photo-grade h-full w-full object-cover" />
                 </div>
                 <div>
                   <p className="font-display text-3xl tabular-nums">

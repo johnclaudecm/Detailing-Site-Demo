@@ -26,7 +26,7 @@ export default function ServicesPage() {
             <Reveal key={s.id}>
               <article id={s.id} className="grid scroll-mt-28 items-center gap-8 md:grid-cols-2 md:gap-16">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={imgOf(s)} alt={s.name} loading="lazy" decoding="async" className={`aspect-[4/3] w-full rounded-2xl object-cover ${i % 2 ? 'md:order-2' : ''}`} />
+                <img src={imgOf(s)} alt={s.name} loading="lazy" decoding="async" className={`photo-grade aspect-[4/3] w-full rounded-2xl object-cover ${i % 2 ? 'md:order-2' : ''}`} />
                 <div>
                   <p className="text-xs tabular-nums text-[var(--accent)]">{String(i + 1).padStart(2, '0')} · {s.time}</p>
                   <h2 className="font-display mt-3 text-4xl sm:text-5xl">{s.name}</h2>

@@ -151,3 +151,7 @@
   .word-reveal .w { opacity: 1; filter: none; }
   .tile img, .tile .tile-cap, .service-row .row-photo, .service-row .row-arrow { transition: none; }
 }
+
+/* Polish (colour): one gentle grade on colour photos so loud stock (pink pads,
+   red paint, blue badges) sits closer to cream + green. Gallery stays true. */
+.photo-grade { filter: saturate(0.72) sepia(0.06); }

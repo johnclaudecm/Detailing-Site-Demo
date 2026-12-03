@@ -59,7 +59,7 @@ export function Footer() {
     <footer className="on-dark bg-[var(--ink)] text-[var(--cream)]">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
         <p className="font-display max-w-3xl text-balance text-4xl leading-[1.05] sm:text-6xl">
-          One car at a time, <em className="italic text-[#9fc7b0]">done properly.</em>
+          Your car, <em className="italic text-[#9fc7b0]">under the right light.</em>
         </p>
         <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>

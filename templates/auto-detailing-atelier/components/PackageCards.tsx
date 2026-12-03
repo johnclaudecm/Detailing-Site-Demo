@@ -18,7 +18,7 @@ export function PackageCards() {
               href="#book"
               onClick={() => book(s.id)}
               aria-label={`Book ${s.name}, ${price} + HST`}
-              className="on-dark group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl bg-[var(--ink)] p-5 text-white sm:aspect-[16/12] sm:p-7"
+              className="on-dark group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-2xl bg-[var(--ink)] p-5 text-white sm:aspect-[16/12] sm:min-h-0 sm:p-7"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -26,13 +26,13 @@ export function PackageCards() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.04]"
+                className="photo-grade absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.04]"
               />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
               <span className="relative self-start rounded-full bg-black/45 px-3 py-1 text-xs ring-1 ring-white/25 backdrop-blur">{s.tag}</span>
               <div className="relative">
                 <h3 className="font-display text-3xl leading-tight sm:text-4xl">{s.name}</h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">{s.line}</p>
+                <p className="mt-2 line-clamp-2 max-w-md text-sm leading-relaxed text-white/85 sm:line-clamp-none">{s.line}</p>
                 <div className="mt-5 flex items-center justify-between gap-4">
                   <p className="text-sm tabular-nums">
                     {price} <span className="text-white/70">+ HST</span>

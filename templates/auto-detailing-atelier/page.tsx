@@ -49,7 +49,7 @@ export default function Home() {
           <Reveal>
             <SectionHead
               eyebrow="Our services"
-              title={<>Considered care for paint, <em className="italic">interiors and protection.</em></>}
+              title={<>Six services, <em className="italic">from first wash to film.</em></>}
               link={{ href: '/services', label: 'All services' }}
             />
           </Reveal>
@@ -115,18 +115,18 @@ export default function Home() {
       <section className="px-3 py-3 sm:px-5 sm:py-5">
         <div className="on-dark relative isolate overflow-hidden rounded-2xl bg-[var(--ink)] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={site.media.gallery[1]} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />
+          <img src={site.media.gallery[0]} alt="" loading="lazy" decoding="async" className="photo-grade absolute inset-0 -z-10 h-full w-full object-cover opacity-80" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-black/60 via-black/30 to-black/60" />
           <div className="grid min-h-[34rem] gap-10 p-6 sm:p-12 lg:min-h-[40rem] lg:grid-cols-[1.4fr_1fr] lg:p-16">
             <Reveal>
               <p className="eyebrow text-white/80">The atelier</p>
               <h2 className="font-display mt-5 text-balance text-5xl leading-[0.98] text-white/80 sm:text-7xl lg:text-[6.5rem]">
-                A quiet bay for cars that matter.
+                Nothing leaves before the coating has cured.
               </h2>
             </Reveal>
             <Reveal delay={150} className="self-end">
               <p className="max-w-sm text-base leading-relaxed text-white/90">
-                One car in the studio at a time. Filtered light, controlled temperature, and no queue behind you — so nothing gets rushed, least of all the cure.
+                One bay, filtered light and a steady 20°C. Coatings cure indoors overnight, so you collect a finished car — not one that needs another day.
               </p>
               <Button href="/about" variant="outlineLight" className="mt-8">
                 Inside the atelier

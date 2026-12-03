@@ -29,7 +29,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
     <>
       <video
         ref={ref}
-        className="hero-media absolute inset-0 h-full w-full object-cover"
+        className="hero-media photo-grade absolute inset-0 h-full w-full object-cover"
         muted
         loop
         playsInline

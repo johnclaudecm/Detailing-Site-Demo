@@ -19,7 +19,7 @@ export function Reviews() {
   return (
     <section aria-roledescription="carousel" aria-label="Client reviews" className="on-dark relative overflow-hidden px-4 py-16 sm:px-8 sm:py-28">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={site.media.compareAfter} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={site.media.compareAfter} alt="" loading="lazy" decoding="async" className="photo-grade absolute inset-0 h-full w-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-black/20" />
       <div className="relative mx-auto max-w-3xl rounded-sm bg-[var(--accent)] px-6 py-10 text-white shadow-2xl sm:px-14 sm:py-14">
         <div className="flex items-start justify-between">

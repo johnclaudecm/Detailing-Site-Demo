@@ -7,11 +7,11 @@ export const site = {
   logo: 'LA',
   serviceLabel: 'Auto Detailing',
   tagline:
-    'Paint correction, ceramic coating and protection film in Oakville — one car at a time, by appointment.',
+    'Paint correction, ceramic coating and protection film in Oakville. Fixed prices, by appointment.',
   description:
     'Auto detailing atelier in Oakville, ON: paint correction, ceramic coating, paint protection film and interior restoration for Oakville, Burlington and Mississauga. Fixed prices in CAD + HST.',
   eyebrow: 'Oakville’s detailing atelier',
-  headline: 'Quiet, careful work on cars that matter',
+  headline: 'Swirl-free paint, one car at a time',
   phone: '905-555-0142',
   email: 'studio@lumenatelier.example',
   address: 'Unit 7, 1240 Speers Road, Oakville, ON L6L 2X4',
