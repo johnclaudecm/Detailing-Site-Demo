@@ -15,11 +15,11 @@
 ```
 
 ## Current state (2026-12-03)
-- Branch `test/premium-site` (worktree `.worktrees/premium-site`): active demo in src/ = **auto-detailing-atelier**.
-  On main the active demo is still **auto-detailing-noir-v2** (the live flagship). `sitebuilder demo <template>` to switch.
+- Active demo in src/ = **auto-detailing-atelier** (since merge fd106a1). The live flagship is still
+  **auto-detailing-noir-v2** (redeploy steps below switch to it first). `sitebuilder demo <template>` to switch.
 - 2026-11-30: GitHub remote = private github.com/johnclaudecm/Detailing-Site-Demo. Noir V2 demo uploaded to Vercel project `detailing-demo` (static `out/`, deployed from a scratch dir via `vercel link --project detailing-demo` + `vercel deploy --prod`) LIVE at https://apexdetail-demo.vercel.app (detailing-demo.vercel.app is someone else's project, not ours). Static deploys need `vercel.json {"cleanUrls": true}` in the out dir or /services etc. 404. Registry still empty (no real lead).
 
-## Atelier template (2026-12-03) — branch test/premium-site, NOT merged, NOT pushed
+## Atelier template (2026-12-03) — merged to main (fd106a1), NOT pushed, NOT deployed
 - `templates/auto-detailing-atelier/` = Lumen Auto Atelier demo (Oakville). Brief + refs:
   `docs/reference/auto-detailing-atelier/{BUILD,REFERENCE}.md` + 12 screenshots.
 - Cream + ink + racing green `#1f4a37`; Instrument Serif + Geist (next/font, no deps).
@@ -92,8 +92,7 @@
 - John's rule: push/deploy only when he says "ship it"; otherwise commit locally.
 
 ## Next 3 steps
-- **Atelier:** John decides: merge `test/premium-site` → main, or keep as a test branch.
-  Swap in a bright studio hero clip when he has one (same filename).
+- **Atelier:** merged. Swap in a bright studio hero clip when John has one (same filename).
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
    design 7.2; rounds 1–2 done in commits 494f9f0…0e6bc79: owner strip, size-switch pricing,
    focus rings, MobileMenu, HeroVideo, stats bar).
