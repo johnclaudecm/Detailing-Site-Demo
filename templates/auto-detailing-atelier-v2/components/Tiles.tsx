@@ -21,7 +21,7 @@ export function Tiles() {
           <img src={t.src} alt={`${t.word}: ${t.note}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <div className="tile-cap absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em]">/ {t.word}</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em]">/ {t.word}</p>
             <p className="mt-1 text-sm text-white/80">{t.note}</p>
           </div>
         </li>

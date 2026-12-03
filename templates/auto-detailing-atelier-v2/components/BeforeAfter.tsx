@@ -10,7 +10,7 @@ import { site } from '@/site-config';
 export function BeforeAfter() {
   const [position, setPosition] = useState(50);
   if (!site.media.compareBefore || !site.media.compareAfter) return null;
-  const tag = 'absolute top-4 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.16em]';
+  const tag = 'absolute top-4 rounded-full px-3 py-1 text-[13px] font-medium uppercase tracking-[0.16em]';
 
   return (
     <div className="relative aspect-[4/3] select-none overflow-hidden rounded-2xl bg-[var(--ink)] lg:aspect-[16/9]">
@@ -29,6 +29,7 @@ export function BeforeAfter() {
         value={position}
         onChange={(e) => setPosition(Number(e.target.value))}
         aria-label="Compare before and after"
+        aria-valuetext={`${100 - position}% before, ${position}% after`}
         className="peer absolute inset-0 z-10 h-full w-full cursor-ew-resize appearance-none bg-transparent opacity-0"
       />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-white" style={{ left: `${position}%` }}>
@@ -38,7 +39,8 @@ export function BeforeAfter() {
           </svg>
         </span>
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-[var(--accent)] peer-focus-visible:ring-4" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-inset ring-[var(--cream)] peer-focus-visible:ring-4" />
+      {/* inset cream ring: an outer ring is clipped by overflow-hidden, and the input itself is invisible */}
     </div>
   );
 }

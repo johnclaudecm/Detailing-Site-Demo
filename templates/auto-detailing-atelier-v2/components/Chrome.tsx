@@ -27,12 +27,12 @@ export function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <a href={tel} className="hidden min-h-11 items-center rounded-lg border border-[var(--line)] px-4 text-sm tabular-nums transition-colors hover:border-[var(--ink)] md:inline-flex">
+          <a href={tel} className="hidden min-h-11 items-center rounded-full border border-[var(--line)] px-4 text-sm tabular-nums transition-colors hover:border-[var(--ink)] md:inline-flex">
             {site.phone}
           </a>
           <a
             href="/#book"
-            className="group hidden min-h-11 items-center gap-3 rounded-lg bg-[var(--ink)] px-5 text-sm font-medium text-[var(--cream)] transition-colors duration-300 hover:bg-[var(--accent)] sm:inline-flex"
+            className="group hidden min-h-11 items-center gap-3 rounded-full bg-[var(--ink)] px-5 text-sm font-medium text-[var(--cream)] transition-colors duration-300 hover:bg-[var(--accent)] sm:inline-flex"
           >
             {site.headerCta}
             <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -43,7 +43,7 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <a href={tel} className="mt-1 block rounded-lg bg-[var(--ink)] px-3 py-3 text-center text-sm font-medium text-[var(--cream)]">
+            <a href={tel} className="mt-1 block rounded-full bg-[var(--ink)] px-3 py-3 text-center text-sm font-medium text-[var(--cream)]">
               Call {site.phone}
             </a>
           </MobileMenu>
@@ -54,7 +54,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const h = 'text-xs font-semibold uppercase tracking-[0.16em] text-[var(--cream)]/60';
+  const h = 'text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--cream)]/60';
   return (
     <footer className="on-dark bg-[var(--ink)] text-[var(--cream)]">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
@@ -116,7 +116,7 @@ export function StickyCallBar() {
         </svg>
         <span className="whitespace-nowrap">{site.phone}</span>
       </a>
-      <a href="/#book" className="flex-[1.2] bg-[var(--accent)] py-3.5 text-center text-base font-medium text-white">
+      <a href="/#book" className="flex-[1.2] bg-[var(--accent)] focus-visible:![outline-color:var(--cream)] focus-visible:![outline-offset:-5px] py-3.5 text-center text-base font-medium text-white">
         {site.stickyCta}
       </a>
     </div>

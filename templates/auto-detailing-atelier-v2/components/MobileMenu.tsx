@@ -25,7 +25,7 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
 
   return (
     <details ref={ref} className="relative lg:hidden">
-      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-lg border border-[var(--line)] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-[var(--line)] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Menu</span>
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />

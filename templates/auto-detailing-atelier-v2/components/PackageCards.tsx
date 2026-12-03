@@ -28,8 +28,8 @@ export function PackageCards() {
                 decoding="async"
                 className="photo-grade absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.04]"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
-              <span className={`relative self-start rounded-full px-3 py-1 text-xs ring-1 backdrop-blur ${s.featured ? 'bg-[var(--accent)] font-medium ring-white/40' : 'bg-black/45 ring-white/25'}`}>{s.tag}</span>
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
+              <span className={`relative self-start rounded-full px-3 py-1 text-[13px] ring-1 backdrop-blur ${s.featured ? 'bg-[var(--accent)] font-medium ring-white/40' : 'bg-black/60 ring-white/25'}`}>{s.tag}</span>
               <div className="relative">
                 <h3 className="font-display text-3xl leading-tight sm:text-4xl">{s.name}</h3>
                 <p className="mt-2 line-clamp-2 max-w-md text-[15px] leading-relaxed text-white/85 sm:line-clamp-none">{s.line}</p>

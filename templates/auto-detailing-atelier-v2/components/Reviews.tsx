@@ -21,6 +21,12 @@ export function Reviews() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={site.media.compareAfter} alt="" loading="lazy" decoding="async" className="photo-grade absolute inset-0 h-full w-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-black/20" />
+      {site.reviewCount > 0 && (
+        <p className="relative mx-auto mb-4 max-w-3xl text-sm text-white [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">
+          <span aria-hidden className="tracking-[0.12em] text-[#e9c46a]">★★★★★</span>{' '}
+          {site.rating.toFixed(1)} from {site.reviewCount.toLocaleString('en-CA')} Google reviews
+        </p>
+      )}
       <div className="relative mx-auto max-w-3xl rounded-sm bg-[var(--accent)] px-6 py-10 text-white shadow-2xl sm:px-14 sm:py-14">
         <div className="flex items-start justify-between">
           <span aria-hidden className="font-display text-6xl leading-none text-white/50">“</span>
