@@ -48,6 +48,11 @@
 ## GHL export (2026-11-30)
 - PUBLIC repo https://github.com/johnclaudecm/apex-detail-ghl = 5 HTML pages + styles.css + images/ + fonts/, all via jsDelivr URLs, no JS.
 - Built by `scripts/ghl-export.mjs` from out/ into `ghl-site/` (own repo, in .git/info/exclude).
+- 2026-12-03: Atelier V2 exported to `ghl-atelier/` (own local repo, excluded, NO remote yet). Its URLs
+  point at jsDelivr `johnclaudecm/lumen-atelier-ghl@main` — create that PUBLIC repo with exactly that
+  name before pushing, or re-run the export with the new name. Usage:
+  `node scripts/ghl-export.mjs out ghl-atelier <cdn> auto-detailing-atelier-v2 scripts/ghl-nojs-atelier.css`
+  (build with `sitebuilder demo auto-detailing-atelier-v2` first). Not uploaded to GHL (John's call).
 - Private repo branch `site-html` = raw out/ export.
 
 ## DONE this session
