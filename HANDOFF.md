@@ -1,4 +1,4 @@
-# HANDOFF — Atelier template done (/premium-site steps 1–9), branch test/premium-site
+# HANDOFF — Atelier V2 polished + approved by John (main, not pushed past 05d5a0d)
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -11,15 +11,26 @@
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
 ✅ —   Noir V2 (HQD finish)      ████████████████  100%
 ✅ —   Atelier (/premium-site)   ████████████████  100%
+✅ —   Atelier V2 polish         ████████████████  100%
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← NEXT: first real lead, or P8
 ```
 
 ## Current state (2026-12-03)
-- Active demo in src/ = **auto-detailing-atelier** (since merge fd106a1). The live flagship is still
+- Active demo in src/ = **auto-detailing-atelier-v2** (polish copy of atelier; V1 frozen). The live flagship is still
   **auto-detailing-noir-v2** (redeploy steps below switch to it first). `sitebuilder demo <template>` to switch.
 - 2026-11-30: GitHub remote = private github.com/johnclaudecm/Detailing-Site-Demo. Noir V2 demo uploaded to Vercel project `detailing-demo` (static `out/`, deployed from a scratch dir via `vercel link --project detailing-demo` + `vercel deploy --prod`) LIVE at https://apexdetail-demo.vercel.app (detailing-demo.vercel.app is someone else's project, not ours). Static deploys need `vercel.json {"cleanUrls": true}` in the out dir or /services etc. 404. Registry still empty (no real lead).
 
-## Atelier template (2026-12-03) — merged to main (fd106a1), NOT pushed, NOT deployed
+## Atelier V2 (2026-12-03) — John approved; committed on main, NOT pushed, NOT deployed
+- `templates/auto-detailing-atelier-v2/` + `public/media/auto-detailing-atelier-v2/` (scaffold dfce6d6).
+- Critique round 1 (2 Sonnet critics, brief `docs/reference/auto-detailing-atelier/CRITIC-BRIEF.md`,
+  keep it word-for-word): sales 6.5, design 8 → fixes A/B/C (ae541f2, 7277bda, c95f71b) → round 2:
+  sales 8, design 8 → round-2 fixes bb3be24 (not re-scored). John skipped: SUV-pricing FAQ, hero
+  tagline rewrite, statement-band swap, Process pre-blur, hide-header-on-scroll.
+- Hero proof line + review caption say "Google reviews" (same convention as the other templates).
+- Screenshots: headless Chrome + CDP script (scroll per viewport, 1440x900 + 375x812@2x); a tall
+  `--window-size` breaks 100svh heroes.
+
+## Atelier template V1 (2026-12-03) — merged to main (fd106a1), frozen
 - `templates/auto-detailing-atelier/` = Lumen Auto Atelier demo (Oakville). Brief + refs:
   `docs/reference/auto-detailing-atelier/{BUILD,REFERENCE}.md` + 12 screenshots.
 - Cream + ink + racing green `#1f4a37`; Instrument Serif + Geist (next/font, no deps).
