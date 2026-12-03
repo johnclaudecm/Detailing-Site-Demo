@@ -1,8 +1,16 @@
 # Session handoff
 
-**Updated:** 2026-11-30 ~16:30 (GHL export repo made public; repair + brief still parked)
+**Updated:** 2026-12-03 (/premium-site steps 1–5 done in the worktree; build next)
 **Resume mode:** pickup
 **Engine:** none (freeform build)
+
+## ▶ CURRENT (2026-12-03): build Lumen Auto Atelier in `.worktrees/premium-site`
+- **Done:**
+  - npm install and UI/UX Pro Max 2.2.3, both in the worktree only. The uipro files are untracked under `.claude/skills/` and need a fresh session to load.
+  - Intake, research, top 10, picks and 12 section screenshots, all approved by John.
+- **Read first:** `.worktrees/premium-site/docs/reference/auto-detailing-atelier/BUILD.md`. It has the shop, fonts, colour, motion, sections and remaining steps. REFERENCE.md sits next to it. Commit f1637d6 is on `test/premium-site`.
+- **Next:** in a fresh session opened in the worktree, run `/ui-ux-pro-max` → build `templates/auto-detailing-atelier/` → premium-site steps 6–9.
+- The older notes below are still valid background.
 
 ## Links
 - Live demo (Noir V2 detailing): https://apexdetail-demo.vercel.app
