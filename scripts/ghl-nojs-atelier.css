@@ -1,0 +1,14 @@
+/* Atelier on GHL: the export strips all JS, so undo the parts that need it. */
+
+/* Process: the desktop pin + crossfade is driven by scroll JS — show the plain stacked list instead */
+.process-track { height: auto !important; }
+.process-stage { position: static !important; height: auto !important; overflow: visible !important; padding-block: 5rem !important; }
+.process-steps { gap: 4rem !important; }
+.process-step { grid-area: auto !important; opacity: 1 !important; visibility: visible !important; }
+.process-step .step-word, .process-step .step-photo { transform: none !important; }
+.process-step:not(:last-child) > div:last-child > div:last-child { display: none !important; } /* one CTA, after the last step */
+.process-bg { display: none !important; }
+
+/* Controls that do nothing without JS */
+button[aria-label="Previous review"], button[aria-label="Next review"],
+button[aria-label$="background video"] { display: none !important; }

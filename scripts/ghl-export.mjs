@@ -1,10 +1,12 @@
 // Turn the Next static export (out/) into plain HTML + one CSS + images for GHL.
-// usage: node ghl-export.mjs <outDir> <destDir> <cdnBase>
+// usage: node ghl-export.mjs <outDir> <destDir> <cdnBase> [template] [extra.css]
+//   template  = the build's template (media folder), default auto-detailing-noir-v2
+//   extra.css = appended to styles.css (no-JS fallbacks, e.g. scripts/ghl-nojs-atelier.css)
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [outDir, dest, cdn] = process.argv.slice(2);
-const media = 'media/auto-detailing-noir-v2';
+const [outDir, dest, cdn, template = 'auto-detailing-noir-v2', extraCss] = process.argv.slice(2);
+const media = `media/${template}`;
 fs.mkdirSync(path.join(dest, 'images'), { recursive: true });
 fs.mkdirSync(path.join(dest, 'fonts'), { recursive: true });
 
@@ -13,12 +15,18 @@ for (const f of fs.readdirSync(path.join(outDir, media)))
   if (/\.(jpe?g|png|webp|mp4)$/i.test(f)) fs.copyFileSync(path.join(outDir, media, f), path.join(dest, 'images', f));
 
 // css: one file, fonts pointed at the CDN copy
-const cssDir = path.join(outDir, '_next/static/css');
-let css = fs.readdirSync(cssDir).map((f) => fs.readFileSync(path.join(cssDir, f), 'utf8')).join('\n');
+// Next 16 writes CSS to _next/static/chunks/, older builds to _next/static/css/
+const cssFiles = ['css', 'chunks']
+  .map((d) => path.join(outDir, '_next/static', d))
+  .filter((d) => fs.existsSync(d))
+  .flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.css')).map((f) => path.join(d, f)));
+if (!cssFiles.length) throw new Error('no CSS found in the build');
+let css = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 css = css.replace(/url\(\/_next\/static\/media\/([^)]+)\)/g, (_, f) => {
   fs.copyFileSync(path.join(outDir, '_next/static/media', f), path.join(dest, 'fonts', f));
   return `url(${cdn}/fonts/${f})`;
 });
+if (extraCss) css += '\n/* GHL: no-JS fallbacks */\n' + fs.readFileSync(extraCss, 'utf8');
 fs.writeFileSync(path.join(dest, 'styles.css'), css);
 
 for (const page of ['index', 'services', 'about', 'contact', 'gallery']) {
