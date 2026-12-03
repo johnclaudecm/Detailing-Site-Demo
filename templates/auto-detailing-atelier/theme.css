@@ -1,0 +1,157 @@
+/* auto-detailing-atelier — template-only styles (imported by ./layout.tsx).
+   Light editorial: warm cream + near-black ink + deep racing green (--accent).
+   Motion is "rich but calm": transform/opacity only, lighter on phones,
+   everything off under prefers-reduced-motion (bottom of file). */
+
+.atelier {
+  --cream: #f4efe6;
+  --paper: #faf8f3;
+  --ink: #171613;
+  --muted: #59554d; /* 6.6:1 on cream */
+  --line: rgba(23, 22, 19, 0.14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* calm ease-out */
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Small caps eyebrow with a dot (ref 6) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---- Scroll reveal (components/Reveal.tsx). Hidden only once JS runs. ---- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (max-width: 767px) {
+  .js .reveal { transform: translateY(12px); transition-duration: 0.6s; } /* lighter on phones */
+}
+
+/* ---- Hero: slow settle of the video (ref 1) ---- */
+@keyframes atelier-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero-media { animation: atelier-settle 2.4s var(--ease) both; }
+@keyframes atelier-rise { from { opacity: 0; transform: translateY(18px); } }
+.hero-line { animation: atelier-rise 1.1s var(--ease) both; animation-delay: var(--d, 0ms); }
+
+/* ---- Service rows: faint photo behind each row (ref 3) ---- */
+.service-row .row-photo { opacity: 0.1; filter: grayscale(1); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+.service-row .row-arrow { transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease); }
+@media (hover: hover) {
+  .service-row:hover .row-photo { opacity: 0.22; transform: scale(1.03); }
+  .service-row:hover .row-arrow { transform: translateX(4px); background: var(--accent); color: #fff; }
+}
+
+/* ---- Hover photo tiles with slash captions (ref 5) ---- */
+.tile img { filter: grayscale(1) contrast(1.05); transition: filter 0.6s var(--ease), transform 0.9s var(--ease); }
+.tile .tile-cap { transition: transform 0.5s var(--ease), opacity 0.5s var(--ease); }
+@media (hover: hover) {
+  .tile .tile-cap { opacity: 0; transform: translateY(14px); }
+  .tile:hover img, .tile:focus-within img { filter: grayscale(0); transform: scale(1.04); }
+  .tile:hover .tile-cap, .tile:focus-within .tile-cap { opacity: 1; transform: none; }
+}
+
+/* ---- Word reveal (ref 10): --p (0→1) set by WordReveal.tsx; each word
+   sharpens in turn. Blur only on desktop — phones fade only. ---- */
+.word-reveal .w {
+  --t: clamp(0, calc(var(--p, 1) * var(--n) - var(--i)), 1);
+  opacity: calc(0.14 + 0.86 * var(--t));
+  transition: opacity 0.2s linear, filter 0.2s linear;
+}
+@media (min-width: 768px) {
+  .word-reveal .w { filter: blur(calc((1 - var(--t)) * 6px)); }
+}
+
+/* ---- Pinned process (ref 11). Phones / reduced motion: plain stacked list.
+   Desktop: tall track, sticky stage, the three steps share one grid cell and
+   crossfade on data-active (Process.tsx). ---- */
+.process-bg { display: none; }
+.process-steps { display: grid; gap: 4rem; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .process-bg { display: block; }
+  .process-steps { gap: 0; }
+  .process-track { height: 320vh; }
+  .process-stage { position: sticky; top: 0; height: 100vh; display: grid; align-items: center; overflow: hidden; }
+  .process-steps { display: grid; }
+  .process-step { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.8s var(--ease), visibility 0s 0.8s; }
+  .process-step .step-word { transform: translateY(24px); transition: transform 1s var(--ease); }
+  .process-step .step-photo { transform: scale(0.96); transition: transform 1s var(--ease); }
+  .process-step.is-active { opacity: 1; visibility: visible; transition: opacity 0.8s var(--ease), visibility 0s; }
+  .process-step.is-active .step-word,
+  .process-step.is-active .step-photo { transform: none; }
+  .process-bg { transition: opacity 0.8s var(--ease); }
+}
+
+/* ---- Thin page-progress line (ref 10): CSS scroll timeline, no JS ---- */
+.page-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .page-progress {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 40;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      animation: atelier-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes atelier-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Hide native scrollbar on snap strips */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Keyboard focus: green ring on cream, cream ring on dark/green */
+.atelier a:focus-visible,
+.atelier button:focus-visible,
+.atelier summary:focus-visible,
+.atelier input:focus-visible,
+.atelier textarea:focus-visible,
+.atelier [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.atelier .on-dark a:focus-visible,
+.atelier .on-dark button:focus-visible { outline-color: var(--cream); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; } /* globals.css sets smooth for every template */
+  .hero-media, .hero-line { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .word-reveal .w { opacity: 1; filter: none; }
+  .tile img, .tile .tile-cap, .service-row .row-photo, .service-row .row-arrow { transition: none; }
+}
+
+/* Polish (colour): one gentle grade on colour photos so loud stock (pink pads,
+   red paint, blue badges) sits closer to cream + green. Gallery stays true. */
+.photo-grade { filter: saturate(0.72) sepia(0.06); }

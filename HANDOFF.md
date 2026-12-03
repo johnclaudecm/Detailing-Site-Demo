@@ -1,4 +1,4 @@
-# HANDOFF — Noir V2 critique r3 quick fixes applied
+# HANDOFF — Atelier template done (/premium-site steps 1–9), branch test/premium-site
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -10,12 +10,29 @@
 ✅ P7  Named templates + noir    ████████████████ 100%
 🔄 —   Light-template fixes      ██████████████░░   85%   ← done; re-score parked
 ✅ —   Noir V2 (HQD finish)      ████████████████  100%
+✅ —   Atelier (/premium-site)   ████████████████  100%
 ⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← NEXT: first real lead, or P8
 ```
 
-## Current state (2026-11-28)
-- Active demo in src/: **auto-detailing-noir-v2** (the live flagship) (`sitebuilder demo <template>` to switch).
+## Current state (2026-12-03)
+- Branch `test/premium-site` (worktree `.worktrees/premium-site`): active demo in src/ = **auto-detailing-atelier**.
+  On main the active demo is still **auto-detailing-noir-v2** (the live flagship). `sitebuilder demo <template>` to switch.
 - 2026-11-30: GitHub remote = private github.com/johnclaudecm/Detailing-Site-Demo. Noir V2 demo uploaded to Vercel project `detailing-demo` (static `out/`, deployed from a scratch dir via `vercel link --project detailing-demo` + `vercel deploy --prod`) LIVE at https://apexdetail-demo.vercel.app (detailing-demo.vercel.app is someone else's project, not ours). Static deploys need `vercel.json {"cleanUrls": true}` in the out dir or /services etc. 404. Registry still empty (no real lead).
+
+## Atelier template (2026-12-03) — branch test/premium-site, NOT merged, NOT pushed
+- `templates/auto-detailing-atelier/` = Lumen Auto Atelier demo (Oakville). Brief + refs:
+  `docs/reference/auto-detailing-atelier/{BUILD,REFERENCE}.md` + 12 screenshots.
+- Cream + ink + racing green `#1f4a37`; Instrument Serif + Geist (next/font, no deps).
+- Sections: floating nav card, video hero, service rows (overview, no prices), mono hover
+  tiles, word reveal + pinned 3-step process, package cards (prices live here), BMW slider,
+  green review slider, statement band, 5-step booking, FAQ, footer. Contact page has the map.
+- One price list: `components/packages.ts` (rows, cards, booking). Card → `atelier:book` event.
+- `.photo-grade` tames loud stock; media = copies of auto-detailing stock in
+  `public/media/auto-detailing-atelier/` (gap: needs a bright studio hero clip — CREDITS.md).
+- John rejected the cursor "inspection light" hero effect (removed; logged in ledger).
+- Commits: f407c27 build · b2e565e light · 945005a review (light out, contact map) · 0eae7e8 polish.
+- Verified: build green, 375px no overflow, booking end-to-end, no console errors.
+  Not verified in a real browser: prefers-reduced-motion (CSS + JS paths present).
 
 ## GHL export (2026-11-30)
 - PUBLIC repo https://github.com/johnclaudecm/apex-detail-ghl = 5 HTML pages + styles.css + images/ + fonts/, all via jsDelivr URLs, no JS.
@@ -75,6 +92,8 @@
 - John's rule: push/deploy only when he says "ship it"; otherwise commit locally.
 
 ## Next 3 steps
+- **Atelier:** John decides: merge `test/premium-site` → main, or keep as a test branch.
+  Swap in a bright studio hero clip when he has one (same filename).
 0. **Noir round 3 DONE** — re-run the 2 Sonnet critics to re-score (was (scores now sales 8.2,
    design 7.2; rounds 1–2 done in commits 494f9f0…0e6bc79: owner strip, size-switch pricing,
    focus rings, MobileMenu, HeroVideo, stats bar).
