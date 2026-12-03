@@ -14,6 +14,7 @@ template only.
 | `auto-detailing-noir` | 🧊 V1 frozen — dark premium design (ref: REFERENCE.md) (niche: auto-detailing) | `#2dd4bf` | Apex Detail Studio | 2026-11-28 |
 | `auto-detailing-noir-v2` | 🔄 Building — V2 to Hyer Quality Detail finish (spec `docs/reference/hqd/SPEC.md`), scaffold = V1 copy (niche: auto-detailing) | `#2dd4bf` | Apex Detail Studio | — |
 | `auto-detailing-atelier` | ✅ Completed — /premium-site test: minimal luxury, light editorial (refs `docs/reference/auto-detailing-atelier/`) (niche: auto-detailing) | `#1f4a37` | Lumen Auto Atelier | 2026-12-03 |
+| `auto-detailing-atelier-v2` | 🔄 Polishing — V2 critique round on a copy of atelier V1 (V1 untouched) (niche: auto-detailing) | `#1f4a37` | Lumen Auto Atelier | — |
 
 **Template name vs niche.** The folder name is the *template name* — how you
 recall a design (`sitebuilder templates` lists them, `sitebuilder demo <name>`
