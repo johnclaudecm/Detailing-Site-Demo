@@ -73,7 +73,7 @@ export function Process() {
           <div className="process-steps">
             {STEPS.map((s, i) => (
               <article key={s.word} className={`process-step grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20 ${i === active ? 'is-active' : ''}`}>
-                <div className="step-photo mx-auto aspect-square w-full max-w-md overflow-hidden rounded-sm bg-white p-2.5 shadow-[0_30px_60px_-20px_rgba(23,22,19,.35)] sm:p-3">
+                <div className="step-photo mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-xl bg-white sm:aspect-square p-2.5 shadow-[0_30px_60px_-20px_rgba(23,22,19,.35)] sm:p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.src} alt={`${s.word} — step ${i + 1}`} loading="lazy" decoding="async" className="photo-grade h-full w-full object-cover" />
                 </div>
@@ -81,9 +81,12 @@ export function Process() {
                   <p className="font-display text-3xl tabular-nums">
                     {String(i + 1).padStart(2, '0')} <span className="text-[var(--muted)]">/ {total}</span>
                   </p>
-                  <h3 className="step-word font-display mt-4 text-7xl leading-none text-[var(--accent)] sm:text-8xl lg:text-[8.5rem]">{s.word}</h3>
+                  <h3 className="step-word font-display mt-4 text-6xl leading-none text-[var(--accent)] sm:text-8xl lg:text-[8.5rem]">{s.word}</h3>
                   <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg">{s.text}</p>
-                  <Button href="#book" variant="outline" className="mt-8">Start with an inspection</Button>
+                  {/* stacked list (phones): one CTA after the last step; desktop crossfade shows it on every step */}
+                  <div className={i < STEPS.length - 1 ? 'hidden lg:block' : ''}>
+                    <Button href="#book" variant="outline" className="mt-8">Start with an inspection</Button>
+                  </div>
                 </div>
               </article>
             ))}

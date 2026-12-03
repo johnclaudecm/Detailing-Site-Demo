@@ -93,7 +93,7 @@ export function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-[var(--cream)]/80">{site.neighbourhoods.join(' · ')}</p>
           </div>
         </div>
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-[var(--cream)]/60">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[var(--cream)]/60">
           <p>© {new Date().getFullYear()} {site.name}. Prices in CAD + HST.</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
             {NAV.map((n) => (

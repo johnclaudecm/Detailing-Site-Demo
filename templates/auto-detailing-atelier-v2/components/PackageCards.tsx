@@ -32,7 +32,7 @@ export function PackageCards() {
               <span className={`relative self-start rounded-full px-3 py-1 text-xs ring-1 backdrop-blur ${s.featured ? 'bg-[var(--accent)] font-medium ring-white/40' : 'bg-black/45 ring-white/25'}`}>{s.tag}</span>
               <div className="relative">
                 <h3 className="font-display text-3xl leading-tight sm:text-4xl">{s.name}</h3>
-                <p className="mt-2 line-clamp-2 max-w-md text-sm leading-relaxed text-white/85 sm:line-clamp-none">{s.line}</p>
+                <p className="mt-2 line-clamp-2 max-w-md text-[15px] leading-relaxed text-white/85 sm:line-clamp-none">{s.line}</p>
                 <div className="mt-5 flex items-center justify-between gap-4">
                   <p className="text-sm tabular-nums">
                     {price} <span className="text-white/70">+ HST</span>

@@ -60,6 +60,7 @@
 
 /* ---- Service rows: faint photo behind each row (ref 3) ---- */
 .service-row .row-photo { opacity: 0.1; filter: grayscale(1); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+@media (max-width: 767px) { .service-row .row-photo { opacity: 0.05; } } /* stays a hint on phones, never muddy */
 .service-row .row-arrow { transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease); }
 @media (hover: hover) {
   .service-row:hover .row-photo { opacity: 0.22; transform: scale(1.03); }
