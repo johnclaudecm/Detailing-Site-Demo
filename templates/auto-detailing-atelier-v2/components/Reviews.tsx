@@ -24,13 +24,22 @@ export function Reviews() {
       <div className="relative mx-auto max-w-3xl rounded-sm bg-[var(--accent)] px-6 py-10 text-white shadow-2xl sm:px-14 sm:py-14">
         <div className="flex items-start justify-between">
           <span aria-hidden className="font-display text-6xl leading-none text-white/50">“</span>
-          <p className="text-sm tabular-nums text-white/70" aria-live="polite">
+          <p aria-hidden className="text-sm tabular-nums text-white/70">
             {pad(i + 1)} <span className="px-1">|</span> {pad(list.length)}
           </p>
         </div>
-        <blockquote key={i} className="hero-line font-display mt-2 min-h-[9.5em] text-[1.65rem] leading-snug sm:min-h-[7em] sm:text-4xl">
-          {r.text}
-        </blockquote>
+        {/* every quote shares one grid cell, so the card is as tall as the longest — no magic min-height */}
+        <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${list.length}`} aria-live="polite" className="mt-2 grid">
+          {list.map((x, j) => (
+            <blockquote
+              key={j === i ? `on-${j}` : `off-${j}`}
+              aria-hidden={j !== i}
+              className={`font-display [grid-area:1/1] text-[1.65rem] leading-snug sm:text-4xl ${j === i ? 'hero-line' : 'invisible'}`}
+            >
+              {x.text}
+            </blockquote>
+          ))}
+        </div>
         <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
           <p className="text-sm">
             <span className="block tracking-[0.12em] text-[#e9c46a]" aria-label="5 out of 5 stars">★★★★★</span>

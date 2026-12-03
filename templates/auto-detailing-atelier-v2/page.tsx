@@ -190,7 +190,7 @@ export default function Home() {
               <details key={f.q} name="faq" open={i === 0} className="group border-b border-[var(--line)]">
                 <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--line)] text-xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--line)] text-xl font-light transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">+</span>
                 </summary>
                 <p className="max-w-2xl pb-6 leading-relaxed text-[var(--muted)]">{f.a}</p>
               </details>

@@ -74,8 +74,8 @@ export function Footer() {
           </div>
           <div>
             <p className={h}>Contact</p>
-            <p className="mt-2"><a href={tel} className="inline-block py-2 text-lg tabular-nums hover:text-[#9fc7b0]">{site.phone}</a></p>
-            <p className="break-all"><a href={`mailto:${site.email}`} className="inline-block py-2 text-sm text-[var(--cream)]/80 hover:text-white">{site.email}</a></p>
+            <p className="mt-2"><a href={tel} className="inline-flex min-h-11 items-center text-lg tabular-nums hover:text-[#9fc7b0]">{site.phone}</a></p>
+            <p className="break-all"><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center text-sm text-[var(--cream)]/80 hover:text-white">{site.email}</a></p>
           </div>
           <div>
             <p className={h}>Hours</p>
@@ -97,7 +97,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {site.name}. Prices in CAD + HST.</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="inline-block py-2 hover:text-white">{n.label}</Link>
+              <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-white">{n.label}</Link>
             ))}
           </nav>
         </div>

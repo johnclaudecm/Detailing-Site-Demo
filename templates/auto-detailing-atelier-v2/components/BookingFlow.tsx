@@ -272,7 +272,7 @@ export function BookingFlow() {
           type="button"
           disabled={!ok}
           onClick={() => (step === 4 ? setSent(true) : setStep((s) => s + 1))}
-          className="min-h-12 rounded-full bg-[var(--ink)] px-7 text-sm font-medium text-[var(--cream)] transition-colors duration-300 enabled:hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-12 rounded-full bg-[var(--ink)] px-7 text-sm font-medium text-[var(--cream)] transition-colors duration-300 enabled:hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:bg-[var(--line)] disabled:text-[var(--muted)]"
         >
           {step === 4 ? 'Send my request' : 'Next'}
         </button>

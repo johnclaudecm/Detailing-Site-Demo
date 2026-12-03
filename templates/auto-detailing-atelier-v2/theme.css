@@ -142,7 +142,9 @@
   outline-offset: 3px;
 }
 .atelier .on-dark a:focus-visible,
-.atelier .on-dark button:focus-visible { outline-color: var(--cream); }
+.atelier .on-dark button:focus-visible,
+.atelier a.on-dark:focus-visible { outline-color: var(--cream); }
+.atelier a.on-dark:focus-visible { box-shadow: 0 0 0 5px var(--ink); } /* dark halo so the cream ring reads on the cream page too */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; } /* globals.css sets smooth for every template */
