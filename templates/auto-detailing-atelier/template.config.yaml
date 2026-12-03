@@ -1,0 +1,15 @@
+# Template config. The FOLDER name is the template name (how you recall it:
+# `sitebuilder demo auto-detailing-atelier`); `niche` drives exclusivity — one
+# client per niche per area, whichever design they get.
+niche: auto-detailing
+name: 'Atelier — minimal luxury, light editorial (refs docs/reference/auto-detailing-atelier/)'
+city: oakville
+accent: '#1f4a37' # deep racing green
+currency: CAD
+taxNote: '+ HST'
+spelling: en-CA
+stockPages:
+  - about
+  - services
+  - gallery
+  - contact

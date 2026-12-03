@@ -3,7 +3,7 @@
 :root {
   /* Accent — kept in sync with the ACTIVE niche's template.config.yaml by
      `sitebuilder deploy` (see templates/README.md). */
-  --accent: #1dccbb;
+  --accent: #1f4a37;
 }
 
 html {
