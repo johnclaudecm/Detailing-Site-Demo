@@ -1,6 +1,5 @@
 import { site } from '@/site-config';
 import { HeroVideo } from './HeroVideo';
-import { HeroLight } from './HeroLight';
 import { Button } from './ui';
 
 /** Full-bleed video hero, huge thin serif headline bottom-left (refs 1, 9). */
@@ -8,7 +7,6 @@ export function Hero() {
   return (
     <section className="on-dark relative isolate flex h-[100svh] min-h-[600px] items-end overflow-hidden bg-[var(--ink)] text-white">
       <HeroVideo src={site.media.heroVideo} poster={site.media.heroPoster} />
-      <HeroLight />
       {/* legibility: soft dark from bottom-left only, the rest of the frame stays clean */}
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,9,.78),rgba(10,10,9,.15)_55%,rgba(10,10,9,.25))]" />
       <div className="relative z-[1] mx-auto w-full max-w-7xl px-5 pb-36 sm:px-8 sm:pb-20">

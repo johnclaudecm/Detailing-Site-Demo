@@ -151,20 +151,3 @@
   .word-reveal .w { opacity: 1; filter: none; }
   .tile img, .tile .tile-cap, .service-row .row-photo, .service-row .row-arrow { transition: none; }
 }
-
-/* ---- Hero inspection light (step 6, components/HeroLight.tsx) ----
-   One layer over the video: muted (desaturated + dimmed) everywhere except a
-   soft radial hole at --x/--y, where the true colour shows. --a (0→1) fades
-   the hole in; defaults = static resting spot (no JS / reduced motion). */
-.hero-light {
-  --x: 70%;
-  --y: 40%;
-  --a: 1;
-  --r: 180px;
-  --hole: radial-gradient(circle var(--r) at var(--x) var(--y), rgb(0 0 0 / calc(1 - var(--a))) 0 35%, #000 100%);
-  -webkit-backdrop-filter: saturate(0.55) brightness(0.78);
-  backdrop-filter: saturate(0.55) brightness(0.78);
-  -webkit-mask-image: var(--hole);
-  mask-image: var(--hole);
-}
-@media (min-width: 1024px) { .hero-light { --r: 260px; } }

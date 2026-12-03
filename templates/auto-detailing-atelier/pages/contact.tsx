@@ -40,6 +40,24 @@ export default function ContactPage() {
             ))}
           </dl>
         </div>
+        <div className="mx-auto mt-3 max-w-7xl overflow-hidden rounded-2xl bg-[var(--paper)] ring-1 ring-[var(--line)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 p-6">
+            <div>
+              <p className="eyebrow text-[var(--accent)]">Find us</p>
+              <p className="mt-3 text-sm text-[var(--muted)]">{site.address}</p>
+            </div>
+            <a href={map} className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--accent)]">
+              Get directions <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </div>
+          <iframe
+            title={`Map to ${site.name}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=15&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-80 w-full border-0 grayscale-[.35] sm:h-[28rem]"
+          />
+        </div>
         <div className="mt-14 flex justify-center">
           <Button href="/#book">{site.ctaOnline}</Button>
         </div>

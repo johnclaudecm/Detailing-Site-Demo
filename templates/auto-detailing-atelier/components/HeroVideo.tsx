@@ -20,7 +20,6 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
 
   useEffect(() => {
     const v = ref.current;
-    v?.closest('section')?.classList.toggle('hero-paused', paused);
     if (!v || !allowed) return;
     if (paused) v.pause();
     else v.play().catch(() => {}); // autoplay blocked → poster stays, fine
