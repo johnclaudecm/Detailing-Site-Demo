@@ -21,6 +21,18 @@ const FAQ_ITEMS = [
     a: 'A cured coating is a hard, slick layer over your clear coat. Salt and brine can’t bond to it, so winter grime rinses off instead of etching in — and the gloss lasts for years, not weeks.',
   },
   {
+    q: 'What warranty comes with a coating or film?',
+    a: 'Every coating is registered with the manufacturer for its full term — 3 or 7 years — and comes with a written warranty and an aftercare guide. Film carries a 10-year manufacturer warranty against yellowing, cracking and peeling.',
+  },
+  {
+    q: 'Is my car insured while it’s with you?',
+    a: 'Yes. The studio carries full garage liability insurance for every car in our care, and the bay is locked and alarmed overnight.',
+  },
+  {
+    q: 'Can you pick up my car, or lend me one?',
+    a: 'For coating and film bookings we collect and return your car within Oakville at no charge. We don’t keep loaner cars, but we’re happy to drop you home or at the GO station.',
+  },
+  {
     q: 'Coating or paint protection film?',
     a: 'Film stops stone chips; coating makes paint easy to clean and keeps it glossy. Many clients film the front clip and coat the rest. We’ll look at the car and recommend honestly.',
   },
@@ -146,6 +158,17 @@ export default function Home() {
               title={<>Five short steps, <em className="italic">one fixed price.</em></>}
               lead={`Open ${site.hoursShort}. We confirm every request by text.`}
             />
+            <p className="mt-4 text-center text-sm leading-relaxed text-[var(--muted)]">
+              Rather talk?{' '}
+              <a href={tel} className="whitespace-nowrap text-[var(--accent)] underline underline-offset-4">Call {site.phone}</a>
+              <span aria-hidden className="px-2">·</span>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+                className="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--ink)]"
+              >
+                {site.address}
+              </a>
+            </p>
           </Reveal>
           <div className="mt-12">
             <BookingFlow />

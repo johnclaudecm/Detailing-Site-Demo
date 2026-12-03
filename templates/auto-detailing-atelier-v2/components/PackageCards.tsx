@@ -1,6 +1,6 @@
 'use client';
 
-import { BOOK_EVENT, SERVICES, fromPrice, money, priceLabel, type BookDetail } from './packages';
+import { BOOK_EVENT, SERVICES, startPrice, type BookDetail } from './packages';
 import { Arrow, imgOf } from './ui';
 
 /** Big rounded photo cards, 2-up: pill tag, one line, "From $", round arrow (ref 2). */
@@ -11,14 +11,14 @@ export function PackageCards() {
   return (
     <ul className="grid gap-3 sm:gap-4 md:grid-cols-2">
       {SERVICES.map((s) => {
-        const price = s.options.length > 1 ? `From ${money(fromPrice(s))}` : priceLabel(s.options[0]).replace(/^from/, 'From');
+        const price = startPrice(s).replace(/^from/, 'From');
         return (
           <li key={s.id}>
             <a
               href="#book"
               onClick={() => book(s.id)}
               aria-label={`Book ${s.name}, ${price} + HST`}
-              className="on-dark group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-2xl bg-[var(--ink)] p-5 text-white sm:aspect-[16/12] sm:min-h-0 sm:p-7"
+              className={`on-dark group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-2xl bg-[var(--ink)] p-5 text-white sm:aspect-[16/12] sm:min-h-0 sm:p-7 ${s.featured ? 'ring-2 ring-[var(--accent)] ring-offset-4 ring-offset-[var(--cream)]' : ''}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -29,7 +29,7 @@ export function PackageCards() {
                 className="photo-grade absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.04]"
               />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
-              <span className="relative self-start rounded-full bg-black/45 px-3 py-1 text-xs ring-1 ring-white/25 backdrop-blur">{s.tag}</span>
+              <span className={`relative self-start rounded-full px-3 py-1 text-xs ring-1 backdrop-blur ${s.featured ? 'bg-[var(--accent)] font-medium ring-white/40' : 'bg-black/45 ring-white/25'}`}>{s.tag}</span>
               <div className="relative">
                 <h3 className="font-display text-3xl leading-tight sm:text-4xl">{s.name}</h3>
                 <p className="mt-2 line-clamp-2 max-w-md text-sm leading-relaxed text-white/85 sm:line-clamp-none">{s.line}</p>

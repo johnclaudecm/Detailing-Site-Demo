@@ -9,6 +9,7 @@ export type Service = {
   name: string;
   line: string; // one-line description (service rows + cards)
   tag: string; // small pill on the package card
+  featured?: boolean; // the one card that gets the accent (best seller)
   time: string;
   img: 'compareAfter' | number;
   options: Option[];
@@ -51,6 +52,7 @@ export const SERVICES: Service[] = [
     name: 'Ceramic Coating',
     line: 'Correction, panel prep and a professional coating cured indoors. Salt rinses off for years.',
     tag: 'Most booked',
+    featured: true,
     time: 'Drop-off, 2 days',
     img: 0,
     options: [
@@ -83,6 +85,8 @@ export const SERVICES: Service[] = [
 export const money = (n: number) => '$' + n.toLocaleString('en-CA');
 export const fromPrice = (s: Service) => Math.min(...s.options.map((o) => o.price));
 export const priceLabel = (o: Option) => `${o.from ? 'from ' : ''}${money(o.price)}${o.monthly ? '/mo' : ''}`;
+/** Headline price for a service: "from $549" (several options) or its one option's label. */
+export const startPrice = (s: Service) => (s.options.length > 1 ? `from ${money(fromPrice(s))}` : priceLabel(s.options[0]));
 
 /** Package card arrow → BookingFlow listens, preselects the service, jumps to step 2. */
 export const BOOK_EVENT = 'atelier:book';

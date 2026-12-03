@@ -33,8 +33,9 @@ export function Reviews() {
         </blockquote>
         <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
           <p className="text-sm">
-            <span className="block font-medium">— {r.name}</span>
-            <span className="block text-white/70">{[r.car, r.service].filter(Boolean).join(' · ')}</span>
+            <span className="block tracking-[0.12em] text-[#e9c46a]" aria-label="5 out of 5 stars">★★★★★</span>
+            <span className="mt-2 block font-medium">— {r.name}</span>
+            <span className="block text-white/70">{[r.car, r.service, r.date].filter(Boolean).join(' · ')}</span>
           </p>
           {list.length > 1 && (
             <div className="flex gap-2">

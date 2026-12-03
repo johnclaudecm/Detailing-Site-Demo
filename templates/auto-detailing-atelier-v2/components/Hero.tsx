@@ -17,6 +17,16 @@ export function Hero() {
         <p className="hero-line mt-6 max-w-md text-base leading-relaxed text-white/85" style={{ '--d': '240ms' } as React.CSSProperties}>
           {site.tagline}
         </p>
+        {site.reviewCount > 0 && (
+          <p className="hero-line mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-white/85" style={{ '--d': '300ms' } as React.CSSProperties}>
+            <span aria-hidden className="tracking-[0.12em] text-[#e9c46a]">★★★★★</span>
+            <span className="tabular-nums">{site.rating.toFixed(1)} · {site.reviewCount} reviews</span>
+            <span aria-hidden className="text-white/40">·</span>
+            <span>{site.licence}</span>
+            <span aria-hidden className="text-white/40">·</span>
+            <span>Since {site.established}</span>
+          </p>
+        )}
         <div className="hero-line mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ '--d': '360ms' } as React.CSSProperties}>
           <Button href="#book" variant="light">{site.ctaOnline}</Button>
           <a href="#packages" className="inline-flex min-h-11 items-center text-sm text-white/90 underline decoration-white/40 underline-offset-[6px] hover:decoration-white">
