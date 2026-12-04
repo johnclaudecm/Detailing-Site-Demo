@@ -1,4 +1,17 @@
-# HANDOFF — Atelier V2 polished + approved by John (main, not pushed past 05d5a0d)
+# HANDOFF — Graphite (Halden Auto Works) built, awaiting John's Step 7 review
+
+## Where I left off (2026-12-05)
+- `/premium-site` for **auto-repair-graphite** (Halden Auto Works, Etobicoke): Step 5 build DONE, commit 112dde2,
+  local only (not pushed, not deployed). Active demo in src/ = auto-repair-graphite.
+- Template: `templates/auto-repair-graphite/` · media + CREDITS.md: `public/media/auto-repair-graphite/` (Pexels).
+- Brief/refs: `docs/reference/auto-repair-graphite/{BUILD,REFERENCE}.md` + 12 screenshots.
+- Verified: tsc + `npm run build` pass, no 375px overflow, tach tracks scroll + redline at #book.
+  NOT verified: 768/1024 widths, spring feel in real time.
+- **Next step:** `npm run dev` → John scrolls http://localhost:3000 and lists everything off (Step 7) →
+  fix all in one batch, one commit → Step 8 polish grades (John picks) → Step 9 ledger
+  (`~/.claude/skills/premium-site/ledger.md`).
+
+## Previous: Atelier V2 polished + approved by John (main, not pushed past 05d5a0d)
 
 ```
 ✅ P1  CLI skeleton              ████████████████ 100%
@@ -12,7 +25,8 @@
 ✅ —   Noir V2 (HQD finish)      ████████████████  100%
 ✅ —   Atelier (/premium-site)   ████████████████  100%
 ✅ —   Atelier V2 polish         ████████████████  100%
-⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%   ← NEXT: first real lead, or P8
+🔄 —   Graphite (/premium-site)  ███████████░░░░░   70%   ← NOW: John's Step 7 review pass
+⬜ P8  TeamLeadHub import        ░░░░░░░░░░░░░░░░    0%
 ```
 
 ## Current state (2026-12-03)
