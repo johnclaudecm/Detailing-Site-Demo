@@ -1,0 +1,15 @@
+# Template config. The FOLDER name is the template name (how you recall it:
+# `sitebuilder demo auto-repair-graphite`); `niche` drives exclusivity — one
+# client per niche per area, whichever design they get.
+niche: auto-repair
+name: 'Graphite — dark cinematic, motorsport condensed, tach scroll gauge (refs docs/reference/auto-repair-graphite/)'
+city: toronto
+accent: '#ff611a' # safety orange
+currency: CAD
+taxNote: '+ HST'
+spelling: en-CA
+stockPages:
+  - about
+  - services
+  - gallery
+  - contact

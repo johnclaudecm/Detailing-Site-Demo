@@ -1,0 +1,210 @@
+/* auto-repair-graphite — template-only styles (imported by ./layout.tsx).
+   Dark cinematic: graphite base, bone text, ONE accent (safety orange, --accent).
+   Motion is crisp and restrained: transform/opacity/clip only, lighter on
+   phones, everything calm under prefers-reduced-motion (bottom of file). */
+
+.graphite {
+  --graphite: #17181a;
+  --graphite-2: #1d1e21;
+  --bone: #ecebe6;
+  --muted: #a4a29b; /* 7.4:1 on graphite */
+  --line: rgba(236, 235, 230, 0.12);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-wipe: cubic-bezier(0.77, 0, 0.18, 1);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background: var(--graphite);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.graphite ::selection { background: var(--accent); color: var(--graphite); }
+
+/* Type classes sit in the components layer so Tailwind utilities (font-light, not-italic…) can override them. */
+@layer components {
+  /* Condensed italic caps — the motorsport voice */
+  .display {
+    font-family: var(--font-display), 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+  }
+  .display-light {
+    font-family: var(--font-display), 'Arial Narrow', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+  }
+  .mono-label {
+    font-family: var(--font-plex), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .mono { font-family: var(--font-plex), ui-monospace, monospace; }
+}
+
+/* Nav underline: grows from the left */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s var(--ease);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* Button corner ticks (ref 3) */
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--bone);
+  border-style: solid;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.btn::before { top: -4px; left: -4px; border-width: 1px 0 0 1px; }
+.btn::after { bottom: -4px; right: -4px; border-width: 0 1px 1px 0; }
+
+/* Hero grid crosshairs */
+.cross { position: absolute; width: 9px; height: 9px; }
+.cross::before,
+.cross::after { content: ''; position: absolute; background: rgba(236, 235, 230, 0.5); }
+.cross::before { left: 4px; top: 0; width: 1px; height: 9px; }
+.cross::after { top: 4px; left: 0; width: 9px; height: 1px; }
+
+/* ---- Hero entrance ---- */
+@keyframes g-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-media { animation: g-settle 2.6s var(--ease) both; }
+@keyframes g-rise { from { opacity: 0; transform: translateY(0.35em); } }
+.hero-line { animation: g-rise 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
+.hero-name .hero-line { clip-path: inset(-0.1em -0.1em -0.05em -0.1em); }
+
+/* ---- Marquees (ticker, makes, contour band). Duplicated rows, -50%. ---- */
+@keyframes g-marquee { to { transform: translateX(-50%); } }
+.marquee { animation: g-marquee var(--dur, 40s) linear infinite; }
+.marquee.reverse { animation-direction: reverse; }
+@media (hover: hover) { .marquee-pause:hover .marquee { animation-play-state: paused; } }
+
+/* ---- Scroll reveal (Reveal.tsx). Hidden only once JS runs. ---- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (max-width: 767px) {
+  .js .reveal { transform: translateY(14px); transition-duration: 0.55s; }
+}
+
+/* ---- Word fill (ref 6): --p 0→1 from WordFill.tsx ---- */
+.word-fill .w { color: var(--bone); transition: color 0.15s linear; }
+.word-fill.is-live .w {
+  --t: clamp(0, calc(var(--p, 0) * var(--n) - var(--i)), 1);
+  color: color-mix(in srgb, var(--bone) calc(var(--t) * 100%), #4a4a4c);
+}
+
+/* ---- Chapter index (sticky mono rail) ---- */
+.chapter-index li { color: rgba(236, 235, 230, 0.4); transition: color 0.3s var(--ease); }
+.chapter-index li::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  margin-right: 0;
+  vertical-align: middle;
+  background: var(--accent);
+  transition: width 0.3s var(--ease), margin 0.3s var(--ease);
+}
+.chapter-index li.is-active { color: var(--bone); }
+.chapter-index li.is-active::before { width: 14px; margin-right: 8px; }
+
+/* ---- Chapter wipe (ref 7): four graphite columns lift away in steps ---- */
+.wipe-cols { position: absolute; inset: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); pointer-events: none; }
+.wipe-cols i { background: var(--graphite); transform-origin: 50% 0; transform: scaleY(0); }
+.js .wipe .wipe-cols i { transform: scaleY(1); transition: transform 0.9s var(--ease-wipe); }
+.js .wipe .wipe-cols i:nth-child(2) { transition-delay: 90ms; }
+.js .wipe .wipe-cols i:nth-child(3) { transition-delay: 180ms; }
+.js .wipe .wipe-cols i:nth-child(4) { transition-delay: 270ms; }
+.js .wipe.is-visible .wipe-cols i { transform: scaleY(0); }
+.wipe .chapter-photo { transform: scale(1.06); transition: transform 1.8s var(--ease); }
+.wipe.is-visible .chapter-photo { transform: none; }
+@media (max-width: 767px) {
+  .wipe-cols { grid-template-columns: repeat(2, 1fr); }
+  .js .wipe .wipe-cols i { transition-duration: 0.6s; }
+}
+
+/* ---- Service diagram (ref 10) ---- */
+.diagram-lines { display: none; }
+.diagram-car { display: block; margin-bottom: 1px; mix-blend-mode: lighten; } /* photo's pure-black studio bg melts into graphite */
+@media (min-width: 1280px) {
+  .diagram { position: relative; aspect-ratio: 1200 / 740; }
+  .diagram-car { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
+  .diagram-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .diagram-card { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+  .diagram-card a { outline-offset: -2px; box-shadow: inset 0 0 0 1px var(--line); }
+}
+.diagram-leader path { stroke: rgba(236, 235, 230, 0.28); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke 0.2s; }
+.diagram-leader circle { fill: var(--bone); stroke: none; transition: fill 0.2s, opacity 0.4s var(--ease); }
+.js .diagram .diagram-leader path { stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--ease), stroke 0.2s; transition-delay: calc(var(--i) * 70ms), 0s; }
+.js .diagram .diagram-leader circle { opacity: 0; transition-delay: calc(var(--i) * 70ms + 600ms), 0s; }
+.js .diagram.is-visible .diagram-leader path { stroke-dashoffset: 0; }
+.js .diagram.is-visible .diagram-leader circle { opacity: 1; }
+
+/* ---- Tach gauge (TachGauge.tsx) ---- */
+.tach { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 64px; height: 64px; pointer-events: none; }
+.tach-face { fill: rgba(17, 18, 20, 0.88); stroke: rgba(236, 235, 230, 0.22); stroke-width: 1.2; }
+.tach-tick { stroke: rgba(236, 235, 230, 0.7); }
+.tach-tick-red { stroke: var(--accent); opacity: 0.45; transition: opacity 0.2s; }
+.tach-red { fill: none; stroke: var(--accent); stroke-width: 4; opacity: 0.3; transition: opacity 0.2s; }
+.tach.is-redline .tach-red,
+.tach.is-redline .tach-tick-red { opacity: 1; }
+.tach-needle { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: square; }
+.tach-hub { fill: var(--bone); }
+.tach-text { fill: rgba(236, 235, 230, 0.55); font: 500 9px var(--font-plex), monospace; letter-spacing: 0.1em; }
+.tach-line { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 60; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* Hide native scrollbar on snap strips */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Keyboard focus: orange ring */
+.graphite a:focus-visible,
+.graphite button:focus-visible,
+.graphite summary:focus-visible,
+.graphite input:focus-visible,
+.graphite select:focus-visible,
+.graphite textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.graphite input:focus,
+.graphite select:focus,
+.graphite textarea:focus { outline-offset: 0; }
+
+/* Photo grade: cool, slightly desaturated so mixed stock sits in graphite */
+.photo-grade { filter: saturate(0.7) contrast(1.05) brightness(0.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-media, .hero-line, .marquee { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .wipe .wipe-cols i { transform: scaleY(0); transition: none; }
+  .wipe .chapter-photo { transform: none; transition: none; }
+  .word-fill.is-live .w { color: var(--bone); }
+  .js .diagram .diagram-leader path { stroke-dashoffset: 0; transition: stroke 0.2s; }
+  .js .diagram .diagram-leader circle { opacity: 1; transition: none; }
+  .nav-link::after, .chapter-index li, .chapter-index li::before { transition: none; }
+}
