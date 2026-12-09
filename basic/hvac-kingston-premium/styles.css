@@ -361,6 +361,7 @@ a.num { white-space: nowrap; }
   .stat { padding: 22px 8px; }
   .svc-grid, .reviews, .tiles, .steps4, .timeline, .form-grid, .foot-grid { grid-template-columns: 1fr; }
   .svc { min-height: 280px; }
+  .awards-foot { margin-top: 24px; padding-top: 20px; gap: 10px; flex-direction: column; align-items: center; }
   .awards { grid-template-columns: repeat(5, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
   .award { scroll-snap-align: center; }
   .section-head { display: block; }
