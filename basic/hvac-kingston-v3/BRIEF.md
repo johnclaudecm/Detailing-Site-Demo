@@ -13,7 +13,7 @@ light hours + map (supplement) → accent footer panel.
 **Palette (master feel: black + one hard saturated colour + a light grey band).**
 - 60 canvas `#0D0E0F` (off-black), surface `#1E1F21`, raised `#2E3033`
 - 30 ink `#ECECE8`, ink-soft `#9C9FA3` (cool tint), paper `#EBEBE7` (light bands), paper-ink `#121314`
-- 10 accent `#D7F23C` hi-vis yellow-green (John picked), accent-ink `#0D0E0F`. Used on: CTA tiles, links, focus ring,
+- 10 accent `#9FE3FF (pilot-flame blue; yellow-green rejected by John after build)`
   and the ONE highlight = the full-bleed intro band + footer panel (reference-matched: the master does both).
 - Fingerprints: dark + hi-vis yellow-green is not Apex (dark + teal #2dd4bf, saturated green-blue) nor Graphite
   (orange). Hero device = tile nav + full-bleed graded video + accent corner card: no row matches.
