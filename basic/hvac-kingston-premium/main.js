@@ -32,16 +32,43 @@ $('#site-header')?.insertAdjacentHTML('afterbegin', `
     <div class="nav-cta"><a class="btn btn-line" href="tel:${SHOP.tel}">${I.phone}<span class="num">${SHOP.phone}</span></a><a class="btn btn-ink" href="book.html">${I.cal}Book Online</a></div>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </nav></div>`);
+const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const AREAS = ['Kingston', 'Amherstview', 'Bath', 'Odessa', 'Napanee', 'Sydenham', 'Inverary', 'Harrowsmith', 'Gananoque', 'Wolfe Island'];
 $('#site-footer')?.insertAdjacentHTML('afterbegin', `
-  <footer class="site-footer"><div class="wrap">
-    <div class="foot-grid">
-      <div>${logo}<p style="margin-top:18px;max-width:34ch">Furnaces, air conditioners and heat pumps for Kingston homes since ${SHOP.since}. Family-run, second generation.</p></div>
-      <div><h4>Services</h4><ul><li><a href="services.html#furnace">Furnace repair</a></li><li><a href="services.html#ac">Air conditioning</a></li><li><a href="services.html#heat-pump">Heat pumps</a></li><li><a href="services.html#boiler">Boilers</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="book.html">Book Online</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Reach us</h4><ul><li><a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li><li>${SHOP.street}<br>${SHOP.city}</li><li>24/7 emergency line</li></ul></div>
+  <footer class="site-footer">
+    <div class="foot-trust"><div class="wrap">
+      <span><b class="gold" aria-hidden="true">★★★★★</b><b>4.9</b> from 1,200+ reviews</span>
+      <span>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<b>38+</b> years in Kingston</span>
+      <span>${ico('<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/>')}TSSA registered &amp; fully insured</span>
+    </div></div>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">${logo}
+          <p>Family-run since ${SHOP.since}. Furnaces, air conditioners, heat pumps and boilers for homes across Kingston and the Islands.</p>
+          <ul class="foot-contact">
+            <li>${ico('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}<a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li>
+            <li>${ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
+            <li>${ico('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<span>${SHOP.street}, ${SHOP.city}</span></li>
+          </ul>
+          <div class="socials">
+            <a href="#" aria-label="Facebook">${ico('<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3H12V7a1 1 0 0 1 1-1h2z"/>')}</a>
+            <a href="#" aria-label="Instagram">${ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/>')}</a>
+            <a href="#" aria-label="Google reviews">${ico('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</a>
+          </div>
+        </div>
+        <div><h4>Services</h4><ul><li><a href="services.html#furnace">Furnace repair</a></li><li><a href="services.html#ac">Air conditioning</a></li><li><a href="services.html#heat-pump">Heat pumps</a></li><li><a href="services.html#boiler">Boilers &amp; radiators</a></li><li><a href="services.html#ductless">Ductless mini-splits</a></li><li><a href="services.html#air">Indoor air quality</a></li></ul></div>
+        <div><h4>Service areas</h4><ul class="foot-areas">${AREAS.map((a) => `<li><a href="contact.html">${a}</a></li>`).join('')}</ul></div>
+        <div><h4>Hours</h4><ul class="foot-hours">
+            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Mon to Fri: 7:00 am to 7:00 pm</li>
+            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Sat: 8:00 am to 4:00 pm</li>
+            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Sun: emergency calls only</li>
+          </ul>
+          <h4 style="margin-top:26px">Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="book.html">Book Online</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      </div>
+      <div class="foot-creds"><span>TSSA registered gas technicians</span><span>Upfront flat-rate pricing</span><span>WSIB covered</span><span>10-year parts &amp; labour warranty</span><span>4.9★ · 1,200+ Google reviews</span></div>
+      <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. All rights reserved.</span><span class="foot-legal"><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Accessibility</a></span></div>
     </div>
-    <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. Demo by your web partner.</span><span>TSSA-registered gas technicians</span></div>
-  </div></footer>
+  </footer>
   <div class="callbar"><a class="btn btn-line" href="tel:${SHOP.tel}">${I.phone}Call</a><a class="btn btn-accent" href="book.html">${I.cal}Book Online</a></div>`);
 
 const menuBtn = $('.menu-btn');

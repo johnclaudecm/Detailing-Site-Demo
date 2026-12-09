@@ -300,16 +300,32 @@ a.num { white-space: nowrap; }
 .ref { display: inline-block; font: 700 1rem/1 var(--f-display); letter-spacing: .12em; background: var(--ice); padding: 10px 16px; border-radius: 10px; margin: 18px 0 26px; }
 
 /* Footer */
-.site-footer { background: var(--ink); color: #c6d3e1; padding: 72px 0 32px; margin-top: clamp(36px, 3.5vw, 48px); }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
-.site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; letter-spacing: -.01em; }
-.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.site-footer a { text-decoration: none; }
+.site-footer { background: var(--ink); color: #c6d3e1; padding: 0 0 28px; margin-top: clamp(36px, 3.5vw, 48px); }
+.foot-trust { background: #0b1a2b; border-bottom: 1px solid rgba(255,255,255,.06); }
+.foot-trust .wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 0; padding: 16px 0; font-size: .92rem; }
+.foot-trust span { display: inline-flex; align-items: center; gap: 7px; padding: 0 28px; }
+.foot-trust span + span { border-left: 1px solid rgba(255,255,255,.14); }
+.foot-trust b { color: #fff; font-weight: 700; }
+.foot-trust .gold { color: var(--gold); letter-spacing: .08em; font-size: .85em; }
+.foot-trust svg, .foot-contact svg, .foot-hours svg { width: 16px; height: 16px; flex: none; color: #ff8a6b; }
+.foot-grid { display: grid; grid-template-columns: 1.35fr .9fr 1fr 1.05fr; gap: 40px; padding-top: 56px; }
+.foot-brand > p { margin: 18px 0 20px; max-width: 36ch; line-height: 1.6; }
+.site-footer h4 { color: #fff; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+.foot-contact li, .foot-hours li { display: flex; align-items: center; gap: 10px; }
+.foot-areas { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.site-footer a { text-decoration: none; transition: color .2s; }
 .site-footer a:hover { color: #fff; }
 .site-footer .logo { color: #fff; }
 .site-footer .logo-mark { background: var(--accent); }
 .site-footer .logo small { color: #9fb2c6; }
-.foot-base { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .88rem; color: #9fb2c6; }
+.socials { display: flex; gap: 10px; margin-top: 22px; }
+.socials a { width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); display: grid; place-items: center; }
+.socials a:hover { border-color: #fff; }
+.socials svg { width: 18px; height: 18px; }
+.foot-creds { margin-top: 48px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 22px; font: 700 .7rem/1.4 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: #9fb2c6; }
+.foot-base { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .86rem; color: #9fb2c6; }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 18px; }
 
 /* Mobile call bar */
 .callbar { display: none; }
@@ -342,6 +358,7 @@ a.num { white-space: nowrap; }
   .summary { position: static; }
   .steps4, .timeline { grid-template-columns: 1fr 1fr; gap: 22px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-trust span { padding: 0 16px; }
   .cta-band { grid-template-columns: 1fr; }
   .cta-band .hero-ctas { justify-content: flex-start; }
 }
@@ -419,3 +436,5 @@ main > .section:last-child { padding-bottom: 0; }
 .leaflet-tooltip.area-shop::before { display: none; }
 .leaflet-container .leaflet-control-attribution { font: 400 10px/1.4 var(--f-body); }
 @media (max-width: 640px) { .area-card { aspect-ratio: 1/1; } }
+@media (max-width: 640px) { .foot-trust .wrap { flex-direction: column; align-items: center; } .foot-trust span + span { border-left: 0; } .foot-creds { gap: 8px 18px; } }
+@media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-top: 40px; } .foot-brand, .foot-grid > div:nth-child(3) { grid-column: 1 / -1; } .foot-grid > div:nth-child(3) { order: 3; } .foot-hours li { align-items: flex-start; } }
