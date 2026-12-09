@@ -3,7 +3,7 @@ const POSTS = [
   {
     slug: 'furnace-before-first-freeze',
     title: '5 furnace checks to do before Kingston\'s first freeze',
-    tag: 'Heating', date: '2026-11-18', mins: 4, img: 'images/job-basement-furnace.jpg',
+    tag: 'Heating', date: '2026-11-18', mins: 4, img: 'images/winter-house.jpg',
     excerpt: 'Most no-heat calls we get in December could have been caught in October. Here is what to look at in ten minutes.',
     body: [
       'Every year the first real cold snap brings the same calls: a furnace that ran fine in October goes quiet the night it drops to minus 15. Most of those calls trace back to a handful of things you can check yourself.',
@@ -22,7 +22,7 @@ const POSTS = [
   {
     slug: 'heat-pumps-kingston-winters',
     title: 'Do heat pumps actually work in a Kingston winter?',
-    tag: 'Heat pumps', date: '2026-10-30', mins: 5, img: 'images/job-heat-pump-wall.jpg',
+    tag: 'Heat pumps', date: '2026-10-30', mins: 5, img: 'images/job-gauges.jpg',
     excerpt: 'Short answer: the new cold-climate ones do. Here is what changed, what it costs to run, and when we\'d still keep a furnace as backup.',
     body: [
       'Ten years ago we told most customers a heat pump was a shoulder-season helper. That has changed. Today\'s cold-climate units keep heating well below minus 25.',
@@ -39,7 +39,7 @@ const POSTS = [
   {
     slug: 'old-radiators-stone-homes',
     title: 'Keeping old radiators happy in Kingston\'s stone homes',
-    tag: 'Boilers', date: '2026-10-08', mins: 3, img: 'images/job-boiler-manifold.jpg',
+    tag: 'Boilers', date: '2026-10-08', mins: 3, img: 'images/interior-radiator.jpg',
     excerpt: 'Cold rooms, clanking pipes and a boiler that never seems to stop. Most of it comes down to air, balance and one valve.',
     body: [
       'Downtown Kingston and Sydenham Ward are full of century homes heated by hot-water radiators. They\'re some of the most comfortable systems ever built, when they\'re set up right.',

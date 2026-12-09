@@ -583,3 +583,4 @@ main > .section:last-child { padding-bottom: 0; }
   .weather .eyebrow { grid-column: 2; margin: 0 0 3px; }
   .weather p:last-child { grid-column: 2; }
 }
+@media (max-width: 640px) { .home-blog { display: none; } }
