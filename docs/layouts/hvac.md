@@ -1,0 +1,21 @@
+# Layout library: HVAC
+
+Researched once (2026-12-09, /basic-site Kingston run). Reuse for every HVAC build; re-research only when John
+says "new references". Images: `basic/hvac-kingston/reference/1.png`-`5.png`. No-copy rule: borrow layout,
+motion and hover only; never text, logos, photos or brand names.
+
+| # | Section | Source | Borrow |
+|---|---|---|---|
+| 1 | Hero | johnpawson.com | Full-bleed photo, very quiet nav floating over it, nearly empty image that breathes. No boxed buttons. |
+| 2 | Services | kinfolk.com | Title left + small "all" link right, full-width hairline under it, then a row of tall-image entries with a small meta line, title, one-line dek. Generous gaps. |
+| 3 | Reviews | vitsoe.com | Two-column split: small bold label left, one large light quote right (40px+). Hairlines divide sections instead of colour blocks. |
+| 4 | Hours / info | mjolk.ca | Simple 3-column grid of bold headings with plain lists. Hours and map in the same grid style. No decorative icons. |
+| 5 | Close | studioilse.com | Centred pull-quote close, hairline, sparse footer, small back-to-top glyph. CTA as a plain text button. |
+
+## Notes for the next HVAC build
+- Kingston used these as light editorial (limestone + brass + serif italic). That look is now taken: see
+  `docs/FINGERPRINTS.md`. Keep the structure ideas (hairlines, one big quote, quiet nav), change grammar,
+  palette and type.
+- Rejected HVAC looks: cobalt + orange on cream (Northline), 3D cut-away house hero (framer ref).
+- HVAC free-sample ideas: repair-vs-replace estimator (age of unit + symptom → range), rebate estimator
+  (Ontario heat-pump rebates, ranges only), "is this an emergency?" 3-question triage.
