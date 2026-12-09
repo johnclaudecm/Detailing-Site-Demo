@@ -48,3 +48,4 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
 - Hero quote box (John's ask, not from the master): dark glass card over the hero's right side, above the
   "No heat tonight?" card. Name, service, optional note → "Text us" opens an SMS to the shop with the answers
   filled in (`data-sms`, no server); "Call" is a tel: link. On phones it drops below the hero as a full-width block.
+- Grey filters removed from all photos (hero, thumbnail, jobs, visit steps, services, check); slight saturation boost instead. Snowfall video stays black and white.
