@@ -300,7 +300,7 @@ a.num { white-space: nowrap; }
 .ref { display: inline-block; font: 700 1rem/1 var(--f-display); letter-spacing: .12em; background: var(--ice); padding: 10px 16px; border-radius: 10px; margin: 18px 0 26px; }
 
 /* Footer */
-.site-footer { background: var(--ink); color: #c6d3e1; padding: 72px 0 32px; margin-top: clamp(72px, 10vw, 128px); }
+.site-footer { background: var(--ink); color: #c6d3e1; padding: 72px 0 32px; margin-top: clamp(40px, 5vw, 64px); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
 .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; letter-spacing: -.01em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -401,3 +401,4 @@ body[data-page="book"] .callbar { display: none; }
   .faq-item summary { font-size: 1.02rem; padding: 20px 0; }
   .faq-item p { padding-right: 0; }
 }
+.section:has(+ section.wrap) { padding-bottom: clamp(32px, 4vw, 48px); }
