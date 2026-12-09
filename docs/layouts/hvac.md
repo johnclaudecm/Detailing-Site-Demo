@@ -19,3 +19,4 @@ motion and hover only; never text, logos, photos or brand names.
 - Rejected HVAC looks: cobalt + orange on cream (Northline), 3D cut-away house hero (framer ref).
 - HVAC free-sample ideas: repair-vs-replace estimator (age of unit + symptom → range), rebate estimator
   (Ontario heat-pump rebates, ranges only), "is this an emergency?" 3-question triage.
+- 2026-12-09 /pro-site rematch (`basic/hvac-kingston-pro/`) reused these refs only for hairlines, the 2-col quote split (vitsoe) and the 3-col hours grid (mjolk). Now also taken: split-stage grammar, slate + signal red, Familjen Grotesk, balance beam.
