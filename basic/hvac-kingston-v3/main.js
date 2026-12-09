@@ -42,31 +42,7 @@
       : 'The shop is closed, but the 24/7 line answers no-heat calls tonight.';
   }
 
-  // Accent band: split into words for the scroll fill
-  const fillSec = $('[data-fill]');
-  const fillWords = [];
-  if (fillSec) {
-    const p = $('[data-fill-text]', fillSec);
-    const walk = (node) => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 1 && n.classList.contains('chip')) { fillWords.push(n); return; }
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(chunk => {
-            if (!chunk) return;
-            if (/^\s+$/.test(chunk)) { frag.append(chunk); return; }
-            const s = document.createElement('span'); s.className = 'w'; s.textContent = chunk;
-            fillWords.push(s); frag.append(s);
-          });
-          n.replaceWith(frag);
-        } else walk(n);
-      });
-    };
-    walk(p);
-  }
-
   const nav = $('[data-nav]');
-  const fillBar = $('[data-fill-bar]') || document.createElement('i');
   const accents = $$('[data-accent]');
   const seq = $('[data-seq]');
   const seqImgs = seq ? $$('.visit-frame img', seq) : [];
@@ -86,14 +62,6 @@
     // Nav tiles flip colour over accent panels
     const onAccent = accents.some(a => { const r = a.getBoundingClientRect(); return r.top < 50 && r.bottom > 30; });
     nav.classList.toggle('on-accent', onAccent);
-
-    // Word fill
-    if (fillSec && live) {
-      const p = progress(fillSec) * 1.15;
-      const lit = Math.floor(p * fillWords.length);
-      fillWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
-      fillBar.style.setProperty('--fill', clamp(progress(fillSec) * 1.15).toFixed(3));
-    }
 
     // Pinned visit sequence
     if (seq) {
@@ -134,23 +102,25 @@
   }), { threshold: 0.5 });
   counters.forEach(c => io.observe(c));
 
-  // Review card track: arrows page by one card, progress line follows the scroll
-  const track = $('[data-rtrack]');
-  if (track) {
-    const prev = $('.reviews [data-prev]'), next = $('.reviews [data-next]'), bar = $('[data-rprog]');
-    const page = () => track.querySelector('.rcard').offsetWidth + 10;
-    const sync = () => {
-      const max = track.scrollWidth - track.clientWidth, k = max > 0 ? track.scrollLeft / max : 0;
-      const w = clamp(track.clientWidth / track.scrollWidth, .15, 1);
-      bar.style.setProperty('--w', `${(w * 100).toFixed(1)}%`);
-      bar.style.setProperty('--x', `${(k * (1 - w) / w * 100).toFixed(1)}%`);
-      prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > max - 4;
+  // Recent jobs: slow drift, loops, stops while the visitor touches or hovers it
+  const jobs = $('[data-jobs]'), row = $('[data-jobs-row]');
+  if (jobs && row) {
+    row.append(...[...row.children].map(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; return c; }));
+    let hold = false, seen = false, pos = 0;
+    const stop = () => { hold = true; }, go = () => { hold = false; pos = jobs.scrollLeft; };
+    ['pointerenter', 'touchstart', 'focusin'].forEach(e => jobs.addEventListener(e, stop, { passive: true }));
+    ['pointerleave', 'touchend', 'focusout'].forEach(e => jobs.addEventListener(e, go, { passive: true }));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(jobs);
+    const drift = () => {
+      if (seen && !hold && motionOn()) {
+        const half = row.scrollWidth / 2;
+        pos += 0.35;
+        if (pos >= half) pos -= half;
+        jobs.scrollLeft = pos;
+      }
+      requestAnimationFrame(drift);
     };
-    prev.addEventListener('click', () => track.scrollBy({ left: -page(), behavior: motionOn() ? 'smooth' : 'auto' }));
-    next.addEventListener('click', () => track.scrollBy({ left: page(), behavior: motionOn() ? 'smooth' : 'auto' }));
-    track.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
+    requestAnimationFrame(drift);
   }
 
   // Emergency check tool

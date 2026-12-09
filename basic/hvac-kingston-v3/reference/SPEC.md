@@ -33,3 +33,9 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
 - Reviews (John: should look premium): header with 4.9 rating + 212 Google reviews (demo figures, `data-field`
   rating / review-count), 6 Google-style cards in a scroll-snap track, initials avatar, service + town, arrows
   page one card, progress line follows the scroll.
+- Intro band removed (John: boring, chip attempt "horrible"). Replaced by a recent-jobs gallery: 6 tall 4:5 Pexels
+  job photos with job + town + month labels (demo), slow auto drift that loops, pauses on hover/touch/focus,
+  native sideways scroll, stops with the motion toggle. Photo-plus-text variants were ruled out: the page already
+  has three (visit sequence, emergency check, hero).
+- Reviews cut to 3 cards in a grid: Pexels portrait with a thin gold ring, gold #F5B70A stars, Google G mark,
+  4.9 / 212 rating header (demo figures).
