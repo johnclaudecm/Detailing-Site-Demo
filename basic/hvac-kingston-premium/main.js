@@ -135,20 +135,52 @@ if (bk) {
   });
   $$('[data-system]', bk).forEach((b) => b.addEventListener('click', () => { pick(b.parentElement, b); state.system = b.textContent; update(); }));
 
-  // next 10 days, Sundays closed; slots "full" by a fixed pattern so the demo looks lived-in
-  const daysEl = $('#days'), slotsEl = $('#slots');
+  // Sundays closed; slots "full" by a fixed pattern so the demo looks lived-in.
+  // Phones get a swipe strip (#days), wider screens a month calendar (#cal); both call chooseDay.
+  const daysEl = $('#days'), slotsEl = $('#slots'), calEl = $('#cal');
   const windows = [['8', '10 am'], ['10 am', '12 pm'], ['12', '2 pm'], ['2', '4 pm'], ['4', '6 pm'], ['6', '8 pm']];
   const start = new Date(); start.setHours(0, 0, 0, 0);
+  const LAST = 30; // bookable days ahead
+  const offsetOf = (d) => Math.round((d - start) / 864e5);
+  const open = (d) => d.getDay() !== 0 && offsetOf(d) >= 0 && offsetOf(d) <= LAST;
+  const same = (x, y) => x && y && x.toDateString() === y.toDateString();
+  function chooseDay(d) {
+    state.day = d; state.slot = '';
+    $$('.day', daysEl).forEach((b) => b.setAttribute('aria-pressed', same(b._d, d)));
+    drawCal(); drawSlots(d, offsetOf(d));
+    $('#slots-head').textContent = d.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+    update();
+  }
   for (let i = 0, n = 0; n < 10; i++) {
     const d = new Date(start); d.setDate(d.getDate() + i);
     if (d.getDay() === 0) continue;
     n++;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
+    b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false'); b._d = d;
     b.innerHTML = `<small>${i === 0 ? 'Today' : d.toLocaleDateString('en-CA', { weekday: 'short' })}</small><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-CA', { month: 'short' })}</span>`;
-    b.addEventListener('click', () => { pick(daysEl, b); state.day = d; state.slot = ''; drawSlots(d, i); update(); });
+    b.addEventListener('click', () => chooseDay(d));
     daysEl.append(b);
   }
+  let view = new Date(start.getFullYear(), start.getMonth(), 1);
+  const maxDay = new Date(start); maxDay.setDate(maxDay.getDate() + LAST);
+  function drawCal() {
+    const y = view.getFullYear(), m = view.getMonth();
+    const canPrev = view > new Date(start.getFullYear(), start.getMonth(), 1);
+    const canNext = new Date(y, m + 1, 1) <= maxDay;
+    let cells = '';
+    for (let k = 0; k < new Date(y, m, 1).getDay(); k++) cells += '<span></span>';
+    for (let day = 1; day <= new Date(y, m + 1, 0).getDate(); day++) {
+      const d = new Date(y, m, day);
+      cells += `<button type="button" data-d="${day}"${open(d) ? '' : ' disabled'} aria-pressed="${same(d, state.day)}"${same(d, start) ? ' class="today"' : ''}>${day}</button>`;
+    }
+    calEl.innerHTML = `<div class="cal-head"><button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>&lsaquo;</button><b>${view.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' })}</b><button type="button" class="cal-nav" data-nav="1" aria-label="Next month"${canNext ? '' : ' disabled'}>&rsaquo;</button></div><div class="cal-dow">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<span>${x}</span>`).join('')}</div><div class="cal-grid">${cells}</div>`;
+  }
+  calEl.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]'), day = e.target.closest('[data-d]');
+    if (nav && !nav.disabled) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.nav, 1); drawCal(); }
+    if (day && !day.disabled) chooseDay(new Date(view.getFullYear(), view.getMonth(), +day.dataset.d));
+  });
+  drawCal();
   function drawSlots(d, offset) {
     slotsEl.innerHTML = '';
     const sat = d.getDay() === 6, nowH = new Date().getHours();

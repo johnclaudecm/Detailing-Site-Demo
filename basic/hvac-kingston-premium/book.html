@@ -52,9 +52,14 @@
       <div class="step" hidden>
         <h2>When works for you?</h2>
         <p>Pick a day, then a 2-hour arrival window. We text when the tech is 30 minutes out.</p>
-        <div class="days" id="days" aria-label="Day"></div>
-        <p class="sub-q">Arrival window</p>
-        <div class="slots" id="slots"><p class="lede">Pick a day to see open windows.</p></div>
+        <div class="sched">
+          <div class="cal" id="cal" aria-label="Pick a day"></div>
+          <div class="days" id="days" aria-label="Day"></div>
+          <div class="sched-times">
+            <p class="sub-q" id="slots-head">Arrival window</p>
+            <div class="slots" id="slots"><p class="lede">Pick a day to see open windows.</p></div>
+          </div>
+        </div>
         <div class="step-nav"><button type="button" class="back">&larr; Back</button><button type="button" class="btn btn-ink next" disabled>Your details</button></div>
       </div>
 
