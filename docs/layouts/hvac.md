@@ -1,7 +1,7 @@
 # Layout library: HVAC
 
-Researched once (2026-12-09, /basic-site Kingston run). Reuse for every HVAC build; re-research only when John
-says "new references". Images: `basic/hvac-kingston/reference/1.png`-`5.png`. No-copy rule: borrow layout,
+Log of HVAC references already used (2026-12-09). /pro-site now researches fresh every run and EXCLUDES these; it never
+builds from this file alone (that made kingston-pro plain). Images: `basic/hvac-kingston/reference/1.png`-`5.png`. No-copy rule: borrow layout,
 motion and hover only; never text, logos, photos or brand names.
 
 | # | Section | Source | Borrow |

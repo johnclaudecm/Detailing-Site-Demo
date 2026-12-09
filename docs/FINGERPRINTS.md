@@ -1,8 +1,8 @@
 # Site fingerprints (anti-sameness gate)
 
-One row per site we have built. A new /pro-site build must differ from **every** row on at least **4 of the 6
-structural columns** (Grammar · Nav · Hero device · Section shape · Close · Signature move). Palette and Fonts
-are extra checks: don't reuse the family of the last 2 rows. Never edit a row to make a new build pass.
+One row per site we have built. Gate (loosened 2026-12-09 after the kingston-pro rejection): a new /pro-site
+build's **hero device + palette family** must not match any row. The master reference drives everything else,
+so don't contort the structure just to be different. Never edit a row to make a new build pass.
 Adapted from ScrollCraft's fingerprint gate (nateherkai, MIT). Rows before 2026-12-09 are reconstructed from
 memory notes, so some cells are approximate.
 

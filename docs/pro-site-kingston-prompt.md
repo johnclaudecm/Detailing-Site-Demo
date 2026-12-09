@@ -1,24 +1,26 @@
-# /pro-site test: Kingston HVAC rematch
+# /pro-site v2 test: Kingston HVAC, round 2
 
-Paste into a fresh session (Opus, so it compares fairly with the Opus Kingston build).
+v1 (basic/hvac-kingston-pro) was rejected: plain, no wow, forced split-stage concept. v2 uses the noir-v2
+method. Paste into a fresh session on Opus.
 
 ```
 /pro-site
 
-Test run of the new anti-slop skill. HVAC Kingston rematch, apples-to-apples with basic/hvac-kingston.
+Round 2 test of /pro-site (v2, the Apex noir-v2 method). HVAC Kingston again.
+Round 1 (basic/hvac-kingston-pro) was rejected as too plain with a forced fix-vs-replace layout. Don't repeat it.
 
 Intake is pre-answered, skip the intake question:
-- Niche: HVAC. Reuse the shop: Limestone Heating & Cooling, 1146 Princess St, Kingston ON K7M 3E1,
-  (613) 555-0147 (demo). Mon-Fri 7:30-6, Sat 8-2, Sun closed, emergency 24/7. Serves Kingston,
-  Amherstview, Bath, Odessa, Sydenham, Inverary, Gananoque, Wolfe Island, Napanee.
-- Mood: your recommendation, but it must pass the fingerprint gate in docs/FINGERPRINTS.md. It has to look
-  clearly different from basic/hvac-kingston (no limestone/cream + brass, no Instrument Serif, no window-reveal hero).
-- References: use docs/layouts/hvac.md (0 research agents).
-- Photos: copy basic/hvac-kingston/images/ (keep CREDITS.md), 0 photo agents.
-- Output: basic/hvac-kingston-pro/
+- Niche: HVAC. Shop: Limestone Heating & Cooling, 1146 Princess St, Kingston ON K7M 3E1, (613) 555-0147 (demo).
+  Mon-Fri 7:30-6, Sat 8-2, Sun closed, emergency 24/7. Serves Kingston, Amherstview, Bath, Odessa, Sydenham,
+  Inverary, Gananoque, Wolfe Island, Napanee.
+- Mood: dark cinematic, the same level of finish as our Apex noir-v2 flagship
+  (templates/auto-detailing-noir-v2, live at apexdetail-demo.vercel.app). Open it in Chrome first as the quality bar.
+- Exclude every reference in docs/layouts/hvac.md and the ledger's Used list.
+- Photos: start from basic/hvac-kingston/images/, and find 1 short Pexels HVAC/winter video for the hero if the master uses video.
+- Output: basic/hvac-kingston-v3/
 
-Follow the skill exactly: BRIEF.md, fingerprint gate, then ONE AskUserQuestion for signature move, free-sample
-tool and hero idea. Build. slop-check must end with 0 FAIL. Then the 2 screenshots and the scorecard.
-Baseline to beat: basic/hvac-kingston scores 5 FAIL / 3 WARN (18 slop points).
+Follow the skill exactly: 2 Sonnet research agents, top-10 table, I pick ONE master reference, Chrome recon
+into reference/SPEC.md, BRIEF.md with at least 3 rich working parts plus a free-sample tool, build, slop-check
+(reference-matched FAILs allowed if listed), served preview, 2 screenshots, scorecard with "wow vs master" first.
 Commit locally, no push, no deploy. Log usage in docs/pro-site-usage.md.
 ```
