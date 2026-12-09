@@ -210,17 +210,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .find-map { margin-top: -140px; border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(13, 14, 15, .55); min-height: 560px; }
 .find-map iframe { width: 100%; height: 100%; min-height: 560px; border: 0; filter: grayscale(1) contrast(1.05); }
 
-/* Footer: accent panel inset over dot pattern */
-.foot { padding: 16px; background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(236, 236, 232, .06) 47%, transparent 49%) 0 0 / 96px 96px, var(--canvas); }
-.foot-panel { background: var(--accent); color: var(--accent-ink); border-radius: 24px; padding: 48px var(--pad) 24px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
-.foot-links { grid-column: 2; list-style: none; padding: 0; }
-.foot-links li { border-bottom: 1px solid rgba(13, 14, 15, .3); }
-.foot-links a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 10px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 300; letter-spacing: -0.025em; text-decoration: none; transition: transform .25s var(--ease); }
-.foot-links a span { font-variant-numeric: tabular-nums; }
-@media (hover: hover) and (pointer: fine) { .foot-links a:hover { transform: translateX(6px); } }
-.foot-mark { grid-column: 1 / -1; margin-top: 80px; font-weight: 600; font-size: clamp(64px, 15.5vw, 240px); line-height: .8; letter-spacing: -0.06em; }
-.foot-legal { grid-column: 1 / -1; margin-top: 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; }
-.foot-legal button { background: none; border: 0; padding: 0; text-decoration: underline; font-size: 12px; }
+/* Footer: compact dark close, the phone number is the point */
+.foot { border-top: 1px solid var(--raised); padding: 72px var(--pad) 28px; }
+.foot-main { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--pad); align-items: end; }
+.foot-kicker { color: var(--ink-soft); font-size: 16px; }
+.foot-phone { display: inline-block; margin-top: 10px; font-weight: 300; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 4px; transition: color .2s var(--ease); }
+.foot-info { display: grid; gap: 4px; font-size: 15px; color: var(--ink-soft); }
+.foot-info strong { color: var(--ink); font-weight: 400; }
+.foot-nav { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.foot-nav a { text-decoration: none; color: var(--ink-soft); transition: color .2s var(--ease); }
+.foot-legal { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--raised); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); }
+.foot-legal button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font-size: 13px; min-height: 24px; }
+@media (hover: hover) and (pointer: fine) { .foot-phone:hover { color: var(--accent); } .foot-nav a:hover { color: var(--ink); } }
 
 .callbar { display: none; }
 
@@ -261,10 +262,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .find-text { padding-top: 96px; }
   .find-map { margin-top: 0; min-height: 380px; }
   .find-map iframe { min-height: 380px; }
-  .foot { padding: 10px 10px 76px; }
-  .foot-panel { grid-template-columns: 1fr; padding-top: 28px; }
-  .foot-links { grid-column: 1; }
-  .foot-mark { margin-top: 48px; }
+  .foot { padding: 56px 20px 92px; }
+  .foot-main { grid-template-columns: 1fr; gap: 32px; }
   .callbar {
     position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60;
     display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 20px;

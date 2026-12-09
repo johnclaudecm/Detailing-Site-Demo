@@ -18,7 +18,7 @@ Crops: 01 intro band · 02-03 sticky sequence · 04 features grid · 05 testimon
 | 7 | Full-bleed text video | 911px full-bleed video of light streaks, text block right: dot-eyebrow, white 40px title, grey 40px continuation, translucent small button. | video loop | Full-bleed winter photo with slow scroll parallax + the free-sample tool on the right (3-question emergency check). |
 | 8 | Stat cards | 2x2 cards #202020, radius 75px@1920 (56 here), 900x600. Number 160px/250 top-right with a dotted pixel "+" glyph; title 20px + grey text bottom-left. | count-up on enter | 2x2 cards, number 120px/200. Real facts only. Count-up once, skipped under reduced motion. |
 | 9 | News grid | Light band, post cards. | n/a | Replaced by hours + map card (supplement: master lacks it) on light band. |
-| 10 | Footer | Big accent panel inset 16px, radius ~24px, over a dark pattern. Right: nav as big 30px lines with hairlines. Bottom-left: huge wordmark. Tiny legal row. | none | Same: accent panel, big hairline link list (tel, map, hours), huge wordmark "Limestone". |
+| 10 | Footer | Big accent panel inset 16px, radius ~24px, over a dark pattern. Right: nav as big 30px lines with hairlines. Bottom-left: huge wordmark. Tiny legal row. | none | Dropped after John called it ridiculous (2026-12-09): now a compact dark close, hairline top, big phone number with accent underline, name/address/hours, small link list, legal row. No accent panel, no wordmark. |
 
 Skipped (ledger rejects): none of the master's effects are on the rejected list. No cursor effects used.
 
@@ -27,3 +27,4 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
 - Hero gets a tech photo under the snow video; sequence moves from clip-path wipes to crossfades and is shorter;
   reviews band dark instead of light; body/secondary text 16-17px, headings larger.
 - slop-check after these changes: 0 FAIL / 1 WARN (accent, reference-matched).
+- Footer: master's accent panel + giant wordmark replaced by a compact dark footer (John: "ridiculous").
