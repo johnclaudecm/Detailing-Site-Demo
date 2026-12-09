@@ -22,7 +22,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // ---------- Shared header + footer ----------
 const page = document.body.dataset.page;
-const links = [['services.html', 'Services', 'services'], ['about.html', 'About', 'about'], ['book.html', 'Book Online', 'book'], ['contact.html', 'Contact', 'contact']];
+const links = [['services.html', 'Services', 'services'], ['about.html', 'About', 'about'], ['blog.html', 'Blog', 'blog'], ['book.html', 'Book Online', 'book'], ['contact.html', 'Contact', 'contact']];
 const logo = `<a class="logo" href="index.html" aria-label="${SHOP.name} home"><span class="logo-mark">${I.flame.replace('currentColor', '#fff')}</span><span>${SHOP.short}<small>Heating &amp; Air</small></span></a>`;
 $('#site-header')?.insertAdjacentHTML('afterbegin', `
   <div class="demo-ribbon"><b>Demo site</b> built for ${SHOP.name}. Booking is a working preview; nothing is sent.</div>
@@ -56,12 +56,12 @@ $('#site-footer')?.insertAdjacentHTML('afterbegin', `
         <div><h4>Contact</h4><ul>
             <li><a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li>
             <li><a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
-            <li><a href="book.html">Book Online</a></li>
             <li><a href="about.html">About us</a></li>
+            <li><a href="blog.html">Blog</a></li>
           </ul>
           <p class="foot-hours">Mon to Fri 7 am to 7 pm<br>Sat 8 am to 4 pm<br>24/7 emergency line</p></div>
       </div>
-      <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. All rights reserved.</span><span class="foot-legal"><a href="#">Privacy Policy</a><span aria-hidden="true">·</span><a href="#">Terms of Service</a></span><span>${SHOP.street}, ${SHOP.city}</span></div>
+      <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. All rights reserved.</span><span class="foot-legal"><a href="legal.html#privacy">Privacy Policy</a><a href="legal.html#terms">Terms of Service</a><a href="legal.html#accessibility">Accessibility</a><a href="legal.html#sitemap">Sitemap</a></span><span>${SHOP.street}, ${SHOP.city}</span></div>
     </div>
   </footer>
   <div class="callbar"><a class="btn btn-line" href="tel:${SHOP.tel}">${I.phone}Call</a><a class="btn btn-accent" href="book.html">${I.cal}Book Online</a></div>`);
