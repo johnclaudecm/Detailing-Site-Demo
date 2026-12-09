@@ -49,6 +49,7 @@
     const p = $('[data-fill-text]', fillSec);
     const walk = (node) => {
       [...node.childNodes].forEach(n => {
+        if (n.nodeType === 1 && n.classList.contains('chip')) { fillWords.push(n); return; }
         if (n.nodeType === 3) {
           const frag = document.createDocumentFragment();
           n.textContent.split(/(\s+)/).forEach(chunk => {
@@ -65,6 +66,7 @@
   }
 
   const nav = $('[data-nav]');
+  const fillBar = $('[data-fill-bar]') || document.createElement('i');
   const accents = $$('[data-accent]');
   const seq = $('[data-seq]');
   const seqImgs = seq ? $$('.visit-frame img', seq) : [];
@@ -90,6 +92,7 @@
       const p = progress(fillSec) * 1.15;
       const lit = Math.floor(p * fillWords.length);
       fillWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
+      fillBar.style.setProperty('--fill', clamp(progress(fillSec) * 1.15).toFixed(3));
     }
 
     // Pinned visit sequence
@@ -131,19 +134,23 @@
   }), { threshold: 0.5 });
   counters.forEach(c => io.observe(c));
 
-  // Review slider
-  const slider = $('[data-slider]');
-  if (slider) {
-    const quotes = $$('.quote', slider), n = $('[data-slide-n]', slider);
-    let i = 0;
-    const go = (d) => {
-      quotes[i].classList.remove('is-on');
-      i = (i + d + quotes.length) % quotes.length;
-      quotes[i].classList.add('is-on');
-      n.textContent = i + 1;
+  // Review card track: arrows page by one card, progress line follows the scroll
+  const track = $('[data-rtrack]');
+  if (track) {
+    const prev = $('.reviews [data-prev]'), next = $('.reviews [data-next]'), bar = $('[data-rprog]');
+    const page = () => track.querySelector('.rcard').offsetWidth + 10;
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth, k = max > 0 ? track.scrollLeft / max : 0;
+      const w = clamp(track.clientWidth / track.scrollWidth, .15, 1);
+      bar.style.setProperty('--w', `${(w * 100).toFixed(1)}%`);
+      bar.style.setProperty('--x', `${(k * (1 - w) / w * 100).toFixed(1)}%`);
+      prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > max - 4;
     };
-    $('[data-prev]', slider).addEventListener('click', () => go(-1));
-    $('[data-next]', slider).addEventListener('click', () => go(1));
+    prev.addEventListener('click', () => track.scrollBy({ left: -page(), behavior: motionOn() ? 'smooth' : 'auto' }));
+    next.addEventListener('click', () => track.scrollBy({ left: page(), behavior: motionOn() ? 'smooth' : 'auto' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
   }
 
   // Emergency check tool

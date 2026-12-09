@@ -28,3 +28,8 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
   reviews band dark instead of light; body/secondary text 16-17px, headings larger.
 - slop-check after these changes: 0 FAIL / 1 WARN (accent, reference-matched).
 - Footer: master's accent panel + giant wordmark replaced by a compact dark footer (John: "ridiculous").
+- Intro band (John: "a little boring"): type up to 78px and 1560px wide, 5 inline photo chips (house, furnace, heat
+  pump, radiator, AC) that open as their word lights, towns line + fill progress hairline at the bottom. 220vh.
+- Reviews (John: should look premium): header with 4.9 rating + 212 Google reviews (demo figures, `data-field`
+  rating / review-count), 6 Google-style cards in a scroll-snap track, initials avatar, service + town, arrows
+  page one card, progress line follows the scroll.
