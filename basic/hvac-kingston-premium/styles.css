@@ -484,3 +484,4 @@ main > .section:last-child { padding-bottom: 0; }
 .field .err:empty { display: none; }
 @media (max-width: 640px) { #area { min-height: 340px !important; } }
 @media (max-width: 640px) { form > .btn-ink { width: 100%; justify-content: center; } }
+.awards { scrollbar-width: none; } .awards::-webkit-scrollbar { display: none; }
