@@ -16,6 +16,7 @@ template only.
 | `auto-detailing-atelier` | ✅ Completed — /premium-site test: minimal luxury, light editorial (refs `docs/reference/auto-detailing-atelier/`) (niche: auto-detailing) | `#1f4a37` | Lumen Auto Atelier | 2026-12-03 |
 | `auto-detailing-atelier-v2` | ✅ Completed — V2 polish of atelier (2 critique rounds: sales 6.5→8, design 8; V1 frozen) (niche: auto-detailing) | `#1f4a37` | Lumen Auto Atelier | 2026-12-03 |
 | `auto-repair-graphite` | 🔄 Built, awaiting John's review pass — /premium-site: dark cinematic, tach scroll gauge (refs `docs/reference/auto-repair-graphite/`) (niche: auto-repair) | `#ff611a` | Halden Auto Works | — |
+| `hvac-northline` | 🔄 Built, awaiting John's review pass — /premium-site (Opus test): bold colour, cobalt + signal orange on cream, frost→amber scroll hero (refs `docs/reference/hvac-northline/`) (niche: hvac, USD/en-US) | `#ff5a1f` | Northline Heating & Air | — |
 
 **Template name vs niche.** The folder name is the *template name* — how you
 recall a design (`sitebuilder templates` lists them, `sitebuilder demo <name>`

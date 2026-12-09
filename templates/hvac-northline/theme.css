@@ -1,0 +1,197 @@
+/* hvac-northline — template-only styles (imported by ./layout.tsx).
+   Bold colour: cobalt + signal orange on cream. One signature moment (the hero's
+   frost → amber shift); everything else moves only when the visitor acts. */
+
+.northline {
+  --cream: #f5f0e6;
+  --ink: #111733;
+  --cobalt: #2143cc; /* 7.1:1 on cream */
+  --accent-text: #c2410c; /* orange for text on cream, 4.6:1 */
+  --muted: #4c5270; /* 7.0:1 on cream */
+  --line: rgba(17, 23, 51, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.northline ::selection { background: var(--accent); color: var(--ink); }
+
+@layer components {
+  .display {
+    font-family: var(--font-display), ui-sans-serif, sans-serif;
+    font-weight: 700;
+    font-variation-settings: 'wdth' 78, 'opsz' 96;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+  .mono { font-family: var(--font-mono), ui-monospace, monospace; }
+  .mono-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+}
+
+/* Static "on call" dot — deliberately not pulsing */
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5341b; box-shadow: 0 0 0 3px rgba(229, 52, 27, 0.18); }
+
+/* =====================================================================
+   HERO — frost → amber. Hero.tsx writes --p (raw) and --e (eased) 0→1.
+   No JS → warm end state. .js → starts frosted until the script paints.
+   ===================================================================== */
+.hero { --p: 1; --e: 1; --fx: 50%; --fy: 90%; }
+.js .hero { --p: 0; --e: 0; }
+@media (min-width: 1024px) and (pointer: fine) {
+  .hero { height: 230svh; --fx: 74%; --fy: 82%; }
+  .hero-stage { position: sticky; top: 0; height: 100svh; }
+  .hero-art { width: min(100%, calc((100svh - 8rem) * 1.14)); margin-left: auto; }
+}
+
+/* L0 frost: cool wash + tiled ice crystals that thaw out */
+.hero-frost {
+  background:
+    radial-gradient(110% 70% at 85% 0%, #d6e2f8 0%, transparent 60%),
+    linear-gradient(180deg, #e6edf8 0%, var(--cream) 90%);
+}
+.hero-frost::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%232143cc' stroke-width='1.2' stroke-linecap='round' fill='none' opacity='.11'%3E%3Cpath d='M30 22v16M23 26l14 8M23 34l14-8'/%3E%3Cpath d='M90 80v12M85 83l10 6M85 89l10-6'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  opacity: calc(1 - var(--e) * 1.25);
+}
+
+/* L1 amber: revealed by a circular warm front growing from the furnace */
+.hero-amber {
+  background: radial-gradient(circle at var(--fx) var(--fy), #ffc48c 0%, #ffdcb8 22%, #fbe8d4 48%, var(--cream) 80%);
+  clip-path: circle(calc(var(--e) * 160vmax) at var(--fx) var(--fy));
+}
+/* 1.5px ring riding the edge of the warm front; fades in fast, out as it finishes */
+.hero-front {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: calc(var(--e) * 320vmax);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 90, 31, 0.5);
+  opacity: calc(min(var(--e) * 8, 1) * (1 - var(--e)));
+  pointer-events: none;
+}
+
+.hero-word {
+  /* hard-edged sweep: amber replaces cobalt left → right, like the warm front */
+  background: linear-gradient(90deg, var(--accent-text) 49.5%, var(--cobalt) 50.5%);
+  background-size: 200% 100%;
+  background-position: calc((1 - var(--e)) * 100%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-stage::after { content: ''; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--cream)); pointer-events: none; z-index: -1; }
+.hero-bar { transform: scaleX(var(--e)); background: linear-gradient(90deg, var(--cobalt), var(--accent)); }
+.hero-hint { opacity: calc(1 - var(--p) * 5); }
+
+/* House parts (HeroHouse.tsx) */
+.hero-house .room { fill: color-mix(in oklab, #dce5f6, #ffe0bf calc(var(--e) * 100%)); }
+.hero-house .room-attic { fill: color-mix(in oklab, #c9d6ee, #f9d2ab calc(var(--e) * 100%)); }
+.hero-house .window { fill: color-mix(in oklab, #9fb8e3, #ffcf8a calc(var(--e) * 100%)); stroke: var(--ink); stroke-width: 3; }
+.hero-house .frost { opacity: calc(1 - var(--e) * 1.6); }
+.hero-house .furn { fill: color-mix(in oklab, var(--cobalt) 28%, #fff); }
+.hero-house .furn-2 { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.hero-house .appliance { fill: color-mix(in oklab, #c9d3e6, #fff calc(var(--e) * 45%)); stroke: var(--ink); stroke-width: 3; }
+.hero-house .duct-cold,
+.hero-house .duct-warm { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.hero-house .duct-cold { stroke: #a8bbe2; }
+.hero-house .duct-warm {
+  --t: clamp(0, (var(--e) - var(--a)) / var(--b), 1);
+  stroke: var(--accent);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--t));
+  opacity: clamp(0, (var(--e) - var(--a)) * 100, 1);
+}
+.hero-house .wave {
+  --t: clamp(0, (var(--e) - var(--a)) * 5, 1);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 6px));
+}
+.hero-house .flame {
+  fill: var(--accent);
+  opacity: clamp(0, var(--e) * 6, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(clamp(0.2, var(--e) * 5, 1));
+}
+.hero-house .snow { fill: #fff; opacity: calc(1 - var(--e) * 1.4); }
+.hero-house .snow-cap { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: calc(1 - var(--e) * 1.3); }
+.hero-house .icicles { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(calc(1 - var(--e))); }
+.hero-house .icicles path { fill: #e3eeff; stroke: #fff; stroke-width: 1; }
+.hero-house .smoke circle { fill: #8d93a8; opacity: calc(var(--e) * 0.35); }
+.hero-house .fan { transform-box: view-box; transform-origin: 588px 424px; transform: rotate(calc(var(--e) * 900deg)); }
+.hero-house .thermo-arc { stroke: color-mix(in oklab, var(--cobalt), var(--accent) calc(var(--e) * 100%)); }
+
+/* =====================================================================
+   User-triggered motion only below the hero
+   ===================================================================== */
+@keyframes n-draw { to { stroke-dashoffset: 0; } }
+@keyframes n-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes n-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* Services route panel (ServiceRoute.tsx) — re-keyed on every pick */
+.route-panel {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.route-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: n-draw 1s var(--ease) 0.05s forwards; }
+.route-home { transform-box: fill-box; transform-origin: 50% 50%; animation: n-pop 0.4s var(--ease) 0.9s both; }
+.route-text { fill: rgba(255, 255, 255, 0.55); font: 500 11px var(--font-mono), monospace; letter-spacing: 0.14em; }
+.route-photo { animation: n-rise 0.5s var(--ease) both; }
+
+/* Service-area map (ServiceArea.tsx) */
+.map-label { font: 600 14px var(--font-body), sans-serif; fill: var(--ink); paint-order: stroke; stroke: #e9e4d8; stroke-width: 4px; }
+.map-label.is-on { fill: var(--cobalt); }
+.map-min { font: 400 11px var(--font-mono), monospace; fill: var(--muted); paint-order: stroke; stroke: #e9e4d8; stroke-width: 3px; }
+.map-ring { font: 500 10px var(--font-mono), monospace; fill: var(--cobalt); letter-spacing: 0.12em; }
+.map-route { fill: none; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: n-draw 0.6s var(--ease) forwards; }
+
+/* Inner-page banner: the hero's warm end state, held still */
+.page-header { background: linear-gradient(100deg, #e6edf8 0%, var(--cream) 50%, #fbe3c8 100%); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Keyboard focus */
+.northline a:focus-visible,
+.northline button:focus-visible,
+.northline summary:focus-visible,
+.northline input:focus-visible,
+.northline select:focus-visible,
+.northline textarea:focus-visible,
+.northline [tabindex]:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.northline input:focus,
+.northline select:focus,
+.northline textarea:focus { outline-offset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .hero { --p: 1; --e: 1; }
+  .route-line, .map-route { animation: none; stroke-dashoffset: 0; }
+  .route-home, .route-photo { animation: none; }
+}

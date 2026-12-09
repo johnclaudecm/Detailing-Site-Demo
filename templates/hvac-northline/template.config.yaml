@@ -1,0 +1,14 @@
+# Template config. The FOLDER name is the template name (`sitebuilder demo hvac-northline`);
+# `niche` drives exclusivity — one client per niche per area, whichever design they get.
+niche: hvac
+name: 'Northline — bold colour, cobalt + signal orange on cream, frost-to-amber scroll hero (refs docs/reference/hvac-northline/)'
+city: columbus
+accent: '#ff5a1f' # signal orange
+currency: USD
+taxNote: '+ tax'
+spelling: en-US
+stockPages:
+  - about
+  - services
+  - gallery
+  - contact
