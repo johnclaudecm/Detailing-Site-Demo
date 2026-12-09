@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-field="shop-name">Northline Heating &amp; Air | Furnace &amp; AC Repair in Columbus, OH</title>
+  <meta name="description" content="Furnace repair, air conditioning and heat pumps in Columbus, Ohio. Same-day service, upfront prices, a real person on the phone 24/7.">
+  <meta name="theme-color" content="#F3EDE1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#services">Skip to services</a>
+
+<div class="strip">
+  <p class="wrap strip-in">
+    <span>No heat tonight? Our emergency line is answered by a person, 24/7.</span>
+    <a href="tel:+16145550142" data-field="phone-link"><span data-field="phone">(614) 555-0142</span></a>
+  </p>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Northline Heating & Air, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1D47D6"/><path d="M10 23V9l12 14V9" fill="none" stroke="#F3EDE1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="9" r="2.7" fill="#FF5B14"/></svg>
+      <span class="brand-name" data-field="shop-name">Northline <em>Heating &amp; Air</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Area &amp; hours</a>
+    </nav>
+    <a class="btn btn-ink nav-call" href="tel:+16145550142" data-field="phone-link">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      <span class="nav-call-long" data-field="phone">(614) 555-0142</span><span class="nav-call-short">Call</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: scroll drives --p from 0 (frozen) to 1 (warm) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage">
+      <div class="hero-bg hero-bg-cold" aria-hidden="true"></div>
+      <div class="hero-bg hero-bg-warm" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Heating and cooling in <span data-field="city">Columbus, Ohio</span></p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="ht-cold">Frost outside.</span>
+            <span class="ht-warm">Warm inside.</span>
+          </h1>
+          <p class="hero-lede">Furnaces, air conditioners and heat pumps, fixed by people who live here. You get the price before we pick up a wrench, and most repairs finish on the first visit.</p>
+          <div class="hero-actions">
+            <a class="btn btn-signal" href="tel:+16145550142" data-field="phone-link">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+              Call <span data-field="phone">(614) 555-0142</span>
+            </a>
+            <a class="btn btn-line" href="#services">See what we fix</a>
+          </div>
+        </div>
+
+        <figure class="scene" aria-label="A living room warming up as the furnace runs">
+          <img class="scene-img" src="images/living-room.jpg" alt="" width="1124" height="750" fetchpriority="high">
+          <div class="scene-tint scene-tint-cold" aria-hidden="true"></div>
+          <div class="scene-tint scene-tint-warm" aria-hidden="true"></div>
+          <div class="scene-frost" aria-hidden="true"></div>
+
+          <div class="tag tag-out" aria-hidden="true">
+            <span class="tag-k">Outside</span>
+            <span class="tag-v">4°F, wind chill −9°</span>
+          </div>
+          <div class="tag tag-furnace" aria-hidden="true">
+            <span class="tag-k">Furnace</span>
+            <span class="tag-v" data-hero-status>Not running</span>
+          </div>
+
+          <div class="dial" role="img" aria-label="Living room thermostat reaching 70 degrees">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="dialGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1D47D6"/>
+                  <stop offset="1" stop-color="#FF5B14"/>
+                </linearGradient>
+              </defs>
+              <circle class="dial-track" cx="50" cy="50" r="42"/>
+              <circle class="dial-arc" cx="50" cy="50" r="42" stroke="url(#dialGrad)"/>
+            </svg>
+            <div class="dial-read">
+              <span class="dial-temp"><span data-hero-temp>70</span>°</span>
+              <span class="dial-room">Living room</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <p class="scroll-hint" aria-hidden="true">Scroll to warm the house</p>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof" aria-label="Why homeowners call us">
+    <ul class="wrap proof-in">
+      <li><strong>Price first.</strong> A written quote before any work starts.</li>
+      <li><strong>Same-day heat.</strong> Common parts ride on every van.</li>
+      <li><strong>Licensed in Ohio.</strong> NATE-certified, insured, background-checked.</li>
+      <li><strong>Family-owned.</strong> Fixing <span data-field="city-short">Columbus</span> homes since 2009.</li>
+    </ul>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="svc-title" class="sec-title">Whatever an Ohio winter throws at your house.</h2>
+        <p class="sec-sub">Pick a job to see how fast we usually get there.</p>
+      </div>
+
+      <div class="svc-grid">
+        <ul class="svc-list" role="list">
+          <li class="svc is-on" data-photo="images/radiator.jpg" data-eta="Same day" data-line="Heat back on, first visit.">
+            <button class="svc-btn" aria-expanded="true" aria-controls="svc-d1">
+              <span class="svc-name" data-field="service-1">Furnace repair &amp; replacement</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d1">
+              <p data-field="service-1-desc">Every van carries igniters, flame sensors and blower motors, so most furnaces run again before we leave.</p>
+              <img src="images/radiator.jpg" alt="Hand turning a radiator valve" width="1129" height="750" loading="lazy">
+            </div>
+          </li>
+          <li class="svc" data-photo="images/tech-inspect.jpg" data-eta="Next day" data-line="Cool by bedtime, sized right.">
+            <button class="svc-btn" aria-expanded="false" aria-controls="svc-d2">
+              <span class="svc-name" data-field="service-2">Air conditioning</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d2">
+              <p data-field="service-2-desc">Tune-ups, leak repair and full replacements, sized to your house rather than the biggest unit on the truck.</p>
+              <img src="images/tech-inspect.jpg" alt="Technician inspecting an outdoor AC unit" width="1125" height="750" loading="lazy">
+            </div>
+          </li>
+          <li class="svc" data-photo="images/tech-gauge.jpg" data-eta="Free quote" data-line="One system for every season.">
+            <button class="svc-btn" aria-expanded="false" aria-controls="svc-d3">
+              <span class="svc-name" data-field="service-3">Heat pumps</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d3">
+              <p data-field="service-3-desc">All-electric heating and cooling in one unit. We file the federal and AEP rebate paperwork for you.</p>
+              <img src="images/tech-gauge.jpg" alt="Technician reading refrigerant gauges" width="1056" height="750" loading="lazy">
+            </div>
+          </li>
+          <li class="svc" data-photo="images/living-room.jpg" data-eta="This week" data-line="Easier air, all winter.">
+            <button class="svc-btn" aria-expanded="false" aria-controls="svc-d4">
+              <span class="svc-name" data-field="service-4">Indoor air quality</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d4">
+              <p data-field="service-4-desc">Whole-home humidifiers, filtration and duct cleaning for dry, dusty heating season air.</p>
+              <img src="images/living-room.jpg" alt="Bright, comfortable living room" width="1124" height="750" loading="lazy">
+            </div>
+          </li>
+          <li class="svc" data-photo="images/tech-gauge.jpg" data-eta="Twice a year" data-line="Catch it before it breaks.">
+            <button class="svc-btn" aria-expanded="false" aria-controls="svc-d5">
+              <span class="svc-name" data-field="service-5">Maintenance plan</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d5">
+              <p data-field="service-5-desc">A furnace check every fall, an AC check every spring, priority booking and 15% off repairs.</p>
+              <img src="images/tech-gauge.jpg" alt="Technician checking system pressures" width="1056" height="750" loading="lazy">
+            </div>
+          </li>
+          <li class="svc" data-photo="images/radiator.jpg" data-eta="Under 2 hours" data-line="A person answers at 3 a.m.">
+            <button class="svc-btn" aria-expanded="false" aria-controls="svc-d6">
+              <span class="svc-name" data-field="service-6">24/7 emergency service</span>
+              <svg class="svc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            </button>
+            <div class="svc-detail" id="svc-d6">
+              <p data-field="service-6-desc">No heat, a burning smell or water under the furnace? Call any hour. No answering machine, no call-back queue.</p>
+              <img src="images/radiator.jpg" alt="Radiator valve being adjusted" width="1129" height="750" loading="lazy">
+            </div>
+          </li>
+        </ul>
+
+        <aside class="svc-panel" aria-live="polite">
+          <svg class="route" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="route-ghost" d="M70 360 H190 V250 H330 V140 H470 V210"/>
+            <path class="route-line" d="M70 360 H190 V250 H330 V140 H470 V210" pathLength="1"/>
+            <rect class="route-depot" x="60" y="350" width="20" height="20" rx="5"/>
+            <circle class="route-home" cx="470" cy="210" r="15"/>
+            <path class="route-home-ico" d="M462 213v-6l8-6 8 6v6z"/>
+          </svg>
+          <p class="panel-from">From our shop on <span data-field="street-short">W 5th Ave</span></p>
+          <p class="panel-home">Your home</p>
+          <div class="panel-eta">
+            <span class="panel-eta-k">Typical arrival</span>
+            <span class="panel-eta-v" data-panel-eta>Same day</span>
+          </div>
+          <p class="panel-line" data-panel-line>Heat back on, first visit.</p>
+          <img class="panel-img" data-panel-img src="images/radiator.jpg" alt="" width="1129" height="750" loading="lazy">
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap rev-grid">
+      <div class="rev-head">
+        <h2 id="rev-title" class="sec-title"><span data-field="review-count">1,248</span> Columbus households let us in the door.</h2>
+        <div class="score">
+          <p class="score-num"><span data-field="rating">4.9</span><span class="score-of">/5</span></p>
+          <div>
+            <p class="stars" aria-label="4.9 out of 5 stars">★★★★★</p>
+            <p class="score-src">Average Google rating</p>
+          </div>
+        </div>
+        <ul class="bars" role="list" aria-label="Rating breakdown">
+          <li><span>5</span><i style="--w:91%"></i><span>91%</span></li>
+          <li><span>4</span><i style="--w:7%"></i><span>7%</span></li>
+          <li><span>3</span><i style="--w:1%"></i><span>1%</span></li>
+          <li><span>2</span><i style="--w:0%"></i><span>0%</span></li>
+          <li><span>1</span><i style="--w:1%"></i><span>1%</span></li>
+        </ul>
+      </div>
+
+      <div class="rev-body">
+        <ul class="rev-track" role="list" data-track>
+          <li class="rev">
+            <p class="rev-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote data-field="review-1">Furnace died the night it hit single digits. Dana picked up at 11 p.m., a tech was here by half past midnight and the house was warm before 2.</blockquote>
+            <p class="rev-who"><span data-field="review-1-name">Marcus T.</span> <span class="rev-where">Clintonville, furnace repair</span></p>
+          </li>
+          <li class="rev">
+            <p class="rev-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote data-field="review-2">Two other companies told us we needed a new AC. Northline found a $40 capacitor. That's why they'll get the replacement job when it's actually time.</blockquote>
+            <p class="rev-who"><span data-field="review-2-name">Priya and Sam K.</span> <span class="rev-where">Upper Arlington, AC repair</span></p>
+          </li>
+          <li class="rev">
+            <p class="rev-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote data-field="review-3">The quote was the bill. To the dollar. They wore shoe covers, cleaned up the basement and walked me through the new thermostat.</blockquote>
+            <p class="rev-who"><span data-field="review-3-name">Linda R.</span> <span class="rev-where">Westerville, furnace install</span></p>
+          </li>
+          <li class="rev">
+            <p class="rev-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote data-field="review-4">Switched to a heat pump and they handled every rebate form. Our first winter bill was lower than the old gas bill and the upstairs is finally even.</blockquote>
+            <p class="rev-who"><span data-field="review-4-name">Jordan M.</span> <span class="rev-where">Bexley, heat pump</span></p>
+          </li>
+          <li class="rev">
+            <p class="rev-stars" aria-label="5 stars">★★★★★</p>
+            <blockquote data-field="review-5">On the maintenance plan for three years. They caught a cracked heat exchanger at the fall check. Can't put a price on that one.</blockquote>
+            <p class="rev-who"><span data-field="review-5-name">Theresa G.</span> <span class="rev-where">Grove City, maintenance plan</span></p>
+          </li>
+        </ul>
+        <div class="rev-ctrl">
+          <div class="dots" data-dots></div>
+          <div class="arrows">
+            <button class="arrow" data-prev aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="arrow" data-next aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA + HOURS + MAP -->
+  <section class="area" id="area" aria-labelledby="area-title">
+    <div class="wrap area-grid">
+      <div class="area-copy">
+        <h2 id="area-title" class="sec-title">Inside the 270 loop and well past it.</h2>
+
+        <form class="zip" data-zip novalidate>
+          <label class="zip-label" for="zip">Check your ZIP code</label>
+          <div class="zip-row">
+            <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="43214">
+            <button class="btn btn-ink" type="submit">Check</button>
+          </div>
+          <p class="zip-out" data-zip-out role="status"></p>
+        </form>
+
+        <ul class="chips" role="list" aria-label="Typical drive times from our shop">
+          <li>Bexley <span>10 min</span></li>
+          <li>Clintonville <span>12 min</span></li>
+          <li>Upper Arlington <span>15 min</span></li>
+          <li>Worthington <span>18 min</span></li>
+          <li>Gahanna <span>19 min</span></li>
+          <li>Grove City <span>21 min</span></li>
+          <li>Hilliard <span>22 min</span></li>
+          <li>Reynoldsburg <span>23 min</span></li>
+          <li>Dublin <span>24 min</span></li>
+          <li>Westerville <span>25 min</span></li>
+        </ul>
+
+        <div class="hours">
+          <div class="hours-top">
+            <h3 class="hours-title">Office hours</h3>
+            <p class="open" data-open-status>Emergency line open 24/7</p>
+          </div>
+          <table>
+            <tbody data-field="hours">
+              <tr data-day="1" data-hours="7-19"><th>Monday</th><td>7 am – 7 pm</td></tr>
+              <tr data-day="2" data-hours="7-19"><th>Tuesday</th><td>7 am – 7 pm</td></tr>
+              <tr data-day="3" data-hours="7-19"><th>Wednesday</th><td>7 am – 7 pm</td></tr>
+              <tr data-day="4" data-hours="7-19"><th>Thursday</th><td>7 am – 7 pm</td></tr>
+              <tr data-day="5" data-hours="7-19"><th>Friday</th><td>7 am – 7 pm</td></tr>
+              <tr data-day="6" data-hours="8-16"><th>Saturday</th><td>8 am – 4 pm</td></tr>
+              <tr data-day="0" data-hours=""><th>Sunday</th><td>Emergency calls only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe data-field="map" title="Map to Northline Heating & Air" src="https://www.google.com/maps?q=1480%20W%205th%20Ave%2C%20Columbus%2C%20OH%2043212&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-card">
+          <p class="map-name" data-field="shop-name">Northline Heating &amp; Air</p>
+          <p data-field="address">1480 W 5th Ave, Columbus, OH 43212</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1480%20W%205th%20Ave%2C%20Columbus%2C%20OH%2043212" target="_blank" rel="noopener" data-field="directions">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL -->
+  <section class="call" id="call" aria-labelledby="call-title">
+    <div class="wrap call-in">
+      <h2 id="call-title" class="call-title">Cold tonight? Someone picks up.</h2>
+      <p class="call-sub">Tell us what the furnace is doing. You'll get an arrival window and a price range on the same call.</p>
+      <a class="btn btn-ink btn-xl" href="tel:+16145550142" data-field="phone-link">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        <span data-field="phone">(614) 555-0142</span>
+      </a>
+    </div>
+    <div class="wrap call-photo">
+      <img src="images/tech-gauge.jpg" alt="Northline technician checking a system's pressures" width="1056" height="750" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name" data-field="shop-name">Northline Heating &amp; Air</p>
+      <p>Furnace, AC and heat pump service for <span data-field="city">Columbus, Ohio</span> and nearby towns.</p>
+    </div>
+    <div>
+      <h3 class="foot-h">Visit</h3>
+      <p data-field="address">1480 W 5th Ave, Columbus, OH 43212</p>
+    </div>
+    <div>
+      <h3 class="foot-h">Call</h3>
+      <p><a href="tel:+16145550142" data-field="phone-link"><span data-field="phone">(614) 555-0142</span></a></p>
+      <p data-field="hours-summary">Mon–Fri 7–7, Sat 8–4. Emergencies 24/7.</p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span data-year>2026</span> <span data-field="shop-name">Northline Heating &amp; Air</span>. Ohio HVAC licence <span data-field="license">#00000</span>.</p>
+    <p>Demo site: business details and reviews are placeholders. Photos via Pexels.</p>
+  </div>
+</footer>
+
+<a class="mcall" href="tel:+16145550142" data-field="phone-link">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+  Call now, 24/7
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
