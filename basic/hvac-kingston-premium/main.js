@@ -257,3 +257,14 @@ if (bk) {
   steps.forEach((s, i) => (s.hidden = i !== 0));
   update();
 }
+
+// Awards shelf: on phones it becomes a looping carousel (cards duplicated once, CSS slides the track)
+(() => {
+  const shelf = document.querySelector('.awards');
+  if (!shelf) return;
+  const track = document.createElement('div');
+  track.className = 'awards-track';
+  track.append(...shelf.children);
+  [...track.children].forEach((c) => { const d = c.cloneNode(true); d.classList.add('award-clone'); d.setAttribute('aria-hidden', 'true'); track.append(d); });
+  shelf.append(track);
+})();

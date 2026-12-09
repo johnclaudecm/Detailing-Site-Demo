@@ -536,3 +536,19 @@ main > .section:last-child { padding-bottom: 0; }
 .cal-grid button.today[aria-pressed="true"]::before { color: rgba(255,255,255,.65); }
 .cal-grid button.today { padding-top: 8px; }
 @media (max-width: 1100px) { .cal-grid button.today::before { content: none; } .cal-grid button.today { padding-top: 0; } }
+
+/* Awards: grid on wider screens, looping carousel on phones */
+.awards-track { display: contents; }
+.award-clone { display: none; }
+@media (max-width: 640px) {
+  .awards { display: block; overflow: hidden; padding: 6px 0 10px; margin: 0 -20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .awards-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+  .awards:hover .awards-track, .awards:active .awards-track { animation-play-state: paused; }
+  .award, .award-clone { display: grid; width: 230px; margin-right: 14px; flex: none; }
+  .award:hover { transform: none; box-shadow: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .awards { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+  .awards-track { animation: none; }
+  .award-clone { display: none; }
+}
