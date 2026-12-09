@@ -122,7 +122,9 @@ a.num { white-space: nowrap; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Sections */
-.section { padding: clamp(72px, 10vw, 128px) 0; }
+.section { padding: clamp(56px, 7vw, 96px) 0; }
+/* same-colour neighbours share one gap instead of stacking two */
+.section:not(.section-ice) + .section:not(.section-ice), .section-ice + .section-ice { padding-top: 0; }
 .section-ice { background: var(--ice); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; }
 .section-head h2, .center-head h2 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); margin-top: 14px; }
