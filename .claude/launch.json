@@ -1,9 +1,58 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
-    { "name": "out", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-out.mjs"], "port": 4173 },
-    { "name": "basic", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4180", "--directory", "basic/hvac-kingston"], "port": 4180 },
-    { "name": "pro", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4181", "--directory", "basic/hvac-kingston-pro"], "port": 4181 }
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "out",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-out.mjs"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "basic",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4180",
+        "--directory",
+        "basic/hvac-kingston"
+      ],
+      "port": 4180
+    },
+    {
+      "name": "pro",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4181",
+        "--directory",
+        "basic/hvac-kingston-pro"
+      ],
+      "port": 4181
+    },
+    {
+      "name": "v3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4187",
+        "--directory",
+        "basic/hvac-kingston-v3"
+      ],
+      "port": 4187, "autoPort": false
+    }
   ]
 }
