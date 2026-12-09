@@ -531,3 +531,8 @@ main > .section:last-child { padding-bottom: 0; }
 @media (min-width: 641px) and (max-width: 1100px) { .sched { grid-template-columns: minmax(0, 1fr) 200px; } .sched .slot { display: block; } .sched .slot small { margin-top: 3px; } }
 @media (min-width: 641px) { .sched .slots { grid-auto-rows: auto; grid-template-rows: repeat(6, minmax(0, 1fr)); } }
 @media (min-width: 641px) and (max-width: 1100px) { .sched { align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .cal-grid { align-content: start; } .sched .slots { grid-template-rows: none; } }
+.cal-grid button { position: relative; }
+.cal-grid button.today::before { content: "Today"; position: absolute; top: 5px; left: 0; right: 0; font: 700 .54rem/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: #8193a6; pointer-events: none; }
+.cal-grid button.today[aria-pressed="true"]::before { color: rgba(255,255,255,.65); }
+.cal-grid button.today { padding-top: 8px; }
+@media (max-width: 1100px) { .cal-grid button.today::before { content: none; } .cal-grid button.today { padding-top: 0; } }
