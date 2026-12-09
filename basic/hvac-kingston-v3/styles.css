@@ -114,6 +114,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .quote-btns > *:active { transform: scale(.97); }
 .quote-hint { font-size: 12.5px; color: var(--ink-soft); }
 @media (hover: hover) and (pointer: fine) { .quote-call:hover { background: #45484C; } }
+/* Dropdown: styled open list where the browser supports it (Chrome, Edge, Android); others keep the native picker */
+@supports (appearance: base-select) {
+  .quote-field select, .quote-field select::picker(select) { appearance: base-select; }
+  .quote-field select { display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color .2s var(--ease); }
+  .quote-field select:open { border-color: var(--accent); }
+  .quote-field select::picker-icon { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--ink-soft); border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate .25s var(--ease), margin .25s var(--ease); }
+  .quote-field select:open::picker-icon { rotate: 225deg; margin-top: 4px; }
+  .quote-field select::picker(select) {
+    margin-top: 6px; padding: 6px; color: var(--ink);
+    background: var(--surface); border: 1px solid rgba(236, 236, 232, .14); border-radius: 14px;
+    box-shadow: 0 22px 44px -14px rgba(0, 0, 0, .75);
+    opacity: 0; translate: 0 -6px; transition: opacity .18s var(--ease), translate .18s var(--ease), display .18s allow-discrete, overlay .18s allow-discrete;
+  }
+  .quote-field select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { .quote-field select:open::picker(select) { opacity: 0; translate: 0 -6px; } }
+  .quote-field option { padding: 12px 12px; border-radius: 9px; font-size: 15.5px; color: var(--ink); }
+  .quote-field option[value=""] { display: none; }
+  .quote-field option:focus-visible { outline: 0; background: var(--raised); }
+  .quote-field option:checked { color: var(--accent); background: rgba(159, 227, 255, .08); }
+  .quote-field option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) { .quote-field option:hover { background: var(--raised); } }
+}
 
 /* Recent jobs: slow drifting row of tall photos, native sideways scroll */
 .jobs { padding: 150px 0 140px; border-bottom: 1px solid var(--raised); }

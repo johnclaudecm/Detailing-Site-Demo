@@ -50,3 +50,4 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
   filled in (`data-sms`, no server); "Call" is a tel: link. On phones it drops below the hero as a full-width block.
 - Grey filters removed from all photos (hero, thumbnail, jobs, visit steps, services, check); slight saturation boost instead. Snowfall video stays black and white.
 - Stat cards compacted: one row of 4 on desktop (260px tall, numbers 48-68px), 2x2 on phones.
+- Quote dropdown: customizable select (appearance: base-select). Dark rounded panel, soft highlight, blue check on the chosen option, chevron flips when open. Safari/Firefox fall back to their native picker.
