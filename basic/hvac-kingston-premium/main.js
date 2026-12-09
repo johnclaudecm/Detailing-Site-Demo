@@ -268,3 +268,11 @@ if (bk) {
   [...track.children].forEach((c) => { const d = c.cloneNode(true); d.classList.add('award-clone'); d.setAttribute('aria-hidden', 'true'); track.append(d); });
   shelf.append(track);
 })();
+
+// Hide the phone call bar while a section already showing Book + Call is on screen
+(() => {
+  const bar = document.querySelector('.callbar'), pairs = document.querySelectorAll('.hero-ctas');
+  if (!bar || !pairs.length) return;
+  const check = () => bar.classList.toggle('is-hidden', [...pairs].some((p) => { const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }));
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+})();

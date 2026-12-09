@@ -563,3 +563,5 @@ main > .section:last-child { padding-bottom: 0; }
   body:not([data-page="book"]) .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 .legal-body h2 { scroll-margin-top: 130px !important; }
+.callbar { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.callbar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
