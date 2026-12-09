@@ -409,3 +409,13 @@ body[data-page="book"] .callbar { display: none; }
   .summary::after { content: ""; position: absolute; inset: 64px -1px -1px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 29px 29px; pointer-events: none; }
 }
 main > .section:last-child { padding-bottom: 0; }
+
+/* Service-area map (home, replaces the house photo) */
+.area-card { position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 5/4; border: 1px solid var(--line); isolation: isolate; }
+.area-map { position: absolute; inset: 0; background: var(--ice); }
+.area-legend { position: absolute; z-index: 500; left: 14px; top: 14px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px -16px rgba(15,34,54,.6); font: 600 .85rem/1.2 var(--f-body); max-width: calc(100% - 70px); }
+.area-swatch { flex: none; width: 22px; height: 14px; border-radius: 3px; background: rgba(91,132,173,.22); border: 2px dashed var(--navy); }
+.leaflet-tooltip.area-shop { background: var(--ink); color: #fff; border: 0; border-radius: 8px; box-shadow: none; font: 700 .78rem/1.2 var(--f-display); padding: 6px 10px; }
+.leaflet-tooltip.area-shop::before { display: none; }
+.leaflet-container .leaflet-control-attribution { font: 400 10px/1.4 var(--f-body); }
+@media (max-width: 640px) { .area-card { aspect-ratio: 1/1; } }

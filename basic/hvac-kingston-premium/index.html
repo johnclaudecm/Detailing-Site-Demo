@@ -7,6 +7,7 @@
 <meta name="description" content="Furnace, AC and heat pump repair and installs across Kingston, ON since 1987. Book online in 60 seconds or call 613-555-0182, 24/7.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <meta property="og:image" content="images/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%230f2236%22/%3E%3Cpath d=%22M12 20c3.3 0 5.6-2.2 5.6-5.6 0-3.6-3.2-5.6-3.6-8.8-2.8 1.6-4 4-4 5.6-.8-.4-1.6-1.6-1.6-2.8C7 9.8 6.4 12 6.4 14.4 6.4 17.8 8.7 20 12 20z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
@@ -133,12 +134,12 @@
 
   <section class="section">
     <div class="wrap split">
-      <div class="split-img reveal"><img src="images/winter-house.jpg" alt="Snow-covered house in a Kingston neighbourhood" loading="lazy"></div>
+      <div class="area-card reveal"><div class="area-map" data-area-map role="img" aria-label="Map of the Brightwell service area: Kingston, Amherstview, Bath, Odessa, Napanee, Sydenham, Inverary, Harrowsmith, Gananoque and Wolfe Island"></div><div class="area-legend"><span class="area-swatch" aria-hidden="true"></span>Napanee to Gananoque, Harrowsmith to Wolfe Island</div></div>
       <div class="reveal">
         <p class="eyebrow">Where we work</p>
         <h2 style="font-size:clamp(2.1rem,4.4vw,3.4rem);margin-top:14px">Kingston and <span class="accent">every road out of it.</span></h2>
         <p class="lede" style="margin-top:18px">Trucks are stocked and parked across the region, so most calls get a tech the same day.</p>
-        <ul class="areas"><li>Kingston</li><li>Amherstview</li><li>Bath</li><li>Odessa</li><li>Gananoque</li><li>Wolfe Island</li><li>Sydenham</li><li>Inverary</li><li>Battersea</li><li>Harrowsmith</li></ul>
+        <ul class="areas"><li>Kingston</li><li>Amherstview</li><li>Bath</li><li>Odessa</li><li>Gananoque</li><li>Wolfe Island</li><li>Sydenham</li><li>Inverary</li><li>Harrowsmith</li><li>Napanee</li></ul>
       </div>
     </div>
   </section>
@@ -156,7 +157,7 @@
         <details class="faq-item"><summary>How much does a repair cost?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Diagnostics are $129 and that is credited to the repair. You see flat-rate options on a tablet and pick one before any work starts. No hourly surprises.</p></details>
         <details class="faq-item"><summary>Is a heat pump worth it in Kingston winters?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Cold-climate heat pumps keep heating well below minus 25. We run an honest cost comparison against your current system and handle the rebate paperwork if you go ahead.</p></details>
         <details class="faq-item"><summary>Do you work on old radiator and boiler systems?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Hot-water heat in older stone homes downtown and in Sydenham Ward is a big part of what we do, from bleeding and balancing to full boiler swaps.</p></details>
-        <details class="faq-item"><summary>What areas do you cover?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Kingston, Amherstview, Bath, Odessa, Gananoque, Wolfe Island, Sydenham, Inverary, Battersea and Harrowsmith. Not on the list? Call and ask.</p></details>
+        <details class="faq-item"><summary>What areas do you cover?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Kingston, Amherstview, Bath, Odessa, Gananoque, Wolfe Island, Sydenham, Inverary, Harrowsmith and Napanee. Not on the list? Call and ask.</p></details>
       </div>
       <div class="faq-help reveal">
         <div class="faces"><img src="images/face-dana.jpg" alt=""><img src="images/face-marc.jpg" alt=""><img src="images/face-priya.jpg" alt=""></div>
@@ -177,5 +178,7 @@
 
 <div id="site-footer"></div>
 <script src="main.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="area.js"></script>
 </body>
 </html>
