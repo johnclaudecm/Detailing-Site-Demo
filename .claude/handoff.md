@@ -1,33 +1,41 @@
 # Handoff
 
-**Updated:** 2026-12-09 (end of day)
+**Updated:** 2026-12-10 02:27 (local)
 **Resume mode:** pickup
-**Engine:** none (freeform /pro-site review loop, finished)
+**Engine:** none (freeform /premium-site review + mobile polish loop, finished)
 
 ## Where we are
-The HVAC demo **Limestone Heating & Cooling** (`basic/hvac-kingston-v3/`) is LOCKED by John.
-Git tag `hvac-kingston-v3-locked`, pushed to GitHub (origin/main) with the tag. Not deployed anywhere.
+The multi-page HVAC demo **Brightwell Heating & Air** (`basic/hvac-kingston-premium/`) is done and is
+**John's favourite build** ("I really like this site, it's high quality"), scored 8.8/10.
+Tagged `hvac-kingston-premium-v1`, pushed to GitHub (origin/main + tag). **Not deployed anywhere.**
+Everything learned is written down in `basic/hvac-kingston-premium/PLAYBOOK.md`.
 
 ## What just happened (this session)
-- Service-area map: Leaflet 1.9.4 (vendored) + OpenStreetMap tiles, dashed outline traced to the shoreline,
-  Wolfe Island separate, "Open in Google Maps" button.
-- Hero quote box: name / service / note, "Text us" opens an SMS to the shop, "Call" is tel:. Styled dropdown
-  (appearance: base-select), native picker on Safari/iPhone.
-- Grey filters removed from all photos. John kept the current tech hero photo (said don't change it).
-- Stat cards compacted (4 across desktop, 2x2 phones).
-- slop-check 0 FAIL / 1 WARN; accent is at the limit (8 rules), one more --accent rule = FAIL.
-- HANDOFF.md, docs/FINGERPRINTS.md, sites-we-made memory updated; lock tag added.
+- Footer rebuilt calm, Coastal-style + Staton legal row (Privacy/Terms/Accessibility/Sitemap); blog (3 posts) + policies page.
+- Booking: month calendar + time list on desktop (fits, no scroll, faded "Today"), swipe day strip on phones.
+- Phones: awards shelf auto-loops as a carousel; call bar became a floating frosted navy pill that hides
+  whenever a Book + Call pair is already on screen; weather card tucks under the hero photo; blog teaser hidden.
+- Polish from the scorecard: darker body text, hero photo scroll zoom, Google ★ 4.9 badge by reviews,
+  every blog post has its own photo (no image used 3×).
+- Every page checked at 375px and 1280px: no overflow, no broken images.
+- Memory updated: `sites-we-made` (#12 = favourite) + new `premium-site-patterns`; premium-site ledger updated.
 
 ## The exact next action
-Ask John what's next: deploy Limestone (Vercel, or GHL export via `scripts/ghl-export.mjs`), or start the next site.
+Nothing open on Brightwell. Next session: whatever John picks, e.g. a new niche demo built from
+`basic/hvac-kingston-premium/PLAYBOOK.md`, or prepping Brightwell for a real lead when a shop says yes.
 
 ## Pending decisions (owner must answer)
-- Whether / where to deploy Limestone (nothing deployed; memory rule: deploy only when John says).
+- Deploy Brightwell to Vercel/GHL? Only when John says so (standing rule: no deploy until confirmed).
 
 ## Last memory (embedded)
-11. **basic/hvac-kingston-v3** — Limestone round 2, /pro-site v2 (2026-12-09, Opus, 2 Sonnet research agents). Master on.energy (John picked). Off-black + pilot-flame blue #9FE3FF (was yellow-green #D7F23C until a20b3ae), Archivo 300 + IBM Plex Mono. Tile nav, tech photo under a screen-blended Pexels snowfall video, drifting recent-jobs photo row (blue band removed), pinned 4-step visit sequence (photo crossfade), 3 Google review cards with stock portraits + gold stars (4.9 demo rating), emergency-check tool, hero quote box (texts/calls the shop, styled dropdown), full-colour photos (grey filters dropped; John kept the tech hero photo), compact 4-across stat cards, Find us map = Leaflet + OSM service area (dashed outline clipped to the shoreline, Wolfe Island separate), compact dark footer. slop-check 0 FAIL / 1 WARN. **LOCKED by John 2026-12-09, tag `hvac-kingston-v3-locked`.** Local only, not pushed or deployed.
+premium-site-patterns: Brightwell (`basic/hvac-kingston-premium`) is John's favourite build. Defaults from now on:
+floating frosted call-bar pill that hides when Book + Call already show; award/badge rows loop as a carousel on
+phones; calm Coastal-style footer with Privacy/Terms/Accessibility/Sitemap + blog; booking calendar + time list that
+fits with no inner scroll, faded "Today", swipe strip on phones; no photo used 3×; stock photos fine for demos;
+trim the home page on phones; placeholder blog/policy copy is fine until sale. Read PLAYBOOK.md before the next
+premium/multi-page build and check every page at 375px before handover.
 
 ## State of the tree
-- Branch main, everything this session made is committed and pushed.
-- Untracked `basic/hvac-kingston/reference/raw/` is NOT this session's; left alone, not committed.
-- Preview: `.claude/launch.json` entry "v3" (port 4187).
+Branch `main`, clean and pushed (head 1897cab + this handoff commit). Only untracked item:
+`basic/hvac-kingston/reference/raw/` (older Kingston build, not this session's — left alone).
+Preview server: `.claude/launch.json` → "premium" (port 4190).
