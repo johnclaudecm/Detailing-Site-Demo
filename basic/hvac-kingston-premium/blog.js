@@ -65,7 +65,7 @@ if (art) {
   const p = POSTS.find((x) => x.slug === new URLSearchParams(location.search).get('p')) || POSTS[0];
   document.title = `${p.title} | Brightwell Heating & Air`;
   document.querySelector('[data-post-title]').textContent = p.title;
-  document.querySelector('[data-post-meta]').textContent = `${p.tag} · ${fmtDate(p.date)} · ${p.mins} min read`;
+  document.querySelector('[data-post-meta]').textContent = `${p.tag} · ${fmtDate(p.date)} · ${p.mins} min read`;
   document.querySelector('[data-post-img]').src = p.img;
   art.innerHTML = p.body.map((b) => (b.startsWith('## ') ? `<h2>${b.slice(3)}</h2>` : `<p>${b}</p>`)).join('');
   document.querySelector('[data-more]').innerHTML = POSTS.filter((x) => x !== p).map(card).join('');
