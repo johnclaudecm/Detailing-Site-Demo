@@ -1,52 +1,33 @@
 # Handoff
 
-**Updated:** 2026-12-09 18:31 (local)
+**Updated:** 2026-12-09 (end of day)
 **Resume mode:** pickup
-**Engine:** none (freeform build): /basic-site run, paused at Step 8 (John's review)
+**Engine:** none (freeform /pro-site review loop, finished)
 
 ## Where we are
-Fresh Opus /basic-site run for a Kingston, ON HVAC demo is built and committed (cb1c52f, local only).
-Site: `basic/hvac-kingston/` (index.html, styles.css, main.js, images/, reference/).
-John's verdict: "it looks pretty good". He has not yet listed specific fixes.
+The HVAC demo **Limestone Heating & Cooling** (`basic/hvac-kingston-v3/`) is LOCKED by John.
+Git tag `hvac-kingston-v3-locked`, pushed to GitHub (origin/main) with the tag. Not deployed anywhere.
 
 ## What just happened (this session)
-- Demo shop invented: **Limestone Heating & Cooling**, 1146 Princess St, Kingston ON K7M 3E1, (613) 555-0147 (demo),
-  Mon–Fri 7:30–6, Sat 8–2, Sun closed, emergency 24/7. Serves Kingston, Amherstview, Bath, Odessa, Sydenham,
-  Inverary, Gananoque, Wolfe Island, Napanee.
-- Look: light editorial. Limestone #EDE8DF, ink #161A1C, harbour green #1D403C, brass #C29545 (stars only).
-  Fonts Schibsted Grotesk + Instrument Serif italic accents. No cobalt/orange, no Bricolage/DM Sans.
-- Hero (scroll-driven only): snowy house; a window frame opens via clip-path into the warm radiator room;
-  readout counts −24° → 21°; gauge tick moves. Reduced motion = static.
-- Sections: utility bar, header (turns solid after hero), hero, proof strip, services index (sticky photo swaps
-  on desktop), green statement band (heat pumps/rebates), reviews (one big quote, 01|04 + square arrows),
-  hours table (today highlighted) + areas + Google Maps iframe, big CTA, footer, mobile call bar.
-- 65 `data-field` attributes. Phone links use `data-field="phone-href"`.
-- Agents used: 1 Sonnet research, 2 Haiku (photos, slice sort). Refs: hero johnpawson.com, services kinfolk.com,
-  reviews vitsoe.com, hours mjolk.ca, footer studioilse.com → `basic/hvac-kingston/reference/REFERENCE.md`.
-- Photos: 7 Pexels, credits in `basic/hvac-kingston/images/CREDITS.md`.
-- Step 7 check passed: no overflow at 375, no console errors. Fixed "Call(613)" spacing + mobile gauge/frame clash.
-- `.claude/launch.json` "basic" entry now serves `basic/hvac-kingston` (port 4180).
-- Usage row "Opus, Kingston fresh run" added to `docs/basic-site-usage.md` (~1.69M effective).
+- Service-area map: Leaflet 1.9.4 (vendored) + OpenStreetMap tiles, dashed outline traced to the shoreline,
+  Wolfe Island separate, "Open in Google Maps" button.
+- Hero quote box: name / service / note, "Text us" opens an SMS to the shop, "Call" is tel:. Styled dropdown
+  (appearance: base-select), native picker on Safari/iPhone.
+- Grey filters removed from all photos. John kept the current tech hero photo (said don't change it).
+- Stat cards compacted (4 across desktop, 2x2 phones).
+- slop-check 0 FAIL / 1 WARN; accent is at the limit (8 rules), one more --accent rule = FAIL.
+- HANDOFF.md, docs/FINGERPRINTS.md, sites-we-made memory updated; lock tag added.
 
 ## The exact next action
-Ask John for his Step 8 review list (anything that feels off). Fix all of it in one batch, one commit.
-Then Step 9 polish grading (typography · colour · hierarchy · animation · mobile · copy, 1–10 each).
+Ask John what's next: deploy Limestone (Vercel, or GHL export via `scripts/ghl-export.mjs`), or start the next site.
 
 ## Pending decisions (owner must answer)
-- Step 8: John's specific fix list (none given yet: only "looks pretty good").
-- Step 10: ledger update (Used lines for johnpawson / kinfolk / vitsoe / mjolk / studioilse, HVAC, 2026-12-09).
-  Deferred until after review, per John's instruction. Not done.
-- Whether this becomes a template / gets deployed: never deploy without John's say-so.
+- Whether / where to deploy Limestone (nothing deployed; memory rule: deploy only when John says).
 
 ## Last memory (embedded)
-sites-we-made #9: **basic/hvac-kingston**: Limestone Heating & Cooling (Kingston ON demo). Light editorial:
-limestone + ink + harbour green, brass stars; Schibsted Grotesk + Instrument Serif italic. Scroll hero window
-reveal −24°→21°. Opus /basic-site 2026-12-09, commit cb1c52f, local only. John: "looks pretty good", the first
-HVAC build he liked. Step 8 / 9 / 10 still open.
-Design taste: crisp, reference-matched effects; scroll-driven only; no cursor effects, pulsing glow, liquid metal.
+11. **basic/hvac-kingston-v3** — Limestone round 2, /pro-site v2 (2026-12-09, Opus, 2 Sonnet research agents). Master on.energy (John picked). Off-black + pilot-flame blue #9FE3FF (was yellow-green #D7F23C until a20b3ae), Archivo 300 + IBM Plex Mono. Tile nav, tech photo under a screen-blended Pexels snowfall video, drifting recent-jobs photo row (blue band removed), pinned 4-step visit sequence (photo crossfade), 3 Google review cards with stock portraits + gold stars (4.9 demo rating), emergency-check tool, hero quote box (texts/calls the shop, styled dropdown), full-colour photos (grey filters dropped; John kept the tech hero photo), compact 4-across stat cards, Find us map = Leaflet + OSM service area (dashed outline clipped to the shoreline, Wolfe Island separate), compact dark footer. slop-check 0 FAIL / 1 WARN. **LOCKED by John 2026-12-09, tag `hvac-kingston-v3-locked`.** Local only, not pushed or deployed.
 
 ## State of the tree
-- Branch `main`. Site committed in cb1c52f. Handoff files committed separately.
-- Untracked on purpose: `basic/hvac-kingston/reference/raw/` (~13 MB raw screenshot slices; earlier runs
-  didn't commit raw either).
-- Nothing pushed. No deploy.
+- Branch main, everything this session made is committed and pushed.
+- Untracked `basic/hvac-kingston/reference/raw/` is NOT this session's; left alone, not committed.
+- Preview: `.claude/launch.json` entry "v3" (port 4187).
