@@ -474,3 +474,4 @@ main > .section:last-child { padding-bottom: 0; }
 .foot-map { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: #fff; font: 700 .86rem/1 var(--f-display); }
 .site-footer .foot-map:hover { background: #fff; color: var(--ink); }
 .foot-map svg { width: 15px; height: 15px; }
+@media (max-width: 640px) { .foot-grid > div:nth-child(3) { order: 4; } .foot-legal { flex-wrap: wrap; gap: 8px 18px; } .foot-legal a { white-space: nowrap; } }
