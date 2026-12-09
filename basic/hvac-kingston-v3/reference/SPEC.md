@@ -43,3 +43,5 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
   match the published SRI) on OpenStreetMap tiles, no API key. Dashed #0B7FB8 outline around the 9 towns, inside
   tinted #9FE3FF at 38%, shop pin with label, legend chip, "Open in Google Maps" button. Scroll-wheel zoom off,
   one-finger drag off on phones so the page still scrolls. CARTO tiles were tried first; they now need a key.
+- Service area tightened: traced from OSM tiles as a 3 km hull around the 9 towns, clipped to land (no lake),
+  two shapes: mainland + Wolfe Island. About 57% of the first outline.
