@@ -44,29 +44,24 @@ $('#site-footer')?.insertAdjacentHTML('afterbegin', `
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">${logo}
-          <p>Family-run since ${SHOP.since}. Furnaces, air conditioners, heat pumps and boilers for homes across Kingston and the Islands.</p>
-          <ul class="foot-contact">
-            <li>${ico('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}<a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li>
-            <li>${ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
-            <li>${ico('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<span>${SHOP.street}, ${SHOP.city}</span></li>
-          </ul>
+          <p>Family-run since ${SHOP.since}. Heating and cooling for homes across Kingston and the Islands.</p>
           <div class="socials">
             <a href="#" aria-label="Facebook">${ico('<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3H12V7a1 1 0 0 1 1-1h2z"/>')}</a>
             <a href="#" aria-label="Instagram">${ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/>')}</a>
             <a href="#" aria-label="Google reviews">${ico('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</a>
           </div>
         </div>
-        <div><h4>Services</h4><ul><li><a href="services.html#furnace">Furnace repair</a></li><li><a href="services.html#ac">Air conditioning</a></li><li><a href="services.html#heat-pump">Heat pumps</a></li><li><a href="services.html#boiler">Boilers &amp; radiators</a></li><li><a href="services.html#ductless">Ductless mini-splits</a></li><li><a href="services.html#air">Indoor air quality</a></li></ul></div>
-        <div><h4>Service areas</h4><ul class="foot-areas">${AREAS.map((a) => `<li><a href="contact.html">${a}</a></li>`).join('')}</ul></div>
-        <div><h4>Hours</h4><ul class="foot-hours">
-            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Mon to Fri: 7:00 am to 7:00 pm</li>
-            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Sat: 8:00 am to 4:00 pm</li>
-            <li>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Sun: emergency calls only</li>
+        <div><h4>Services</h4><ul><li><a href="services.html#furnace">Furnace repair</a></li><li><a href="services.html#ac">Air conditioning</a></li><li><a href="services.html#heat-pump">Heat pumps</a></li><li><a href="services.html#boiler">Boilers</a></li><li><a href="services.html#ductless">Ductless mini-splits</a></li><li><a href="services.html#air">Indoor air quality</a></li></ul></div>
+        <div><h4>Service Areas</h4><ul class="foot-areas">${AREAS.map((a) => `<li><a href="contact.html">${a}</a></li>`).join('')}</ul></div>
+        <div><h4>Contact</h4><ul>
+            <li><a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li>
+            <li><a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
+            <li><a href="book.html">Book Online</a></li>
+            <li><a href="about.html">About us</a></li>
           </ul>
-          <h4 style="margin-top:26px">Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="book.html">Book Online</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <p class="foot-hours">Mon to Fri 7 am to 7 pm<br>Sat 8 am to 4 pm<br>24/7 emergency line</p></div>
       </div>
-      <div class="foot-creds"><span>TSSA registered gas technicians</span><span>Upfront flat-rate pricing</span><span>WSIB covered</span><span>10-year parts &amp; labour warranty</span><span>4.9★ · 1,200+ Google reviews</span></div>
-      <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. All rights reserved.</span><span class="foot-legal"><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Accessibility</a></span></div>
+      <div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${SHOP.name}. All rights reserved.</span><span class="foot-legal"><a href="#">Privacy Policy</a><span aria-hidden="true">·</span><a href="#">Terms of Service</a></span><span>${SHOP.street}, ${SHOP.city}</span></div>
     </div>
   </footer>
   <div class="callbar"><a class="btn btn-line" href="tel:${SHOP.tel}">${I.phone}Call</a><a class="btn btn-accent" href="book.html">${I.cal}Book Online</a></div>`);
