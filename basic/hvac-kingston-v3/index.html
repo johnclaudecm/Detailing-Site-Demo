@@ -55,6 +55,28 @@
     </a>
   </section>
 
+  <form class="quote" data-quote data-sms="+16135550147" aria-labelledby="quote-title">
+    <span class="dot-label">Free quote</span>
+    <h2 id="quote-title" class="quote-title">Tell us what's going on.</h2>
+    <label class="quote-field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+    <label class="quote-field"><span>What do you need?</span>
+      <select name="service" required>
+        <option value="">Pick one</option>
+        <option>Furnace repair or replacement</option>
+        <option>Heat pump</option>
+        <option>Air conditioning</option>
+        <option>Boiler or water heater</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label class="quote-field"><span>Anything else? <em>Optional</em></span><input name="note" placeholder="Town, age of the unit, what it's doing"></label>
+    <div class="quote-btns">
+      <button class="btn-accent" type="submit">Text us</button>
+      <a class="quote-call" href="tel:+16135550147">Call</a>
+    </div>
+    <p class="quote-hint">Opens a text to the shop with your answers filled in.</p>
+  </form>
+
   <section class="jobs" data-demo="true" aria-label="Recent jobs">
     <div class="jobs-head">
       <h2>Recent jobs around Kingston.</h2>

@@ -45,3 +45,6 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
   one-finger drag off on phones so the page still scrolls. CARTO tiles were tried first; they now need a key.
 - Service area tightened: traced from OSM tiles as a 3 km hull around the 9 towns, clipped to land (no lake),
   two shapes: mainland + Wolfe Island. About 57% of the first outline.
+- Hero quote box (John's ask, not from the master): dark glass card over the hero's right side, above the
+  "No heat tonight?" card. Name, service, optional note → "Text us" opens an SMS to the shop with the answers
+  filled in (`data-sms`, no server); "Call" is a tel: link. On phones it drops below the hero as a full-width block.

@@ -172,5 +172,14 @@
     addEventListener('resize', () => map.fitBounds(area.getBounds(), { padding: [28, 28] }));
   }
 
+  // Quote box: no server, it opens a text to the shop with the answers filled in
+  const quote = $('[data-quote]');
+  if (quote) quote.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(quote);
+    const body = `Hi, this is ${f.get('name')}. I'd like a quote for: ${f.get('service')}.` + (f.get('note') ? ` ${f.get('note')}` : '');
+    location.href = `sms:${quote.dataset.sms}?body=${encodeURIComponent(body)}`;
+  });
+
   setMotion(localStorage.getItem('lhc3-motion') !== 'off');
 })();
