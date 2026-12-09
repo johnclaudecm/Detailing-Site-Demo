@@ -224,7 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hours th { color: var(--paper-soft); width: 45%; }
 .find-call { display: inline-block; margin-top: 30px; font-variant-numeric: tabular-nums; text-decoration: none; border-bottom: 2px solid var(--paper-ink); padding-bottom: 2px; }
 .find-map { margin-top: -140px; border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(13, 14, 15, .55); min-height: 560px; }
-.find-map iframe { width: 100%; height: 100%; min-height: 560px; border: 0; filter: grayscale(1) contrast(1.05); }
+.find-map iframe { width: 100%; height: 100%; min-height: 560px; border: 0; }
 
 /* Footer: compact dark close, the phone number is the point */
 .foot { border-top: 1px solid var(--raised); padding: 72px var(--pad) 28px; }
