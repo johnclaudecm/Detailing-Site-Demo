@@ -1,3 +1,16 @@
+# HANDOFF — Limestone Heating & Cooling (basic/hvac-kingston-v3) LOCKED
+
+## Where I left off (2026-12-09)
+- John locked the HVAC Kingston demo **Limestone Heating & Cooling**, folder `basic/hvac-kingston-v3/`,
+  git tag `hvac-kingston-v3-locked`. Local commits only: NOT pushed, NOT deployed.
+- Preview: `.claude/launch.json` entry "v3" (python http.server, port 4187).
+- Spec + change log: `basic/hvac-kingston-v3/reference/SPEC.md`. slop-check 0 FAIL / 1 WARN (accent, at the limit:
+  any new `--accent` rule tips it to FAIL).
+- Untracked `basic/hvac-kingston/reference/raw/` is not this session's; left alone.
+- **Next step:** John says when to push / deploy (GHL export via `scripts/ghl-export.mjs` if it goes to the partner).
+
+---
+
 # HANDOFF — Graphite (Halden Auto Works) built, awaiting John's Step 7 review
 
 ## Where I left off (2026-12-05)
