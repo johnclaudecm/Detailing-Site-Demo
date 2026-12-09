@@ -276,3 +276,14 @@ if (bk) {
   const check = () => bar.classList.toggle('is-hidden', [...pairs].some((p) => { const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }));
   addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
 })();
+
+// Hero signature: photo slowly zooms and the weather card lifts as you scroll away (0 → 1 over the hero's height)
+(() => {
+  const card = document.querySelector('.hero-card');
+  if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = card.closest('section');
+  let raf = 0;
+  const set = () => { raf = 0; const p = Math.min(1, Math.max(0, scrollY / hero.offsetHeight)); card.style.setProperty('--hz', p.toFixed(3)); };
+  addEventListener('scroll', () => { raf ||= requestAnimationFrame(set); }, { passive: true });
+  set();
+})();

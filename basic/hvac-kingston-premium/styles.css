@@ -5,7 +5,7 @@
   --ice-2: #e2eaf2;
   --ink: #0f2236;
   --navy: #13304d;
-  --ink-soft: #4a5d72;
+  --ink-soft: #384a5e;
   --line: #d6e0ea;
   --accent: #c63d22;
   --accent-hover: #a93116;
@@ -334,10 +334,9 @@ a.num { white-space: nowrap; }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Scroll-driven: hero photo settles, dark hero rounds off as you leave it */
-@supports (animation-timeline: view()) {
-  .hero-card img { animation: settle linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
-  @keyframes settle { to { transform: scale(1.08) translateY(-3%); } }
-}
+.hero-card img { transform: scale(calc(1.04 + var(--hz, 0) * .14)) translateY(calc(var(--hz, 0) * -4%)); will-change: transform; }
+@media (min-width: 641px) { .hero-card .weather { transform: translateY(calc(var(--hz, 0) * -36px)); } }
+@media (prefers-reduced-motion: reduce) { .hero-card img, .hero-card .weather { transform: none; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
@@ -565,3 +564,12 @@ main > .section:last-child { padding-bottom: 0; }
 .legal-body h2 { scroll-margin-top: 130px !important; }
 .callbar { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
 .callbar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+/* Google rating badge beside the reviews heading */
+.g-badge { display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); flex: none; }
+.g-badge svg { width: 34px; height: 34px; }
+.g-badge div { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; line-height: 1.1; }
+.g-badge b { font: 800 1.5rem/1 var(--f-display); color: var(--ink); }
+.g-badge .stars { color: var(--gold); letter-spacing: .06em; font-size: .95rem; }
+.g-badge small { grid-column: 1 / -1; margin-top: 4px; color: var(--ink-soft); font-size: .82rem; font-weight: 600; }
+@media (max-width: 640px) { .g-badge { margin-top: 22px; } }
