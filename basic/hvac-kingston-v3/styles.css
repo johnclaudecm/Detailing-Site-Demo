@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @supports (appearance: base-select) {
   .quote-field select, .quote-field select::picker(select) { appearance: base-select; }
   .quote-field select { display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color .2s var(--ease); }
-  .quote-field select:open { border-color: var(--accent); }
+  .quote-field select:open { border-color: rgba(236, 236, 232, .4); }
   .quote-field select::picker-icon { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--ink-soft); border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate .25s var(--ease), margin .25s var(--ease); }
   .quote-field select:open::picker-icon { rotate: 225deg; margin-top: 4px; }
   .quote-field select::picker(select) {
@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .quote-field option[value=""] { display: none; }
   .quote-field option:focus-visible { outline: 0; background: var(--raised); }
   .quote-field option:checked { color: var(--accent); background: rgba(159, 227, 255, .08); }
-  .quote-field option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+  .quote-field option::checkmark { order: 1; margin-left: auto; }
   @media (hover: hover) and (pointer: fine) { .quote-field option:hover { background: var(--raised); } }
 }
 
