@@ -402,3 +402,8 @@ body[data-page="book"] .callbar { display: none; }
   .faq-item p { padding-right: 0; }
 }
 .section:has(+ section.wrap) { padding-bottom: clamp(32px, 4vw, 48px); }
+/* Summary card: border + shadow only on the part below the navy hero (64px = booker overlap) */
+@media (min-width: 1021px) {
+  .summary { box-shadow: 0 30px 70px -40px rgba(15,34,54,.55); }
+  .summary::after { content: ""; position: absolute; inset: 64px -1px -1px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 29px 29px; pointer-events: none; }
+}
