@@ -98,7 +98,7 @@
       if (frame) frame.style.setProperty('--frame', live ? (0.9 + 0.1 * clamp(p * 5)).toFixed(4) : 1);
       const s = Math.min(3, Math.floor(p * 4));
       if (s !== step) {
-        seqImgs.forEach((img, i) => { img.classList.toggle('was-on', i === step && step < s); img.classList.toggle('is-on', i === s); });
+        seqImgs.forEach((img, i) => img.classList.toggle('is-on', i === s));
         seqSteps.forEach((el, i) => el.classList.toggle('is-on', i === s));
         if (seqN) seqN.textContent = s + 1;
         step = s;
