@@ -482,3 +482,5 @@ main > .section:last-child { padding-bottom: 0; }
 .days { scrollbar-width: none; } .days::-webkit-scrollbar { display: none; }
 @media (max-width: 640px) { .days { grid-auto-columns: 72px; gap: 8px; margin-right: -24px; padding-right: 24px; } .day b { font-size: 1.5rem; } }
 .field .err:empty { display: none; }
+@media (max-width: 640px) { #area { min-height: 340px !important; } }
+@media (max-width: 640px) { form > .btn-ink { width: 100%; justify-content: center; } }
