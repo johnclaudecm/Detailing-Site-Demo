@@ -552,3 +552,13 @@ main > .section:last-child { padding-bottom: 0; }
   .awards-track { animation: none; }
   .award-clone { display: none; }
 }
+
+/* Phone call bar: floating frosted navy dock */
+@media (max-width: 640px) {
+  .callbar { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); gap: 6px; padding: 6px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(15,34,54,.82); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 14px 34px -10px rgba(8,20,34,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+  .callbar .btn { padding: .78em; font-size: .95rem; box-shadow: none; }
+  .callbar .btn-line { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.22); }
+  .callbar .btn-line:hover { background: rgba(255,255,255,.14); }
+  body { padding-bottom: 0; }
+  body:not([data-page="book"]) .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
