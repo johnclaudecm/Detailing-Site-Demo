@@ -52,7 +52,7 @@ $('#site-footer')?.insertAdjacentHTML('afterbegin', `
           </div>
         </div>
         <div><h4>Services</h4><ul><li><a href="services.html#furnace">Furnace repair</a></li><li><a href="services.html#ac">Air conditioning</a></li><li><a href="services.html#heat-pump">Heat pumps</a></li><li><a href="services.html#boiler">Boilers</a></li><li><a href="services.html#ductless">Ductless mini-splits</a></li><li><a href="services.html#air">Indoor air quality</a></li></ul></div>
-        <div><h4>Service Areas</h4><ul class="foot-areas">${AREAS.map((a) => `<li><a href="contact.html">${a}</a></li>`).join('')}</ul></div>
+        <div><h4>Service Areas</h4><ul class="foot-areas">${AREAS.map((a) => `<li><a href="contact.html#area">${a}</a></li>`).join('')}</ul><a class="foot-map" href="contact.html#area">View service area map ${I.arrow}</a></div>
         <div><h4>Contact</h4><ul>
             <li><a class="num" href="tel:${SHOP.tel}">${SHOP.phone}</a></li>
             <li><a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
