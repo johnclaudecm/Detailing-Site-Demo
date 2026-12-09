@@ -82,7 +82,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px
 
 /* hero */
 .hero { position: relative; display: grid; background: var(--canvas); }
-.hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 32% 40%; }
+.hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 62% 45%; }
 .hero-copy { padding: var(--s6) var(--gutter) var(--s5); display: grid; gap: var(--s5); justify-items: start; }
 .split-head { font-size: clamp(2.6rem, 11vw, 5.75rem); line-height: .96; letter-spacing: -.04em; }
 .half { display: block; transform: translateX(calc(var(--part, 0) * var(--dir) * 14vw)); opacity: calc(1 - var(--part, 0) * .55); will-change: transform; }
@@ -108,6 +108,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px
 .plate-grid div:nth-last-child(-n+2) { border-bottom: 0; }
 .plate dt { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .plate dd { margin: 2px 0 0; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+.plate dd a[href^="tel:"] { white-space: nowrap; }
 .plate dd a { color: var(--ink); text-decoration: none; }
 
 @media (min-width: 900px) {
@@ -143,7 +144,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px
 .side-l::before, .side-r::before { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin-bottom: 2px; }
 .side-l::before { content: "Fix it"; }
 .side-r::before { content: "Replace it"; }
-.stage.is-live .factor { opacity: .4; }
+.stage.is-live .factor { opacity: .65; }
 .stage.is-live .factor.is-on { opacity: 1; }
 
 @media (min-width: 760px) {
