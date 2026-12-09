@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Online | Brightwell Heating &amp; Air, Kingston</title>
+<meta name="description" content="Book a furnace, AC or heat pump visit in Kingston online. Pick an arrival window and get instant confirmation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Barlow:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:image" content="images/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%230f2236%22/%3E%3Cpath d=%22M12 20c3.3 0 5.6-2.2 5.6-5.6 0-3.6-3.2-5.6-3.6-8.8-2.8 1.6-4 4-4 5.6-.8-.4-1.6-1.6-1.6-2.8C7 9.8 6.4 12 6.4 14.4 6.4 17.8 8.7 20 12 20z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
+</head>
+<body data-page="book">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero on-dark" style="padding-bottom:110px">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Book Online</p>
+      <h1>Book a visit. <em class="serif">About a minute.</em></h1>
+      <p class="lede">Four quick steps. No account, no hold music. Emergency with no heat? Call <a class="num" href="tel:+16135550182" style="color:#fff">613-555-0182</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap booker" id="booker" style="scroll-margin-top:96px">
+    <div class="booker-main">
+      <ol class="progress"><li class="on">Service</li><li>Time</li><li>Details</li><li>Confirm</li></ol>
+
+      <div class="step">
+        <h2>What do you need?</h2>
+        <p>Pick the closest match. Your tech will confirm the details.</p>
+        <div class="tiles">
+          <button type="button" class="tile" aria-pressed="false" data-service="repair" data-label="Repair"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><b>Repair</b><small>No heat, no cool, odd noise or smell</small></span></button>
+          <button type="button" class="tile" aria-pressed="false" data-service="tuneup" data-label="Tune-up"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Tune-up</b><small>Yearly check, from $149</small></span></button>
+          <button type="button" class="tile" aria-pressed="false" data-service="estimate" data-label="New system quote"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><span><b>New system quote</b><small>Free, in-home, no pressure</small></span></button>
+          <button type="button" class="tile" aria-pressed="false" data-service="air" data-label="Air quality"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><span><b>Air quality</b><small>Humidity, filtration, ducts</small></span></button>
+        </div>
+        <p class="sub-q">Which system?</p>
+        <div class="seg">
+          <button type="button" aria-pressed="false" data-system>Furnace</button>
+          <button type="button" aria-pressed="false" data-system>Air conditioner</button>
+          <button type="button" aria-pressed="false" data-system>Heat pump</button>
+          <button type="button" aria-pressed="false" data-system>Boiler</button>
+          <button type="button" aria-pressed="false" data-system>Ductless</button>
+          <button type="button" aria-pressed="false" data-system>Not sure</button>
+        </div>
+        <div class="step-nav"><span></span><button type="button" class="btn btn-ink next" disabled>Choose a time</button></div>
+      </div>
+
+      <div class="step" hidden>
+        <h2>When works for you?</h2>
+        <p>Pick a day, then a 2-hour arrival window. We text when the tech is 30 minutes out.</p>
+        <div class="days" id="days" aria-label="Day"></div>
+        <p class="sub-q">Arrival window</p>
+        <div class="slots" id="slots"><p class="lede">Pick a day to see open windows.</p></div>
+        <div class="step-nav"><button type="button" class="back">&larr; Back</button><button type="button" class="btn btn-ink next" disabled>Your details</button></div>
+      </div>
+
+      <div class="step" hidden id="details">
+        <h2>Where are we headed?</h2>
+        <p>We only use this to confirm your visit.</p>
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name"><span class="err"></span></div>
+          <div class="field"><label for="f-phone">Mobile</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err"></span></div>
+          <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+          <div class="field full"><label for="f-address">Street address</label><input id="f-address" name="address" autocomplete="street-address" placeholder="e.g. 120 Johnson St, Kingston"><span class="err"></span></div>
+          <div class="field full"><label for="f-notes">Anything we should know? <span style="font-weight:500;color:var(--ink-soft)">(optional)</span></label><textarea id="f-notes" name="notes" placeholder="Furnace clicks but won't light, side door, dog is friendly..."></textarea></div>
+        </div>
+        <div class="step-nav"><button type="button" class="back">&larr; Back</button><button type="button" class="btn btn-ink next">Review booking</button></div>
+      </div>
+
+      <div class="step" hidden>
+        <h2>Look right?</h2>
+        <p>Confirm and you're on the schedule.</p>
+        <dl class="review-list" id="rv"></dl>
+        <div class="step-nav"><button type="button" class="back">&larr; Back</button><button type="button" class="btn btn-accent" id="confirm">Confirm booking</button></div>
+      </div>
+
+      <div class="done-screen" id="done" hidden>
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem)">You're booked, <span id="done-name"></span>.</h2>
+        <p class="lede" style="margin:12px auto 0">Arrival <b id="done-when"></b>. A confirmation text is on its way, and we'll text again when your tech is 30 minutes out.</p>
+        <div class="ref num" id="done-ref"></div>
+        <div class="hero-ctas" style="justify-content:center"><a class="btn btn-ink" id="ics" download="brightwell-visit.ics">Add to calendar</a><a class="btn btn-line" href="index.html">Back to home</a></div>
+        <p style="margin-top:26px;font-size:.88rem;color:var(--ink-soft)">Demo preview: nothing was sent. On the live site this books straight into your calendar and CRM.</p>
+      </div>
+    </div>
+
+    <aside class="summary" aria-label="Booking summary">
+      <h3>Your visit</h3>
+      <dl>
+        <div><dt>Service</dt><dd id="sum-service"></dd></div>
+        <div><dt>Arrival</dt><dd id="sum-when"></dd></div>
+        <div><dt>Address</dt><dd id="sum-where"></dd></div>
+      </dl>
+      <div class="summary-foot">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Price quoted before any work</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>No charge to reschedule</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>4.9 from 1,200+ reviews</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="main.js"></script>
+</body>
+</html>

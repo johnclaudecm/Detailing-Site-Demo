@@ -53,6 +53,12 @@
         "basic/hvac-kingston-v3"
       ],
       "port": 4187, "autoPort": false
+    },
+    {
+      "name": "premium",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4190", "--directory", "basic/hvac-kingston-premium"],
+      "port": 4190
     }
   ]
 }
