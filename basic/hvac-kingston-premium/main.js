@@ -137,7 +137,7 @@ if (bk) {
 
   // next 10 days, Sundays closed; slots "full" by a fixed pattern so the demo looks lived-in
   const daysEl = $('#days'), slotsEl = $('#slots');
-  const windows = [['8:00', '10:00 am'], ['10:00', '12:00 pm'], ['12:00', '2:00 pm'], ['2:00', '4:00 pm'], ['4:00', '6:00 pm'], ['6:00', '8:00 pm']];
+  const windows = [['8', '10 am'], ['10 am', '12 pm'], ['12', '2 pm'], ['2', '4 pm'], ['4', '6 pm'], ['6', '8 pm']];
   const start = new Date(); start.setHours(0, 0, 0, 0);
   for (let i = 0, n = 0; n < 10; i++) {
     const d = new Date(start); d.setDate(d.getDate() + i);
@@ -193,7 +193,7 @@ if (bk) {
     steps.forEach((s, i) => (s.hidden = i !== cur));
     prog.forEach((p, i) => { p.classList.toggle('on', i === cur); p.classList.toggle('done', i < cur); });
     if (cur === 3) {
-      $('#rv').innerHTML = [['Service', `${state.service} · ${state.system}`], ['Arrival', `${fmtDay(state.day)}, ${state.slot}`], ['Name', state.name], ['Phone', state.phone], ['Email', state.email], ['Address', state.address], ['Notes', state.notes || 'None']]
+      $('#rv').innerHTML = [['Service', `${state.service} · ${state.system}`], ['Arrival', `${fmtDay(state.day)}, ${state.slot}`], ['Name', state.name], ['Phone', state.phone.replace(/\D/g, '').slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3')], ['Email', state.email], ['Address', state.address], ['Notes', state.notes || 'None']]
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${v.replace(/</g, '&lt;')}</dd></div>`).join('');
     }
     update();
@@ -211,7 +211,7 @@ if (bk) {
     done.hidden = false;
     $('#done-ref').textContent = ref;
     $('#done-name').textContent = first;
-    $('#done-when').textContent = `${fmtDay(state.day)}, ${state.slot}`;
+    $('#done-when').textContent = `${fmtDay(state.day)} · ${state.slot.replace(/ /g, ' ')}`;
     // .ics so "Add to calendar" really works
     const [h] = state.slot.split(':').map(Number), d = new Date(state.day);
     d.setHours(h < 8 ? h + 12 : h);

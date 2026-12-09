@@ -479,3 +479,6 @@ main > .section:last-child { padding-bottom: 0; }
 @media (max-width: 640px) { .post-grid { gap: 44px; } .article-cta { padding: 22px; } .article-cta .btn { width: 100%; justify-content: center; } .article p { font-size: 1.05rem; } }
 @media (max-width: 1020px) { .legal-nav { gap: 8px; } .legal-nav a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--ink); } .legal-body h2 { scroll-margin-top: 100px; } }
 .sitemap { margin: 0; }
+.days { scrollbar-width: none; } .days::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) { .days { grid-auto-columns: 72px; gap: 8px; margin-right: -24px; padding-right: 24px; } .day b { font-size: 1.5rem; } }
+.field .err:empty { display: none; }
