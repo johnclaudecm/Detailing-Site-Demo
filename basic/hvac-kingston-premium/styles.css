@@ -407,3 +407,4 @@ body[data-page="book"] .callbar { display: none; }
   .summary { box-shadow: 0 30px 70px -40px rgba(15,34,54,.55); }
   .summary::after { content: ""; position: absolute; inset: 64px -1px -1px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 29px 29px; pointer-events: none; }
 }
+main > .section:last-child { padding-bottom: 0; }
