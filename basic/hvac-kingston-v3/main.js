@@ -150,5 +150,27 @@
     });
   }
 
+  // Service-area map: dashed outline, tinted inside, shop pin (Leaflet + OpenStreetMap tiles, no API key)
+  const areaEl = $('[data-area-map]');
+  if (areaEl && window.L) {
+    const map = L.map(areaEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    // ponytail: hand-drawn hull around the 9 towns; swap for a real boundary if a client gives one
+    const area = L.polygon([
+      [44.30, -77.03], [44.40, -76.86], [44.46, -76.68], [44.47, -76.50], [44.43, -76.33], [44.38, -76.12],
+      [44.30, -76.08], [44.21, -76.20], [44.13, -76.33], [44.10, -76.48], [44.13, -76.66], [44.16, -76.85], [44.22, -77.02]
+    ], { color: '#0B7FB8', weight: 2.5, dashArray: '8 8', fillColor: '#9FE3FF', fillOpacity: .38, lineJoin: 'round', interactive: false }).addTo(map);
+    L.circleMarker([44.2312, -76.5180], { radius: 8, color: '#0D0E0F', weight: 3, fillColor: '#9FE3FF', fillOpacity: 1 })
+      .bindTooltip('Limestone · 1146 Princess St', { permanent: true, direction: innerWidth < 600 ? 'top' : 'right', offset: innerWidth < 600 ? [0, -10] : [10, 0], className: 'area-shop' })
+      .addTo(map);
+    map.fitBounds(area.getBounds(), { padding: [28, 28] });
+    addEventListener('resize', () => map.fitBounds(area.getBounds(), { padding: [28, 28] }));
+  }
+
   setMotion(localStorage.getItem('lhc3-motion') !== 'off');
 })();

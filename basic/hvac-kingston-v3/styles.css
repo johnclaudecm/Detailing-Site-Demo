@@ -223,8 +223,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hours th, .hours td { padding: 12px 0; border-top: 1px solid rgba(18, 19, 20, .16); text-align: left; font-weight: 400; }
 .hours th { color: var(--paper-soft); width: 45%; }
 .find-call { display: inline-block; margin-top: 30px; font-variant-numeric: tabular-nums; text-decoration: none; border-bottom: 2px solid var(--paper-ink); padding-bottom: 2px; }
-.find-map { margin-top: -140px; border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(13, 14, 15, .55); min-height: 560px; }
-.find-map iframe { width: 100%; height: 100%; min-height: 560px; border: 0; }
+.find-map { position: relative; isolation: isolate; margin-top: -140px; border-radius: 20px; overflow: hidden; background: #E9EEF0; box-shadow: 0 30px 60px -30px rgba(13, 14, 15, .55); min-height: 560px; }
+.area-map { position: absolute; inset: 0; font-family: var(--sans); }
+.area-legend { position: absolute; z-index: 500; left: 14px; top: 14px; right: 14px; width: fit-content; max-width: calc(100% - 76px); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(13, 14, 15, .86); color: var(--ink); font-size: 13.5px; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .6); }
+.area-swatch { flex: none; width: 22px; height: 14px; border-radius: 3px; background: rgba(159, 227, 255, .45); border: 2px dashed #0B7FB8; }
+.area-open { position: absolute; z-index: 500; left: 14px; bottom: 26px; padding: 11px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.area-open:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .area-open:hover { background: var(--ink); } }
+.area-shop { background: var(--canvas); color: var(--ink); border: 0; border-radius: 6px; box-shadow: none; font: 400 12px/1.3 var(--mono); padding: 6px 9px; }
+.area-shop::before { display: none; }
+.leaflet-container .leaflet-control-attribution { font: 400 10px/1.4 var(--sans); }
 
 /* Footer: compact dark close, the phone number is the point */
 .foot { border-top: 1px solid var(--raised); padding: 72px var(--pad) 28px; }
@@ -282,7 +290,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .find { margin-top: 0; padding-top: 0; }
   .find-text { padding-top: 96px; }
   .find-map { margin-top: 0; min-height: 380px; }
-  .find-map iframe { min-height: 380px; }
+  .area-legend { font-size: 12.5px; }
   .foot { padding: 56px 20px 92px; }
   .foot-main { grid-template-columns: 1fr; gap: 32px; }
   .callbar {

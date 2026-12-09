@@ -39,3 +39,7 @@ Skipped (ledger rejects): none of the master's effects are on the rejected list.
   has three (visit sequence, emergency check, hero).
 - Reviews cut to 3 cards in a grid: Pexels portrait with a thin gold ring, gold #F5B70A stars, Google G mark,
   4.9 / 212 rating header (demo figures).
+- Map card: Google embed replaced by a Leaflet 1.9.4 map (vendored in `vendor/leaflet/`, BSD-2 licence, hashes
+  match the published SRI) on OpenStreetMap tiles, no API key. Dashed #0B7FB8 outline around the 9 towns, inside
+  tinted #9FE3FF at 38%, shop pin with label, legend chip, "Open in Google Maps" button. Scroll-wheel zoom off,
+  one-finger drag off on phones so the page still scrolls. CARTO tiles were tried first; they now need a key.

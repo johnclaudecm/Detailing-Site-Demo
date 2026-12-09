@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -263,7 +264,9 @@
       <a class="find-call" href="tel:+16135550147">Call <span data-field="phone">(613) 555-0147</span></a>
     </div>
     <div class="find-map">
-      <iframe title="Map to 1146 Princess St, Kingston" src="https://maps.google.com/maps?q=1146%20Princess%20St%2C%20Kingston%20ON&amp;z=14&amp;output=embed" width="800" height="600" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="area-map" data-area-map role="img" aria-label="Map of the service area: Kingston, Amherstview, Bath, Odessa, Napanee, Sydenham, Inverary, Gananoque and Wolfe Island, with the shop at 1146 Princess St"></div>
+      <div class="area-legend"><span class="area-swatch" aria-hidden="true"></span><span>Our service area · Napanee to Gananoque, Sydenham to Wolfe Island</span></div>
+      <a class="area-open" href="https://www.google.com/maps/search/?api=1&amp;query=1146+Princess+St+Kingston+ON" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
   </section>
 </main>
@@ -290,6 +293,7 @@
 
 <a class="callbar" href="tel:+16135550147"><span>Call now</span><span data-field="phone">(613) 555-0147</span></a>
 
+<script src="vendor/leaflet/leaflet.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
